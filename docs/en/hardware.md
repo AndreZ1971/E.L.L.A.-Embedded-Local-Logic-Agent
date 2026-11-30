@@ -1,6 +1,6 @@
 # E.L.L.A. – Hardware Guide
 
-Version 1.7.2
+Version 1.7.3
 
 The figures on [ella-agent.de](https://ella-agent.de) are binding. This guide explains them.
 
@@ -28,12 +28,12 @@ With the minimum configuration E.L.L.A. runs but answers more slowly. With the r
 
 On the first start E.L.L.A. checks your hardware and suggests a suitable language model. The suggestion is preselected; you confirm it or choose differently. Nothing is downloaded before that.
 
-| Found                                                  | Suggestion                                        |
-| ------------------------------------------------------ | ------------------------------------------------- |
-| NVIDIA graphics card with 6 GB of VRAM or more         | `llama3.1:8b`                                     |
-| NVIDIA graphics card with 4 to 6 GB of VRAM            | `llama3.2:3b`                                     |
-| no or a smaller NVIDIA card, 8 GB of memory or more    | `llama3.2:3b` – slow, OpenAI is faster            |
-| no or a smaller NVIDIA card, less memory               | no local model, OpenAI with your own key          |
+| Found                                               | Suggestion                               |
+| --------------------------------------------------- | ---------------------------------------- |
+| NVIDIA graphics card with 6 GB of VRAM or more      | `llama3.1:8b`                            |
+| NVIDIA graphics card with 4 to 6 GB of VRAM         | `llama3.2:3b`                            |
+| no or a smaller NVIDIA card, 8 GB of memory or more | `llama3.2:3b` – slow, OpenAI is faster   |
+| no or a smaller NVIDIA card, less memory            | no local model, OpenAI with your own key |
 
 Any other choice remains possible, including "No local model".
 
@@ -93,14 +93,14 @@ E.L.L.A. switches on two Ollama optimizations by herself: **Flash Attention** sp
 
 ## Disk space
 
-| Component                         | Size (approx.) | Note                                                                     |
-| --------------------------------- | -------------- | ------------------------------------------------------------------------ |
-| Installer                         | 1.2 GB         | contains the database, Ollama, the memory model and other components     |
-| Language model `llama3.1:8b`      | 5 GB           | downloaded once on the first start                                       |
-| Memory model                      | 0.3 GB         | for memories and document knowledge; in the installer, no download       |
-| Local speech recognition          | 0.9 GB         | downloaded once on the first voice input (only if you speak)             |
-| Copy of the installer for updates | 1.2 GB         | the basis for keeping updates small                                      |
-| Database                          | grows          | with use                                                                 |
+| Component                         | Size (approx.) | Note                                                                 |
+| --------------------------------- | -------------- | -------------------------------------------------------------------- |
+| Installer                         | 1.2 GB         | contains the database, Ollama, the memory model and other components |
+| Language model `llama3.1:8b`      | 5 GB           | downloaded once on the first start                                   |
+| Memory model                      | 0.3 GB         | for memories and document knowledge; in the installer, no download   |
+| Local speech recognition          | 0.9 GB         | downloaded once on the first voice input (only if you speak)         |
+| Copy of the installer for updates | 1.2 GB         | the basis for keeping updates small                                  |
+| Database                          | grows          | with use                                                             |
 
 The language model takes up most of the space. Its download shows progress, speed and time left.
 
@@ -110,7 +110,7 @@ The language model takes up most of the space. Its download shows progress, spee
 
 ### Can I choose a smaller language model?
 
-Yes. Under **Settings → LLM** you choose another hardware profile or enter the name of your own Ollama model. Smaller models need less graphics memory and answer faster but understand difficult requests less well. Not every model can use tools – E.L.L.A. is proven with `llama3.1:8b`.
+Yes. Under **Settings → LLM** you choose another hardware profile or enter the name of your own Ollama model. Smaller models need less graphics memory and answer faster but understand difficult requests less well. Not every model can use tools – E.L.L.A. is proven with `llama3.1:8b`. E.L.L.A. uses her own Ollama; models of another Ollama are not visible there. If the local model is not running, E.L.L.A. says so at the top of the window; with an OpenAI key she then answers through OpenAI.
 
 ### My computer has only 8 GB of memory – does that work?
 
@@ -126,6 +126,6 @@ If the language model occupies the graphics memory, little is left for games. Qu
 
 ---
 
-_E.L.L.A. v1.7.2_
+_E.L.L.A. v1.7.3_
 
 _Further documentation: [FAQ](faq.md) – [Network connections](network.md) – [User manual](bedienungsanleitung.md)_

@@ -4,6 +4,62 @@ All notable changes to E.L.L.A. are documented here.
 
 ---
 
+## [1.7.3] — November 2026
+
+Security and completeness pass. Reason: a comprehensive audit of where external text (web page, email, file) or a model error can trigger something unintended; where inputs are passed to Windows unchecked; and where profiles, license, and models had gaps. Plus the features already planned for 1.7.2.
+
+### New
+
+- **License enforcement is live.** Without an active license E.L.L.A. shows the license window. Format `ELLA-XXXX-XXXX-XXXX-XXXX` is checked before sending. License is verified at activation and at most every 30 days. Changing machines gives 30 days of grace; if the server is never reached in that time, the license does not lock. Change key and release license honestly report whether the server was reached. Activation and release are blocked in offline mode.
+- **E.L.L.A. has her own Ollama on her own port** (11435–11454) and never uses a foreign one. If it is not running, the status bar says so; with an OpenAI key she answers via OpenAI.
+- **Model integrity checks.** E.L.L.A. stores checksums of her models and blocks one that differs, with a dialog to view, reload, or explicitly approve. The onboarding model is remembered automatically. The memory model can be restored from the package.
+- **Tainted-content protection,** even in the first reply afterward: after reading a web page, email, file, clipboard, or plugin result (also file listings, network devices, and Wi-Fi names), you name URLs yourself, E.L.L.A. only memorizes after a prompt, and she only acts when your own message matches. Lasts until a 30-minute pause.
+- **Memorize with prompt** after tainted content; thumbs-up on such a reply creates no learning example and no preference.
+- **Setups** overhauled: names 3–30 characters (Latin script), labels only in the editor, cancel in settings and HUD, 3-minute run limit and 2-minute cumulative wait, one run per setup. Setup actions now pass the same checks as a chat request; six steps are allowed. After tainted content E.L.L.A. only creates a setup after a prompt.
+- **Profiles are separated:** memory, learning examples, chat history, chess games, name and location belong to the profile; the profile is set by the server, not the request. Old data lands in the first profile "Standard." Name and location live under Settings → Google & Profiles.
+- **Per-profile backup:** export of the active profile only; import into the active profile; "Replace" replaces only its memories; rules, alarms, tasks, and setups are only added.
+- **Homework mode tighter:** activation only with PIN; now locked: allow list, programs, tools, setups, browser control, provider and OpenAI, offline mode, local model, profiles, name/location, rules, and backup import. The manual honestly says the mode only works inside E.L.L.A.
+- **Damaged settings notice:** E.L.L.A. tells whether she loaded the backup or reset to factory defaults, and keeps the damaged file. A missing settings file recovers the backup.
+- **Default rules keep your action:** set a default rule to "deny" and it stays after restart.
+- **Disabled tools stay off** after restart; new tools from a new version are added once.
+- **Files and paths checked:** E.L.L.A. no longer touches her data folder, settings files, program folders, Google credential file, or `.env` files; "open file" does not launch scripts or shortcuts; a new document never overwrites an existing file; "open folder" only local and existing.
+- **Web fetch checked:** only public addresses; every redirect is verified.
+- **Spelling "E.L.L.A."** in all visible texts; the spoken name and chess character remain "Ella."
+
+### Fixed
+
+- **`format_drive` could be triggered without prompt:** a model-supplied "confirmed" argument had effect. Now only the real prompt counts; internal drives stay locked, only USB drives reach the prompt.
+- **Inputs passed unchecked to Windows** (PowerShell, command line): file search, drives, printers, camera, reminders, clipboard, email draft, appointment, music, empty folder, launch program, offline voice. All values are now passed safely; typographic quotes and special characters no longer break out.
+- **Replies loaded images from foreign addresses** and could exfiltrate data: no more. Plus a Content-Security-Policy for the window.
+- **Settings file could be lost** on write or after an error: now written atomically, with backup.
+- **When quitting a program:** only program names, no paths or special characters.
+- **External links and windows:** navigation, permissions (microphone), and inter-window channels check the sender; windows run in the sandbox.
+- **Forget:** only memories of the active profile, with preview and confirmation.
+- **Profile for chat and feedback came from the request:** now set by the server.
+- **Rule route accepted column names from the request:** fixed field list. Wrong PIN attempts count per profile.
+- **Confirmation card showed long prompts truncated** and was missing in Aura entirely.
+- **Proactive notifications, greeting, and "I'm back" were spoken** even with "voice output off" and in deaf mode: no more.
+- **"Color memories" took effect** although it said "coming soon": now not toggleable, with a one-time notice if it was on.
+- **HUD routines were always empty.**
+- **Music:** files and playlists on a NAS work again (only from configured music locations).
+- **The keyword "extension" never matched the plugin group.**
+- **Personal model:** the chat template of ella-personal was invalid due to double braces (takes effect on next training).
+- **Password hash and Google secret appeared in `GET /api/settings`:** no more.
+- **Dependencies updated** (including react-router 7, `@huggingface/transformers`, sharp 0.35); of 21 known findings in packages, 2 moderate remain (in exceljs/uuid).
+
+### Known limits
+
+- After reading tainted content, a tool you request yourself can adopt values (path, recipient, content) from the read text; reading tools can still read files, and search terms can carry content to the search provider or OpenAI. Session compression can carry text past the pause.
+- `fetch_url`: if an address is redirected between check and fetch (DNS rebinding, http:// only), it can slip through. Fixed in 1.7.4.
+- Prompts are not bound to the displayed card (reachable only with API token). A setup in a clean conversation is created without a prompt, and the model can invent content.
+- Homework mode works only inside E.L.L.A.; quitting via tray or editing settings files is possible. Advice: use a separate Windows child account with parental controls.
+- Backup import: rules are only added and not strictly validated; a backup is considered trusted.
+- Database: MariaDB runs without a root password on 127.0.0.1; it can be accessed by other programs on this machine.
+- Installer and update are not code-signed. The update verifies the checksum.
+- Network paths (`\\Server\Share`) can still be opened for reading and listing; Windows authenticates to the named machine, and data can leak via the DNS query. Fixed in 1.7.4.
+
+---
+
 ## [1.7.2] — November 2026
 
 First start and laptop fixes. Reason: installer 1.7.1 on a freshly set-up laptop without an NVIDIA graphics card.

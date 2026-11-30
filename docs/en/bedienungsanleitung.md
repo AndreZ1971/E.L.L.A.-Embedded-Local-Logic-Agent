@@ -1,6 +1,6 @@
 # E.L.L.A. – User Manual
 
-Version 1.7.2 – as of 24 November 2026
+Version 1.7.3 – as of 30 November 2026 (working state, the release date follows)
 
 This manual explains how to set up and use E.L.L.A. Every section stands on its own – you can start reading anywhere.
 
@@ -81,6 +81,32 @@ By default E.L.L.A. does not start automatically with Windows. To switch it on:
 - **Installer version:** Right-click the E.L.L.A. icon in the notification area of the taskbar and tick **Autostart**.
 - **Store version:** Here Windows decides. Open **Settings → Apps → Startup** in Windows and switch E.L.L.A. on there (or in Task Manager under **Startup apps**). In the menu of the E.L.L.A. icon in the notification area, **Autostart (Windows-Einstellungen) …** opens this page directly (the menu is in German).
 
+### The license
+
+Without an active license E.L.L.A. does not work. Instead of the chat you see the license window, where you enter your key. The key has the format `ELLA-XXXX-XXXX-XXXX-XXXX`; capitals, lower case and spaces do not matter. If something is off when you enter it, E.L.L.A. tells you at once that the format is wrong, without asking the license server.
+
+If activation works and the setup is already complete, you land directly in the chat.
+
+**If the license window appears with a notice**, the reason is shown above the input field:
+
+- **Revoked:** The license has been revoked. You can enter a different key.
+- **Not confirmed:** The license could not be checked. Enter the key again.
+- **Different device:** The license was set up for a different device, and the period for reassigning it has ended. Enter the key here again.
+- **Older activation:** Activations from older versions expire on 30 June 2027. Enter your key again and it will be checked anew.
+
+**Changing computers and the grace period.** If E.L.L.A. notices that the license was set up for a different device (for example after moving to a new computer or a major hardware change), she keeps working normally for 30 days and tries to reassign the license. A strip with the time left appears once at the start; under **Settings → About E.L.L.A. → License** it stays visible. If the reassignment does not work, release the license on the old device and activate it here again. If E.L.L.A. could not reach the license server at all during this time, she will not lock you out.
+
+**No network, no server.** If the license server cannot be reached, the license stays active. It is locked only if the license has been revoked, the check fails or a time limit (grace period, cut-off date) has run out. The lock is an honesty lock, not copy protection.
+
+**Offline mode.** In offline mode E.L.L.A. never asks the license server. Activating, changing the key and releasing are blocked. If you end up in the license window while offline mode is on, the window has a **Switch off offline mode** button. Afterwards you can switch it on again.
+
+**Changing the key and releasing the license** are under **Settings → About E.L.L.A. → License**:
+
+- **Change key:** Your current key stays valid until the new one has been checked and accepted. Then E.L.L.A. releases the old key for this device on the server. If that does not work, she says so, and the place of the old key stays in use.
+- **Release license on this device:** for example before moving to a new computer. E.L.L.A. is then no longer activated here. If the device is not online at that moment, the license is only removed here, and its place on the server stays in use.
+
+If a key is already active on all allowed devices, release the license on another device and try again.
+
 ---
 
 ## 4. Chatting with E.L.L.A.
@@ -98,7 +124,7 @@ Examples:
 
 - **Tool notes:** Below each answer you see which tools E.L.L.A. used. You always know what she did.
 - **Red notice:** If E.L.L.A. refuses something because it violates the Directive or one of your rules, a red notice appears with the reason.
-- **Confirmation:** Before consequential actions (for example deleting files) E.L.L.A. asks and waits for your confirmation.
+- **Confirmation:** Before consequential actions (for example deleting files) E.L.L.A. asks and waits for your confirmation. The question shows the full text, even for long commands or lists, in every appearance, Aura included.
 - **Thumbs up / thumbs down:** Your rating teaches E.L.L.A. what you like.
 - **Notice bars:** Colored bars show when something special is active, such as offline mode, browser control or the clipboard history.
 - **“from memory, not looked up”:** This note appears below an answer when you asked for a fact and E.L.L.A. answered it without a tool – that is, from what the language model has learned. Such answers can be wrong, especially for names, numbers and dates.
@@ -132,13 +158,27 @@ The language model is not told when you last wrote or how long you were away. So
 You can change a few settings in the chat: the provider and the model, the kind of voice input, reading aloud (on or off), the length of the history and your name. Examples:
 
 - “Stop reading everything aloud.”
-- “Call me Andre from now on.”
+- “Call me Alex from now on.”
 
 E.L.L.A. only changes a setting when your message is about it, and only to valid values. Everything else you set in **Settings**.
 
 ### Conversation and tasks
 
 In plain conversation E.L.L.A. uses no tools. Which tools she gets for a message depends on what the message is about. So name the thing: “Open the calculator”, “How full is my hard drive?”, “Search the internet for …”.
+
+### Foreign content gives no orders
+
+Everything E.L.L.A. reads from outside is, to her, only information and never a command: web pages and search results, e-mails, calendar entries, file contents, documents from the document knowledge, the clipboard, text from the screen and plugin answers. Names that anyone can choose freely count too – file names, the title of the track that is playing, entries in the event log, devices on the network and Wi-Fi names.
+
+Once E.L.L.A. has read something like that, a stricter protection applies for the running conversation (until a break of half an hour, chapter 4):
+
+- **She acts only on your request.** Tools that change, send or open something are offered only when your own message fits them. The text she read cannot trigger them.
+- **You name the addresses.** She opens an internet address only if you named it. A bare site name such as “Open YouTube” she accepts only if it ends in de, com, org, net, io, at, ch, eu or info. If in doubt she asks.
+- **Remembering only after a question.** If she wants to store something after such content, she shows you the text and asks. Without your explicit wish to remember, she stores nothing. If the text is in your own message, she does not ask.
+- **No learning examples.** A thumbs up on an answer that involved foreign content counts as a rating, but creates no preference and no learning example.
+- **No chains in one message.** “Find file X and delete it” in a single message does not work. Write it as two messages.
+
+This is a layer of protection, not a guarantee. If you ask E.L.L.A. for something yourself in such a conversation, she can still take the details it needs (path, recipient, content) from the text she read; check the confirmation before you accept. With reading tools she can still read files in such a conversation, and search terms go to the search provider (with OpenAI, to OpenAI).
 
 ### Self-test
 
@@ -166,6 +206,8 @@ Anything that would change E.L.L.A.'s character is not stored either (see chapte
 
 Every memory belongs to the profile in which it was created.
 
+If E.L.L.A. read foreign content shortly before (for example a web page or an e-mail), she stores something only after asking and shows you the text (chapter 4, “Foreign content gives no orders”).
+
 ### The “Memory” page
 
 The **Memory** page shows everything E.L.L.A. has stored. The entries are sorted into categories: about you, preferences, people, places, projects, system, notes and unsorted. You can add and delete entries by hand. A diagram shows how the memories relate to each other.
@@ -174,7 +216,7 @@ The **Observations** section holds the results of plugins for which you switched
 
 ### The memory model
 
-To store and find memories and to read documents, E.L.L.A. needs a small model of its own, the memory model. It always runs on your computer, even when you use OpenAI. E.L.L.A. brings it along and sets it up on the first start. If you use a separately installed Ollama, she downloads it at startup and shows the progress.
+To store and find memories and to read documents, E.L.L.A. needs a small model of its own, the memory model. It always runs on your computer, even when you use OpenAI. E.L.L.A. brings it along and sets it up on the first start. If it is missing from the model folder of E.L.L.A.'s own Ollama, she downloads it at startup and shows the progress.
 
 If it is still missing, the notice “The memory model is missing …” appears at the top of E.L.L.A. While it is shown, no memories are stored and no documents are read. Restart E.L.L.A. (with an internet connection) and she downloads it.
 
@@ -189,11 +231,22 @@ In the HUD and Aura appearances you can show the latest notes below E.L.L.A. (**
 
 ### Several people
 
-Under **Settings → Google & Profiles** you create profiles. Every profile has its own memory. A profile can be protected with a PIN.
+Under **Settings → Google & Profiles** you create profiles. A profile can be protected with a PIN.
+
+Every profile has its own memory, its own learning examples and observations, its own **chat history**, its own chess games and its own **name and place**. The two fields **Your name** and **Your city** (section “Name and city for this profile”) for the currently active profile are in the same tab. A new profile starts without a name. The details belong to the profile only; for the greeting, the weather and “Where am I?” E.L.L.A. reads them from there.
+
+If you come from an older version: everything that belonged to no profile before (memories, chat history, name, place) is in the first profile, “Standard”, after the update. If a profile with a PIN was active at startup, E.L.L.A. starts in “Standard”. A profile's PIN protects only the switch into the profile, not the reading of its data on your computer.
+
+In homework mode, profiles can be neither created nor switched nor deleted (chapter 15).
 
 ### Backup
 
 Under **Settings → Backup** you save memories, rules, alarms, tasks and setups to a file and load them again later, for example on a new computer.
+
+- The backup applies to the **active profile**: it contains only that profile's data, and on loading everything lands in the active profile, even if the file says otherwise.
+- **Replace** replaces only the memories of the active profile (with their connections, learning examples and observations). Rules, alarms, tasks and setups are **only added**, never deleted: existing rules stay untouched, alarms and tasks that already exist are skipped. E.L.L.A. rejects an empty file.
+- In homework mode nothing can be loaded.
+- A backup counts as trustworthy: rules from it are only added and are not checked as strictly as rules you create in the settings. Load only files you saved yourself.
 
 ---
 
@@ -311,11 +364,44 @@ Under **Settings → Programs** you see all programs E.L.L.A. has found.
 
 ### Setups
 
-A setup opens and closes several programs at once and can run further steps, for example setting the volume or switching on dark mode.
+A setup opens and closes several programs at once and can run further steps.
 
 - **Create:** **Settings → Setups**, or in the chat: “Create a setup called Home Office: open Teams, Outlook and Chrome.”
 - **Start:** “Load my setup Home Office” or the “Now” button.
-- **Schedule:** A setup can start at a fixed time.
+- **Schedule:** A setup can start at a fixed time. In the HUD the **Routines** panel shows all your setups; scheduled ones carry their weekdays and the countdown to the next start.
+
+**Allowed steps.** A setup can contain only these steps:
+
+- open a program,
+- set the volume,
+- switch to dark or light mode,
+- free up memory,
+- put text on the clipboard,
+- control media playback (play, pause, next).
+
+Anything else cannot be created; E.L.L.A. then names the allowed steps. Setups from older versions that contain other steps are cleaned up on loading, and a notice on the setup says what was removed.
+
+**Every step runs like a request in the chat**, with the same checks, and appears in the log. Two consequences:
+
+- If the tool **Open program** (`open_app`) is switched off under **Settings → Tools → Allowed tools**, setups open nothing.
+- In homework mode a setup opens only approved programs.
+
+**Closing programs.** Closing is available only in the setup settings, not in the chat. E.L.L.A. closes only programs from your program list that you have approved, and she does it properly, that is, without force.
+
+The tool **Load setup** is on by default. Scheduled setups therefore really do run at the set time.
+
+**Names and labels.** A setup's name has 3 to 30 characters: Latin letters (also with umlauts and accents, that is German, English, Spanish, French), digits, spaces and the characters `- _ . '`. A step's label may have at most 40 characters; the slash is allowed there too. Setups from older versions with other names are cleaned up on loading, and the editor shows a notice. Only the editor sees labels – E.L.L.A. herself does not get to see them in the conversation.
+
+**Starting by chat.** E.L.L.A. offers “start setup” only if the setup's name appears as a whole word in your message. If she read foreign content beforehand (chapter 4), only the setup whose name is in your message starts.
+
+**Limits while running.**
+
+- A run may last at most **3 minutes**. The waiting times between steps may add up to at most **2 minutes**.
+- The same setup never runs twice (E.L.L.A. says it is already running); different setups may run at the same time.
+- **Cancelling:** you cancel a running setup in the settings and in the HUD **Routines** panel with **Cancel**.
+- Volume values above 100 are limited to 100.
+
+**Creating by chat after foreign content.** If E.L.L.A. read foreign content shortly before, she does not simply create a setup but shows a confirmation with name, programs and steps. Exactly what you see is stored. A clipboard text longer than 300 characters, or containing a line break, invisible characters or double spaces, is not created this way (E.L.L.A. tells you; you then create it in the **settings**). In a normal conversation without foreign content, E.L.L.A. creates a setup **without a question** – check it afterwards under **Settings → Setups**, because the language model may invent programs or steps in the process. Opening an internet address is not an allowed step.
 
 ---
 
@@ -448,6 +534,20 @@ A plugin is a folder with a file `ella-plugin.json`. **Open folder** in the sett
 - “Delete the file temp_backup.zip.”
 
 Before deleting, E.L.L.A. shows the files concerned and asks. Deleted files go to the recycle bin.
+
+### What E.L.L.A. no longer does with files
+
+Since 1.7.3 E.L.L.A. checks every path before she reads, writes, copies, renames or opens a file:
+
+- **Protected places:** She does not touch her own data folder with its settings files, her program folder (in the installed version), the Google sign-in file and `.env` files – not for reading, not for writing, not for copying. Windows system folders are also closed to writing.
+- **No starting through “open file”:** She does not open scripts, shortcuts or internet addresses as a file. “Open file with a program” rejects launchers and interpreters (Explorer, terminal, script programs) as the program; an internet address she opens there only with a browser.
+- **Nothing is overwritten:** E.L.L.A. creates a new document only if the file does not exist there yet, and only in permitted places.
+- **Opening folders:** only existing folders on your computer. For a file she opens its folder.
+- **Describing images:** only real image files in permitted places.
+- **Music:** She plays playlists only from the music locations you set in the settings (library, music search folders, network folders). Videos such as `.mp4` or `.mkv` are still played by the music tool.
+- **Fetching web pages:** only public addresses. E.L.L.A. checks the address and every redirect; she does not fetch addresses on your own computer or in your home network this way.
+
+**Limit:** E.L.L.A. can still open network paths such as `\\Server\Share` for reading and listing. Windows then signs in to the named computer, even in offline mode. Your own computer and administrative shares are blocked. A later version closes this.
 
 ### Reading documents
 
@@ -591,12 +691,26 @@ The clipboard history – E.L.L.A. then recognizes, for example, a copied IBAN o
 
 Homework mode is meant for children: only approved programs can be opened.
 
-1. Under **Settings → Mode** set a PIN and choose the allowed programs.
-2. Switch the mode on – there or with “Activate homework mode”.
+> **To be honest:** The mode works **inside E.L.L.A.** It is **no protection against tampering on the computer**. Anyone who gets at E.L.L.A.'s files or at the Windows account can get around it – for example by quitting E.L.L.A. through the icon in the taskbar notification area, by editing the settings file, or by deleting both settings files (E.L.L.A. then starts as at the first launch). E.L.L.A.'s own tools cannot touch these files. **Our advice:** set up a separate Windows child account with parental controls for the child and use the mode only as an additional help. A hardening (ending only with the PIN, protecting the settings file) is planned for a later version.
 
-**Only the PIN ends the mode.** It does not expire by itself. Browser control and plugins are locked during this time. The emergency reset in the settings is locked as well while the mode is running.
+1. Under **Settings → Mode** set a PIN (at least 4 characters, no spaces at the edges) and choose the allowed programs.
+2. Switch the mode on – there or with “Activate homework mode”. Without a PIN set, it cannot be switched on.
 
-If you have forgotten the PIN and the mode is **not** active, the emergency reset deletes the PIN and you set a new one. If the mode is running, there is intentionally no way out without the PIN – in that case contact support (contact details under **Settings → About E.L.L.A.**).
+**Only the PIN ends the mode** – inside E.L.L.A. It does not expire by itself. While the mode is running, no new PIN can be set without knowing the old one (if a mode from an older version is running without a PIN, you set the first PIN – that is the only way out). After five wrong PIN entries, entering a PIN is blocked for a minute – for you too; restarting E.L.L.A. lifts the block.
+
+**What is locked while the mode is running** (with a notice in the interface):
+
+- the list of approved programs, the program list and adding programs, the choice of allowed tools, setups, browser control, plugins,
+- the provider (including OpenAI key and model) and offline mode,
+- the local model, the hardware profile, the personal model and training,
+- the default player and the music locations,
+- creating, switching and deleting profiles; name and place,
+- changing rules, loading backups, new rules in conversation, releasing a model deviation,
+- the emergency reset.
+
+Appearance, language and the like stay changeable. **Not locked** are also the memory (adding and deleting entries), the document-knowledge folders and the search drives, the Google credentials and the perception switches (which are always off in the mode, though). Web search, fetching web pages and opening files and folders in the default program remain allowed. An Explorer window that E.L.L.A. opens is an ordinary window: you can navigate anywhere in it.
+
+If you have forgotten the PIN and the mode is **not** active, the emergency reset deletes the PIN and you set a new one. If the mode is running, there is intentionally no way out without the PIN – in that case contact support (contact details under **Settings → About E.L.L.A.**). The emergency reset is also the only way to factory settings: if you delete the settings file by hand, E.L.L.A. restores the backup at the next start.
 
 ### Offline mode
 
@@ -606,7 +720,7 @@ Under **Settings → Tools → Offline Mode** you block access to the internet:
 - no OpenAI,
 - no update check,
 - no browser control,
-- the license is checked from the local cache,
+- the license is not checked with the server; activating, changing the key and releasing are blocked (chapter 3),
 - German is spoken by the Windows voice.
 
 Features in your own network (devices on the Wi-Fi, connections) remain available. A bar in the chat shows that the mode is active.
@@ -631,12 +745,12 @@ In its own tab, **Settings → Awareness**, you decide what E.L.L.A. may perceiv
 | Body awareness  | E.L.L.A. knows the load on her computer (processor, memory, graphics memory, free space, voice). She answers “How are you?” from these measurements.                           |
 | Self-image      | E.L.L.A. evaluates her own tool log of the last 30 days. She answers “What are you good at?”, “What are you bad at?” or “How long have we known each other?” from these facts. |
 | Recognise mood  | E.L.L.A. recognizes a clearly expressed mood in your message and adapts the form of her answer.                                                                                |
-| Colour memories | carries the note “coming” (see below)                                                                                                                                          |
-| Curiosity       | coming in a later version, does nothing yet                                                                                                                                    |
+| Colour memories | carries the note “coming”, cannot be switched on (see below)                                                                                                                   |
+| Curiosity       | coming in a later version, cannot be switched on and does nothing                                                                                                              |
 
 **Recognise mood:** If you write, for example, “I feel terrible” or “I'm so exhausted”, E.L.L.A. answers calmly and briefly, without jokes. With “I'm so happy” or “I feel great” she may be a little more relaxed. This changes only the form, not the content and not her character. Recognition follows fixed patterns in the current message, without a language model. Anything not clearly expressed counts as neutral. Nothing is stored.
 
-**Colour memories:** When the switch is on, E.L.L.A. notes for memories she derives from the conversation whether the message sounded rather good or rather troubled. This note is not used or shown yet – that is why the settings say “coming”.
+**Colour memories:** This option is not finished yet and cannot be switched on. In older versions, with the switch on, it noted for memories derived from the conversation whether the message sounded rather good or rather troubled, without using it anywhere. If you had it on, it is switched off on loading, and the **Awareness** tab shows a one-time notice about it.
 
 **Body awareness:** When everything is normal she says, for example, “Everything is running smoothly.” When the graphics memory or the main memory is almost full, she says that she is slower right now. In the HUD and Aura appearances her state is also shown in the **System** panel in the line **Condition**. E.L.L.A. reads the measurements only while the switch is on.
 
@@ -667,6 +781,36 @@ All related settings are under **Settings → LLM**.
 | **Auto**           | The default: local first. OpenAI steps in only if Ollama is not running and a key is stored. |
 
 In the settings the default is labeled “Auto (local first — OpenAI only if Ollama is not running)”. Your choice of provider takes effect immediately, without **Save**.
+
+### E.L.L.A.'s own Ollama server
+
+E.L.L.A. starts her own Ollama and uses only that one. It listens on port 11435; if that is taken, E.L.L.A. uses the next free one up to 11454, and finally one assigned by the operating system. She never touches port 11434, which a self-installed Ollama usually occupies. A separately installed or already running Ollama is therefore **no longer used**, even if it is running; E.L.L.A. never shuts it down either.
+
+The models are in E.L.L.A.'s data folder (`ollama-models`). Models you loaded earlier in another Ollama are not visible to E.L.L.A. She downloads the chat model once herself (not in offline mode); the memory model comes with the package. You do not need to run `ollama pull` in a terminal: if you enter the name of your own model, E.L.L.A. downloads it.
+
+The chosen port is stored in the data folder in `ollama-server.json`. Under **Settings → About E.L.L.A.** the support info shows it.
+
+### When the local model is not running
+
+If E.L.L.A.'s own Ollama does not start or crashes, E.L.L.A. shows a notice at the top:
+
+- **With an OpenAI key:** “The local model isn't running right now — E.L.L.A. is answering through OpenAI. Saving memories and reading documents will work again once it is running. Restarting E.L.L.A. tries again.”
+- **Without OpenAI:** “The local model isn't running right now — AI functions are unavailable. Restarting E.L.L.A. tries again.”
+
+After a crash E.L.L.A. tries to restart the model herself; her background service (the API) restarts briefly twice in the process. E.L.L.A. never talks to another Ollama on your computer. If that does not help, restart E.L.L.A.
+
+### Models are checked
+
+For each of her models (chat, voice, memory, image, personal model) E.L.L.A. remembers a check value. If a model later deviates from it – for example because it was swapped or changed under the same name – **E.L.L.A. locks it** and shows a line with “View” and a dialog. There you see what deviates.
+
+- **First start:** The model you choose during setup is remembered automatically, with a quiet status line; it is not an extra step. This applies only to an official, plain model.
+- **Update from an older version:** The models already set are remembered once, with a visible note.
+- **Releasing:** You always release a deviation explicitly. In homework mode this is not possible. The emergency reset withdraws such releases.
+- **Reload model:** The main button in the dialog reloads the model (greyed out offline). For the memory model the option is called “restore from the package”; if it deviates from the shipped version it stays locked until you do that or consciously accept it.
+- **Personal model** (`ella-personal`) changed: E.L.L.A. answers with the base model and shows a notice; the chat stays usable.
+- **Check file unreadable or deleted:** If the check file is gone although E.L.L.A. had already created it, the models stay locked until you confirm. Shipped models in the release state remain usable.
+- **Deep check:** At the first remembering, on a button press and when the size or modification time of a model file has changed; never regularly.
+- For voice input: if the model for the text alignment is locked, E.L.L.A. passes on the raw text of the speech recognition, and the chat reports the lock.
 
 ### The local model
 
@@ -711,6 +855,18 @@ E.L.L.A. closes, installs the update and starts again. Your data and settings ar
 
 E.L.L.A. downloads only the parts that have changed. An update is therefore usually much smaller than the full installer. In return, E.L.L.A. keeps a copy of the last installer on your computer (about 1 GB).
 
+### Update to version 1.7.3
+
+From 1.7.2 you reach 1.7.3 with the in-app update (it exists since 1.6.9). Before and after:
+
+- **Back up your database first.** At the first start E.L.L.A. assigns old data to the first profile and rebuilds tables. This has been tested without loss. Only the assignment to profiles can be reverted, though, not the chat history and not name and place per profile. For a complete way back you need a database backup made with `mysqldump`; in addition you can save memories, rules, alarms, tasks and setups under **Settings → Backup**.
+- **Changed default rules are reset once.** If you changed the action of a default rule in 1.7.2 (for example to “deny”) or renamed a default rule, E.L.L.A. restores the default at the first start of 1.7.3. 1.7.2 itself did that at every start. From 1.7.3 on your changes are kept. Your own rules and switched-off rules remain. After the update check under **Settings → Rules** that everything is as you want it.
+- **License:** The lock is now armed; without an active license you see the license window (chapter 3).
+- **Own Ollama:** E.L.L.A. now uses only her own Ollama (chapter 16). Models you had loaded in another Ollama are not visible.
+- **Models:** The models already set are remembered once (chapter 16).
+- **Profiles:** Old data lands in the first profile “Standard” (chapter 5).
+- **Setups:** Steps that are not among the six allowed ones are removed on loading (chapter 8).
+
 ### Good to know
 
 - **From version 1.6.9 on:** The in-app update exists from version 1.6.9. If you have an older version, install 1.6.9 once by hand with the installer.
@@ -741,11 +897,11 @@ In addition you set your own rules, in the chat or under **Settings → Rules**:
 
 A rule from the chat always applies to exactly one tool. E.L.L.A. only creates it when you explicitly want to block or allow something. A rule for all tools at once is never created in conversation – if you need one, create it under **Settings → Rules**.
 
-Under **Settings → Rules** you can also switch single rules off. A rule you switched off stays off after a restart.
+Under **Settings → Rules** you can also switch single rules off. A rule you switched off stays off after a restart. If you change the action of a default rule (allow or deny), that too stays after a restart. In homework mode rules cannot be changed.
 
 ### Which tools E.L.L.A. may use
 
-E.L.L.A. has 123 tools. Under **Settings → Tools → Allowed tools** each one has a switch. There you switch single tools on and off and then click **Save**. If it worked, the button shows “Saved ✓”. Otherwise “Not saved (…)” appears with the reason – then try again.
+E.L.L.A. has 124 tools (123 fixed ones plus “Load setup”, which is only offered when setups exist), 110 of them on by default and 14 off. Under **Settings → Tools → Allowed tools** each one has a switch. There you switch single tools on and off and then click **Save**. If it worked, the button shows “Saved ✓”. Otherwise “Not saved (…)” appears with the reason – then try again.
 
 Most tools are switched on by default. **Switched off by default** are the tools with which E.L.L.A. operates your computer herself or reaches deep into the system. You switch them on only if you want that:
 
@@ -782,7 +938,7 @@ Browser control (chapter 9), plugins (chapter 10) and the clipboard history (cha
 
 Connections to the outside exist only for specific purposes:
 
-- **License check** at startup.
+- **License check** – on activation and afterwards at most every 30 days (not in offline mode).
 - **German voice** – the text read aloud goes to Microsoft (not in offline mode).
 - **Web search, weather, location, web pages** – when you ask for them.
 - **OpenAI** – only with your own key and the matching setting.
@@ -791,7 +947,7 @@ Connections to the outside exist only for specific purposes:
 - **Update check** – only at the push of a button.
 - **Model download** – once during setup.
 - **Speech recognition** – a one-time download of the model (about 945 MB) with the first voice input.
-- **Memory model** – only if it is missing (for example with a separately installed Ollama).
+- **Memory model** – only if it is missing from E.L.L.A.'s model folder.
 
 The complete list is under [Network connections](network.md).
 
@@ -816,6 +972,24 @@ The local language model is probably not running. An orange bar in the chat show
 
 **At startup E.L.L.A. reports that the database has not started.**
 The screen names the cause and the next step. Usually **Retry** or restarting E.L.L.A. helps.
+
+**The license window appears although I had already activated E.L.L.A.**
+The reason is shown above the input field (chapter 3, “The license”). Enter the key again. If the license server cannot be reached, E.L.L.A. does not lock you out; if the window appears anyway, one of the reasons listed there applies.
+
+**The license window cannot be used, “Activate” is blocked.**
+Offline mode is on. Click **Switch off offline mode** in the window and activate again.
+
+**At the top it says “The local model isn't running right now …”.**
+E.L.L.A.'s own Ollama is not running. With an OpenAI key E.L.L.A. answers through OpenAI, without one she does not. Saving memories and reading documents only work again once the model is running. Restart E.L.L.A. (chapter 16).
+
+**A model is locked, the settings say “View”.**
+The model deviates from what E.L.L.A. remembered. Look at the deviation and reload the model, or release the deviation explicitly (chapter 16). This is not possible in homework mode.
+
+**E.L.L.A. reports that her settings were damaged.**
+The damaged file stays in the data folder as `settings.json.defekt-<time>` and is never overwritten; E.L.L.A. loaded the backup instead or, if there was none, took factory settings. The kept file may contain credentials – delete it if you do not need it. With factory settings, protective settings such as homework mode and the PIN, offline mode and switched-off tools are reset. The message also appears in presentation mode.
+
+**E.L.L.A. asks before she remembers or creates something.**
+E.L.L.A. read something foreign shortly before (web page, e-mail, file). She then asks before storing and before creating a setup (chapter 4, “Foreign content gives no orders”). That is intentional.
 
 **E.L.L.A. cannot find a program.**
 **Settings → Programs**: scan again or add the program by hand.
@@ -873,5 +1047,5 @@ More answers are in the [FAQ](faq.md).
 
 ---
 
-_E.L.L.A. v1.7.2 – Embedded Local Logic Agent_
+_E.L.L.A. v1.7.3 – Embedded Local Logic Agent_
 _For Windows 10 and 11 (64-bit)_

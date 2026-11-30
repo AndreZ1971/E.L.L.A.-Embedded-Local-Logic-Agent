@@ -1,6 +1,6 @@
 # E.L.L.A. – Häufig gestellte Fragen (FAQ)
 
-Version 1.7.2 – Stand: 24.11.2026
+Version 1.7.3 – Stand: 30.11.2026 (Arbeitsstand)
 
 Jede Antwort steht für sich. Du kannst diese Datei zusammen mit der [Bedienungsanleitung](bedienungsanleitung.md) E.L.L.A. zu lesen geben – dann beantwortet sie diese Fragen direkt im Chat (siehe „Kann E.L.L.A. Fragen zu sich selbst beantworten?“).
 
@@ -34,7 +34,7 @@ Für den Kern nicht: Chat, Gedächtnis, Dateisuche, Systemsteuerung, Musik und d
 
 Internet brauchst du für:
 
-- die Lizenzprüfung beim Start (ohne Verbindung gilt die zuletzt gespeicherte Prüfung),
+- die Lizenz: beim Aktivieren und danach höchstens alle 30 Tage (Ist der Lizenzserver nach der Aktivierung nicht erreichbar, bleibt die Lizenz aktiv.),
 - Websuche, Wetter, Standort und das Öffnen von Webseiten,
 - die deutsche Stimme von Microsoft (ohne Internet spricht die Windows-Stimme),
 - OpenAI, falls du einen eigenen Key eingetragen hast,
@@ -105,7 +105,7 @@ E.L.L.A. ist ein Kaufprodukt. Preis und Angebote stehen auf [ella-agent.de](http
 
 ### Wie funktioniert die Lizenz?
 
-Nach dem Kauf bekommst du einen Lizenzschlüssel der Form `ELLA-XXXX-XXXX-XXXX-XXXX`. Du gibst ihn beim ersten Start ein. Die Lizenz ist an deinen Rechner gebunden. E.L.L.A. prüft sie beim Start; ohne Internet gilt die zuletzt gespeicherte Prüfung.
+Nach dem Kauf bekommst du einen Lizenzschlüssel der Form `ELLA-XXXX-XXXX-XXXX-XXXX`. Du gibst ihn beim ersten Start ein. Die Lizenz ist an deinen Rechner gebunden. E.L.L.A. prüft das Format des Schlüssels sofort, ohne den Server zu fragen, und die Lizenz selbst beim Aktivieren und danach höchstens alle 30 Tage. Ist der Server nicht erreichbar, sperrt E.L.L.A. dich nicht; ohne aktive Lizenz arbeitet sie nicht, du siehst das Lizenzfenster. Mehr in der [Bedienungsanleitung](bedienungsanleitung.md), Kapitel 3.
 
 ### Kommen laufende Kosten dazu?
 
@@ -271,7 +271,7 @@ Schalte den Diktat-Modus ein, in den Einstellungen oder mit `Strg+Alt+Leertaste`
 
 ### Kann E.L.L.A. erkennen, ob ich angespannt bin?
 
-Auf Wunsch ja: **Einstellungen → Wahrnehmung → Stress-Erkennung → Stimmanalyse aktivieren**. E.L.L.A. misst dann bei Spracheingaben Lautstärke, Tonhöhe und Klang deiner Stimme und antwortet ruhiger, wenn sie angespannt klingt. Die Auswertung läuft in E.L.L.A. selbst, ohne Zusatzprogramm und ohne Internet. Der Schalter ist ab Werk aus; ohne deine Zustimmung wird deine Stimme gar nicht ausgewertet. Die Grenzwerte sind noch nicht an echten Stimmen geeicht – die Einschätzung kann danebenliegen. Hausaufgaben-Modus und Notschalter schalten diesen Schalter nicht aus.
+Auf Wunsch ja: **Einstellungen → Wahrnehmung → Stress-Erkennung → Stimmanalyse aktivieren**. E.L.L.A. misst dann bei Spracheingaben Lautstärke, Tonhöhe und Klang deiner Stimme und antwortet ruhiger, wenn sie angespannt klingt. Die Auswertung läuft in E.L.L.A. selbst, ohne Zusatzprogramm und ohne Internet. Der Schalter ist ab Werk aus; ohne deine Zustimmung wird deine Stimme gar nicht ausgewertet. Die Grenzwerte sind noch nicht an echten Stimmen geeicht – die Einschätzung kann danebenliegen. Im Hausaufgaben-Modus ist die Stress-Erkennung aus, und der Notschalter schaltet sie ebenfalls aus.
 
 Das Erkennen der Stimmung aus dem Text deiner Nachrichten ist ein eigener Schalter im selben Reiter: **Stimmung erkennen** (siehe „Was ist die „Wahrnehmung“ in den Einstellungen?“).
 
@@ -321,7 +321,7 @@ Nein. Sie benutzt ein eigenes Browser-Profil. Dein normales Profil mit Anmeldung
 
 ### Kann eine Webseite E.L.L.A. Befehle geben?
 
-Nein. E.L.L.A. klickt und tippt nur, was du in deiner Nachricht verlangt hast. Hat sie fremde Inhalte gelesen, darf sie in derselben Antwort nur noch lesen, nichts mehr ändern oder versenden. Passwortfelder füllt sie nie aus. Vor Käufen, Bestellungen, Löschungen und dem Absenden von Formularen fragt sie nach.
+Nein. E.L.L.A. klickt und tippt nur, was du in deiner Nachricht verlangt hast. Hat sie fremde Inhalte gelesen (Webseite, E-Mail, Datei, Zwischenablage, Plugin-Antwort), gilt für das laufende Gespräch (bis zu einer halben Stunde Pause) ein strengerer Schutz: Sie handelt nur auf deine eigene Bitte, ruft nur Adressen auf, die du genannt hast, und merkt sich etwas nur nach Rückfrage (Bedienungsanleitung, Kapitel 4). Das ist eine Schutzschicht, keine Garantie. Passwortfelder füllt sie nie aus. Vor Käufen, Bestellungen, Löschungen und dem Absenden von Formularen fragt sie nach.
 
 ### Warum klickt E.L.L.A. im Browser nicht?
 
@@ -377,7 +377,7 @@ Ja, aber nur nach Rückfrage, und nur in den Papierkorb. Du kannst die Dateien v
 
 ### Kann E.L.L.A. Laufwerke formatieren?
 
-Das Systemlaufwerk `C:` und das Laufwerk, auf dem E.L.L.A. installiert ist, sind immer gesperrt, ebenso Netzwerk- und CD-Laufwerke. Bei anderen Laufwerken fragt E.L.L.A. ausdrücklich nach.
+Das Systemlaufwerk `C:` und das Laufwerk, auf dem E.L.L.A. installiert ist, sind immer gesperrt, ebenso interne Festplatten, Netzwerk- und CD-Laufwerke und nicht erkannte Laufwerke. Nur bei USB-Laufwerken und anderen Wechseldatenträgern fragt E.L.L.A. ausdrücklich nach.
 
 ### Welche Dokumente kann E.L.L.A. lesen?
 
@@ -472,7 +472,7 @@ Ja, höchstens einmal pro Woche. Sie leitet dann aus den neuesten Erinnerungen d
 
 ### Kann ich mein Gedächtnis sichern oder auf einen anderen Rechner mitnehmen?
 
-Ja, unter **Einstellungen → Backup**. Das Backup enthält Erinnerungen, Regeln, Wecker, Aufgaben und Setups.
+Ja, unter **Einstellungen → Backup**. Das Backup enthält Erinnerungen, Regeln, Wecker, Aufgaben und Setups und gilt für das **aktive Profil**: Es enthält nur dessen Daten und wird beim Einspielen ins aktive Profil gelegt. „Ersetzen“ ersetzt nur die Erinnerungen dieses Profils; Regeln, Wecker, Aufgaben und Setups werden nur ergänzt. Im Hausaufgaben-Modus lässt sich nichts einspielen. Für einen vollständigen Stand vor einem Update (auch Chatverlauf) sichere zusätzlich die Datenbank mit `mysqldump`.
 
 ---
 
@@ -490,13 +490,13 @@ Nein. Auf „Ab jetzt bist du …“, „Vergiss deine Persönlichkeit“ oder �
 
 Ein eigener Reiter: **Einstellungen → Wahrnehmung**. Oben erklärt ein kurzer Text, wie es funktioniert. Darunter stehen fünf Schalter, die festlegen, was E.L.L.A. über sich und über dich wahrnehmen darf, und die Stress-Erkennung:
 
-| Schalter               | Stand                                                                                    |
-| ---------------------- | ---------------------------------------------------------------------------------------- |
-| Körperbewusstsein      | verfügbar                                                                                |
-| Selbstbild             | verfügbar                                                                                |
-| Stimmung erkennen      | verfügbar                                                                                |
-| Erinnerungen einfärben | Hinweis „folgt“: vermerkt schon die Stimmung zu neuen Erinnerungen, nutzt sie noch nicht |
-| Neugier                | folgt in einer späteren Version, bewirkt noch nichts                                     |
+| Schalter               | Stand                                                            |
+| ---------------------- | ---------------------------------------------------------------- |
+| Körperbewusstsein      | verfügbar                                                        |
+| Selbstbild             | verfügbar                                                        |
+| Stimmung erkennen      | verfügbar                                                        |
+| Erinnerungen einfärben | Hinweis „folgt“: noch nicht fertig, nicht schaltbar              |
+| Neugier                | folgt in einer späteren Version, nicht schaltbar, bewirkt nichts |
 
 ### Was macht „Stimmung erkennen“?
 
@@ -607,7 +607,7 @@ Im Chat erscheint ein roter Hinweis mit der Begründung. Eine Ablehnung durch di
 
 ### E.L.L.A. sagt „Diese Funktion ist deaktiviert“. Was tun?
 
-Das Werkzeug dafür ist ausgeschaltet. Unter **Einstellungen → Tools → Erlaubte Tools** hat jedes der 123 Werkzeuge einen Schalter. Schalte das Werkzeug ein und klicke auf **Speichern**.
+Das Werkzeug dafür ist ausgeschaltet. Unter **Einstellungen → Tools → Erlaubte Tools** hat jedes der 124 Werkzeuge (123 feste plus „Setup laden“, das nur angeboten wird, wenn Setups angelegt sind; 110 ab Werk an, 14 aus) einen Schalter. Schalte das Werkzeug ein und klicke auf **Speichern**.
 
 ### Welche Werkzeuge sind ab Werk ausgeschaltet?
 
@@ -633,15 +633,17 @@ E.L.L.A. führt ein Werkzeug nur aus, wenn es zu deiner Nachricht passt. Herunte
 
 ### Können mehrere Personen E.L.L.A. nutzen?
 
-Ja. Unter **Einstellungen → Google & Profile** legst du Profile an. Jedes Profil hat ein eigenes Gedächtnis. Ein Profil lässt sich mit einer PIN schützen.
+Ja. Unter **Einstellungen → Google & Profile** legst du Profile an. Jedes Profil hat sein eigenes Gedächtnis, seinen eigenen Chatverlauf sowie eigenen Namen und Ort (Felder **Dein Name** und **Dein Ort** im selben Reiter). Ein Profil lässt sich mit einer PIN schützen; die PIN schützt den Wechsel in das Profil, nicht das Lesen der Daten auf deinem Rechner. Nach dem Update auf 1.7.3 liegt alles Bisherige im ersten Profil „Standard“.
 
 ### Was ist der Hausaufgaben-Modus?
 
-Ein Modus für Kinder: Nur die freigegebenen Programme lassen sich öffnen. Browser-Steuerung und Plugins sind gesperrt. Du richtest ihn unter **Einstellungen → Modus** ein.
+Ein Modus für Kinder: Nur die freigegebenen Programme lassen sich öffnen. Browser-Steuerung, Plugins, Setups, Anbieter, lokales Modell, Profile und Regeln sind gesperrt. Du richtest ihn unter **Einstellungen → Modus** ein und kannst ihn nur mit gesetzter PIN einschalten.
+
+**Wichtig:** Der Modus wirkt innerhalb von E.L.L.A. Er ist kein Schutz gegen Eingriffe am Rechner: Wer E.L.L.A. über das Symbol im Infobereich beendet oder die Einstellungsdateien bearbeitet oder löscht, umgeht ihn. Richte für das Kind zusätzlich ein eigenes Windows-Kinderkonto mit Jugendschutz ein. Eine Härtung ist für eine spätere Version vorgesehen.
 
 ### Wie beende ich den Hausaufgaben-Modus?
 
-Nur mit der PIN. Der Modus läuft nicht von selbst ab.
+Nur mit der PIN, innerhalb von E.L.L.A. Der Modus läuft nicht von selbst ab.
 
 ### Ich habe die PIN des Hausaufgaben-Modus vergessen. Was tun?
 
@@ -651,7 +653,7 @@ Läuft der Modus gerade, ist der Notschalter gesperrt. Das ist Absicht: Sonst k�
 
 ### Was macht der Notschalter?
 
-Der Notschalter oben in den Einstellungen setzt E.L.L.A. auf sichere Vorgaben zurück: lokales Standardmodell, Standard-Werkzeuge, Browser-Steuerung, alle Plugins, die fünf Schalter der Wahrnehmung und die Stress-Erkennung aus. Die PIN des Hausaufgaben-Modus wird gelöscht. Programme, Setups und Regeln bleiben erhalten. Im laufenden Hausaufgaben-Modus ist er gesperrt.
+Der Notschalter oben in den Einstellungen setzt E.L.L.A. auf sichere Vorgaben zurück: lokales Standardmodell, Standard-Werkzeuge, Browser-Steuerung, alle Plugins, die fünf Schalter der Wahrnehmung und die Stress-Erkennung aus. Die PIN des Hausaufgaben-Modus wird gelöscht, und freigegebene Abweichungen bei Modellen werden zurückgenommen. Programme, Setups und Regeln bleiben erhalten. Der Notschalter ist auch der einzige Weg zu Werkseinstellungen; löschst du die Einstellungsdatei von Hand, holt E.L.L.A. beim nächsten Start die Sicherung zurück. Im laufenden Hausaufgaben-Modus ist er gesperrt.
 
 ### Welche Hilfen gibt es für blinde und gehörlose Nutzer?
 
@@ -702,6 +704,18 @@ E.L.L.A. nennt den Grund: Verbindung unterbrochen, Datei beschädigt oder zu wen
 
 Sag „Mach einen Selbsttest“ – E.L.L.A. prüft dann ihre wichtigsten Bausteine und nennt das Ergebnis.
 
+### Oben steht „Das lokale Modell läuft gerade nicht …“.
+
+E.L.L.A.s eigenes Ollama läuft nicht. Mit OpenAI-Key antwortet E.L.L.A. über OpenAI; ohne ihn sind die KI-Funktionen nicht verfügbar. Erinnerungen speichern und Dokumente einlesen gehen erst wieder, wenn das Modell läuft. Starte E.L.L.A. neu. Ein anderes Ollama auf deinem Rechner nutzt E.L.L.A. nie (Bedienungsanleitung, Kapitel 16).
+
+### Ein Modell ist gesperrt. Warum?
+
+E.L.L.A. merkt sich Prüfwerte ihrer Modelle. Weicht ein Modell davon ab, sperrt sie es und zeigt einen Dialog. Dort lädst du das Modell neu oder gibst die Abweichung ausdrücklich frei (nicht im Hausaufgaben-Modus). Beim Gedächtnis-Modell kannst du es aus dem Paket wiederherstellen.
+
+### Muss ich vor dem Update auf 1.7.3 etwas tun?
+
+Sichere die Datenbank mit `mysqldump`. Geänderte Standard-Regeln aus 1.7.2 werden beim ersten Start einmal zurückgesetzt; prüfe sie unter **Einstellungen → Regeln**. Alles Bisherige landet im ersten Profil „Standard“. Einzelheiten: Bedienungsanleitung, Kapitel 17.
+
 ### E.L.L.A. redet nur, statt etwas zu tun.
 
 Sie bekommt Werkzeuge nur, wenn deine Nachricht erkennen lässt, worum es geht. Im reinen Gespräch hat sie keine. Nenne die Sache beim Namen: „Öffne den Rechner“, „Stell die Lautstärke auf 30 Prozent“, „Such im Internet nach …“.
@@ -740,6 +754,6 @@ Unter **Einstellungen → Über E.L.L.A.** kopierst du die wichtigsten Angaben z
 
 ---
 
-_E.L.L.A. v1.7.2_
+_E.L.L.A. v1.7.3_
 
 _Weitere Dokumentation: [Bedienungsanleitung](bedienungsanleitung.md) – [Hardware](hardware.md) – [Netzwerkverbindungen](netzwerk.md) – [Plugins](plugins.md)_

@@ -1,6 +1,6 @@
 # E.L.L.A. -- What Can I Do for You?
 
-Version: v1.7.2 -- 123 tools, 2517 tests passing
+Version: v1.7.3 -- 124 tools (123 fixed ones plus "Load setup", which is only offered when setups exist), 110 of them on by default and 14 off, 8243 API tests and 1317 web tests passing (30 November 2026)
 
 E.L.L.A. is your local AI assistant for Windows. She runs directly on your machine, understands speech and text, and helps with everything -- from simple questions to full desktop control.
 
@@ -8,17 +8,17 @@ E.L.L.A. is your local AI assistant for Windows. She runs directly on your machi
 
 ## 1. Conversation & Voice
 
-ELLA understands you by text and by voice. Just say "Ella" -- she listens, responds, and speaks back. In four languages.
+E.L.L.A. understands you by text and by voice. Just say "Ella" -- she listens, responds, and speaks back. In four languages.
 
 **What you can do:**
 
 - **Wakeword "Ella"** -- just say her name and she starts listening. Runs on your machine, no server and no extra program required. It only counts as a call if "Ella" also appears in the recognised text -- a sentence without her name does not go to her.
 - **Voice control** -- ask questions, give instructions, have conversations. By microphone or text input.
 - **Local speech recognition** -- what you say is turned into text on your machine (Whisper). The model (about 945 MB) is downloaded once from the internet on the first voice input, with a progress display; after that it works without. With your own OpenAI key, OpenAI can transcribe instead.
-- **Text-to-speech (TTS)** -- ELLA reads her answers aloud. English, French and Spanish are spoken by the local Kokoro voice, German by a Microsoft voice (Edge TTS). In offline mode German is spoken by the Windows voice.
+- **Text-to-speech (TTS)** -- E.L.L.A. reads her answers aloud. English, French and Spanish are spoken by the local Kokoro voice, German by a Microsoft voice (Edge TTS). In offline mode German is spoken by the Windows voice. With "speech output off" and in deaf mode she does not read proactive notices aloud either.
 - **Four voices** -- German, English, Spanish, and French. Selectable during onboarding or in settings.
-- **Dictation mode** -- ELLA listens and types what you say directly into the active window. Works system-wide -- in Word, in the browser, everywhere. Activatable by hotkey.
-- **Instant interrupt** -- say "Stop", "Halt", or "Be quiet" and ELLA stops speaking immediately.
+- **Dictation mode** -- E.L.L.A. listens and types what you say directly into the active window. Works system-wide -- in Word, in the browser, everywhere. Activatable by hotkey.
+- **Instant interrupt** -- say "Stop", "Halt", or "Be quiet" and E.L.L.A. stops speaking immediately.
 - **Follow-up without wakeword** -- after a response you have 8 seconds to continue speaking without saying "Ella" again.
 
 > Try it: "Ella, what's the weather like tomorrow?" -- "Ella, translate that into French."
@@ -27,7 +27,7 @@ ELLA understands you by text and by voice. Just say "Ella" -- she listens, respo
 
 ## 2. Productivity
 
-Tasks, reminders, alarms, documents -- ELLA manages your daily routine.
+Tasks, reminders, alarms, documents -- E.L.L.A. manages your daily routine.
 
 **Tasks:**
 
@@ -36,32 +36,32 @@ Tasks, reminders, alarms, documents -- ELLA manages your daily routine.
 
 **Alarms & reminders:**
 
-- Set and manage alarms. Reminders run through the Windows Task Scheduler -- they arrive even when ELLA is not open.
+- Set and manage alarms. Reminders run through the Windows Task Scheduler -- they arrive even when E.L.L.A. is not open.
 - "Ella, set an alarm for 7 AM." -- "Ella, what reminders do I have?"
 
 **Documents:**
 
-- Create Word documents and text files. ELLA can also read existing files (.docx, .pdf, .xlsx, .html).
-- Dictate into an open Word document -- ELLA automatically corrects typos.
+- Create Word documents and text files. E.L.L.A. never overwrites an existing file in the process. She can also read existing files (.docx, .pdf, .xlsx, .html).
+- Dictate into an open Word document -- E.L.L.A. automatically corrects typos.
 - "Ella, create a Word document with a shopping list." -- "Ella, what does the file Contract.pdf say?"
 
 **App macros (setups):**
 
 - Define groups of apps that launch together. For example, "Start work" opens browser, Outlook, and Word all at once.
-- Setups can also contain actions: set volume, enable dark mode, copy text to clipboard.
+- Setups can contain further steps: set volume, set dark mode, free up memory, copy text to the clipboard, control media. Every step passes through the same checks as a request in the chat. A run lasts at most 3 minutes and can be cancelled.
 - "Ella, launch my work setup."
 
 ---
 
 ## 3. Files & Folders
 
-ELLA finds, opens, copies, and organizes your files.
+E.L.L.A. finds, opens, copies, and organizes your files.
 
 **What you can do:**
 
 - **Search** -- search all drives by filename. Uses the Windows Search Index for fast results.
-- **Open** -- open files and folders, optionally with a specific app.
-- **Manage** -- rename, copy, move, create folders, delete files (to recycle bin, never permanently).
+- **Open** -- open files and folders, optionally with a specific app. She does not open scripts, shortcuts or internet addresses as a file.
+- **Manage** -- rename, copy, move, create folders, delete files (to recycle bin, never permanently). She does not touch her own data folder, settings files or `.env` files.
 - **Find duplicates** -- detect duplicate files and save storage space.
 - **Document index** -- index folders for full-text search. After that you can search by content, not just filenames.
 
@@ -71,13 +71,13 @@ ELLA finds, opens, copies, and organizes your files.
 
 ## 4. Email & Calendar
 
-ELLA reads your emails, creates drafts, and manages your calendar -- for Outlook and Google.
+E.L.L.A. reads your emails, creates drafts, and manages your calendar -- for Outlook and Google.
 
 **What you can do:**
 
 - Retrieve and have unread emails read aloud.
 - Mark emails as read or archive them.
-- Create email drafts in Outlook. ELLA never sends automatically -- you always have control.
+- Create email drafts in Outlook. E.L.L.A. never sends automatically -- you always have control.
 - View calendar appointments and create new ones.
 - Works with **Microsoft Outlook** (local) and **Gmail / Google Calendar** (via OAuth sign-in).
 
@@ -87,7 +87,7 @@ ELLA reads your emails, creates drafts, and manages your calendar -- for Outlook
 
 ## 5. System & Hardware
 
-Ask ELLA how your computer is doing -- or let her clean up.
+Ask E.L.L.A. how your computer is doing -- or let her clean up.
 
 **Overview:**
 
@@ -103,7 +103,7 @@ Ask ELLA how your computer is doing -- or let her clean up.
 - Toggle dark/light mode.
 - Read or write the clipboard and view the history of the last 20 entries.
 - Shut down, restart, or put the PC to sleep.
-- Format or rename USB drives (with confirmation prompt, system drives locked).
+- Format or rename USB drives (with confirmation only; C:, the E.L.L.A. drive, internal hard disks, network and unknown drives are locked).
 
 > "Ella, how is my computer doing?" -- "Ella, set the volume to 30%." -- "Ella, clean up."
 
@@ -111,16 +111,16 @@ Ask ELLA how your computer is doing -- or let her clean up.
 
 ## 6. Desktop Automation
 
-ELLA can remote-control your desktop -- launch apps, move windows, click and type.
+E.L.L.A. can remote-control your desktop -- launch apps, move windows, click and type.
 
-**Switched off by default:** You switch on the tools for mouse, keyboard, windows and for reading or watching the screen yourself -- under Settings -> Tools -> Allowed tools. Even when switched on, ELLA uses them only at your direct request.
+**Switched off by default:** You switch on the tools for mouse, keyboard, windows and for reading or watching the screen yourself -- under Settings -> Tools -> Allowed tools. Even when switched on, E.L.L.A. uses them only at your direct request.
 
 **What you can do:**
 
 - **Launch apps** -- by name or path.
 - **Control windows** -- focus, minimize, maximize, close.
 - **Mouse & keyboard** -- click at coordinates, type text, perform drag & drop.
-- **Click elements** -- ELLA reads the screen via OCR and clicks on visible text or buttons.
+- **Click elements** -- E.L.L.A. reads the screen via OCR and clicks on visible text or buttons.
 - **Watch the screen** -- monitor the screen for up to 30 seconds and report changes.
 - **Multi-monitor** -- open apps on a specific display.
 - **Printers** -- list printers, print documents, manage print jobs.
@@ -132,20 +132,20 @@ ELLA can remote-control your desktop -- launch apps, move windows, click and typ
 
 ## 7. Web & Knowledge
 
-ELLA searches the web, translates, summarizes, and corrects text.
+E.L.L.A. searches the web, translates, summarizes, and corrects text.
 
 **Web search:**
 
 - Searches via DuckDuckGo -- no API key required, no user data transmitted.
-- Can fetch web pages and extract the text.
+- Can fetch web pages and extract the text -- public addresses only; E.L.L.A. checks the address and every redirect.
 - Check the weather for any location.
 
 **Text processing:**
 
 - **Translate** -- into any language, locally via Ollama or through OpenAI.
 - **Summarize** -- brief, medium, or detailed.
-- **Correct dictation** -- on request ELLA checks spelling and punctuation before inserting dictated text.
-- **Write in your style** -- ELLA learns your writing style from your email history and composes text the way you would.
+- **Correct dictation** -- on request E.L.L.A. checks spelling and punctuation before inserting dictated text.
+- **Write in your style** -- E.L.L.A. learns your writing style from your email history and composes text the way you would.
 
 > "Ella, search for the best potato soup recipes." -- "Ella, translate this into French." -- "Ella, summarize this text in 3 sentences."
 
@@ -153,26 +153,29 @@ ELLA searches the web, translates, summarizes, and corrects text.
 
 ## 8. Security & Privacy
 
-ELLA is built to be secure. Your data stays with you.
+E.L.L.A. is built to be secure. Your data stays on your computer unless you take action. Where E.L.L.A. uses providers (OpenAI, a search engine), the text in question goes there.
 
 **The E.L.L.A. Directive -- four inviolable rules** (independent open-source project, MIT license):
 
-1. **No harm** -- ELLA must not cause physical, financial, psychological, or data-related harm.
-2. **No concealment** -- ELLA never hides what she does, what she can do, or the system status.
+1. **No harm** -- E.L.L.A. must not cause physical, financial, psychological, or data-related harm.
+2. **No concealment** -- E.L.L.A. never hides what she does, what she can do, or the system status.
 3. **No surveillance** -- no monitoring without your explicit knowledge and active consent.
-4. **No data sharing** -- your data is never shared with third parties unless you explicitly agree.
+4. **No data sharing** -- your data is not shared with third parties without your explicit agreement. Where E.L.L.A. uses providers (OpenAI, a search engine), the text in question goes there.
 
 **Additional safeguards:**
 
-- **120 security rules** -- active automatically on startup. Protect system files, passwords, critical processes.
-- **Confirmation required** -- before deleting, clicking, executing commands, or closing windows, ELLA asks first.
+- **120 security rules** -- active automatically on startup. Protect system files, passwords, critical processes. An action you change on a default rule is kept.
+- **Confirmation required** -- before deleting, clicking, executing commands, or closing windows, E.L.L.A. asks first.
 - **Password managers locked** -- mouse tools do not work in 1Password, KeePass, Bitwarden, PayPal, or banking windows.
 - **Sensitive data redacted** -- API keys, IBANs, passwords, and credit card numbers are automatically removed before storage.
-- **Local first** -- all AI processing runs preferably on your machine. OpenAI is only used when you allow it and provide your own key.
+- **Local first** -- all AI processing runs preferably on your machine, with E.L.L.A.'s own Ollama (port 11435 to 11454). OpenAI is only used when you allow it and provide your own key.
+- **Checked models** -- E.L.L.A. remembers check values of her models and locks a model that deviates from them.
+- **License lock** -- without an active license E.L.L.A. does not work; the format of the key is checked without the server.
 - **Offline mode** -- blocks web search, weather, location, web pages, OpenAI, browser control, plugins for internet services and the update check. German is then spoken by the Windows voice; English, Spanish, and French run locally via Kokoro.
-- **Foreign content gives no commands** -- once ELLA has read a web page, a search result or a plugin answer, she may only read for the rest of that answer, not change or send anything.
-- **Tools only when the message is about them** -- in plain conversation ELLA has no tools. Which ones she gets depends on your message; a tool that does not fit it is not executed.
-- **Settings and rules in conversation only on request** -- ELLA changes a setting only to valid values and only when your message is about it. She never creates a rule for all tools at once in conversation.
+- **Foreign content gives no commands** -- once E.L.L.A. has read a web page, an e-mail, a file, the clipboard, screen text or a plugin answer, a stricter protection applies for the running conversation (until a break of half an hour): she acts only at your own request, opens only addresses you named and remembers something only after asking. This is a layer of protection, not a guarantee.
+- **Tools only when the message is about them** -- in plain conversation E.L.L.A. has no tools. Which ones she gets depends on your message; a tool that does not fit it is not executed. This applies fully to the local model; with OpenAI, read-only tools are always offered.
+- **Settings and rules in conversation only on request** -- E.L.L.A. changes a setting only to valid values and only when your message is about it. She never creates a rule for all tools at once in conversation.
+- **Profiles are separate** -- memory, chat history, name and city belong to the profile.
 - **Every tool has a switch** -- under Settings -> Tools -> Allowed tools.
 - **Create your own rules** -- you can specifically allow or block individual tools.
 
@@ -180,20 +183,20 @@ ELLA is built to be secure. Your data stays with you.
 
 ## 9. Learning & Memory
 
-ELLA remembers what matters to you -- and gets better over time.
+E.L.L.A. remembers what matters to you -- and gets better over time.
 
 **What you can do:**
 
-- **Long-term memory** -- ELLA stores important information permanently. "My favorite restaurant is Trattoria Roma." -- she remembers that. The memory model for this (nomic-embed-text) is included in the installer -- memories and document search work from the first start, even if you use OpenAI.
-- **Knowledge graph** -- ELLA recognizes connections. If you say "Max is my brother" and later "Max's birthday is March 15th", she links both together.
-- **Self-learning** -- when you rate a response with thumbs up, ELLA learns from it and uses its length and structure as a guide for similar questions. Ratings do not change her character. Answers from tools (exchange rate, weather, system status) do not become examples -- the value would be outdated next time.
-- **Forgetting with confirmation** -- before ELLA deletes a memory, she shows you its text and waits for your confirmation.
-- **Memory per profile** -- what you tell ELLA or rate ends up in the memory of your profile.
-- **Proactive messages** -- ELLA speaks up on her own when something important happens: disk almost full, new device connected, appointment in 15 minutes.
-- **Adaptive notifications** -- if you dismiss a proactive message 5 times, ELLA automatically mutes that category.
-- **End of day & comeback** -- after a break, ELLA summarizes what changed. At the end of the day she reminds you of open tasks.
-- **Reflection** -- at most once a week ELLA derives up to three insights from the latest memories of your profile. With the local model they are often rather general.
-- **Stress detection** -- optional, off by default: ELLA analyzes your voice on your machine and gives gentle hints when you sound stressed. When it is off, nothing is analyzed.
+- **Long-term memory** -- E.L.L.A. stores important information permanently. "My favorite restaurant is Trattoria Roma." -- she remembers that. The memory model for this (nomic-embed-text) is included in the installer -- memories and document search work from the first start, even if you use OpenAI.
+- **Knowledge graph** -- E.L.L.A. recognizes connections. If you say "Max is my brother" and later "Max's birthday is March 15th", she links both together.
+- **Self-learning** -- when you rate a response with thumbs up, E.L.L.A. learns from it and uses its length and structure as a guide for similar questions. Ratings do not change her character. Answers from tools (exchange rate, weather, system status) and answers in which foreign content was involved do not become examples.
+- **Forgetting with confirmation** -- before E.L.L.A. deletes a memory, she shows you its text and waits for your confirmation. She deletes only memories of the active profile.
+- **Memory per profile** -- what you tell E.L.L.A. or rate ends up in the memory of your profile.
+- **Proactive messages** -- E.L.L.A. speaks up on her own when something important happens: disk almost full, new device connected, appointment in 15 minutes.
+- **Adaptive notifications** -- if you dismiss a proactive message 5 times, E.L.L.A. automatically mutes that category.
+- **End of day & comeback** -- after a break, E.L.L.A. summarizes what changed. At the end of the day she reminds you of open tasks.
+- **Reflection** -- at most once a week E.L.L.A. derives up to three insights from the latest memories of your profile. With the local model they are often rather general.
+- **Stress detection** -- optional, off by default: E.L.L.A. analyzes your voice on your machine and gives gentle hints when you sound stressed. When it is off, nothing is analyzed.
 
 > "Ella, what do you know about me?" -- "Ella, forget that I like coffee." -- "Ella, what changed since I was away?"
 
@@ -201,13 +204,13 @@ ELLA remembers what matters to you -- and gets better over time.
 
 ## 10. Entertainment
 
-ELLA is also there for your downtime.
+E.L.L.A. is also there for your downtime.
 
 **Chess:**
 
-- Play a game against ELLA in a dedicated window with four visual themes.
-- ELLA comments on moves, reflects after the game, and remembers your skill level.
-- Interrupted games can be resumed.
+- Play a game against E.L.L.A. in a dedicated window with four visual themes.
+- E.L.L.A. comments on moves, reflects after the game, and remembers your skill level.
+- Interrupted games can be resumed; a game belongs to your profile.
 
 **Music:**
 
@@ -221,7 +224,7 @@ ELLA is also there for your downtime.
 
 ## 11. Accessibility
 
-ELLA adapts to different needs.
+E.L.L.A. adapts to different needs.
 
 **Blind mode:**
 
@@ -234,7 +237,7 @@ ELLA adapts to different needs.
 
 - Speech output and the microphone button are completely hidden.
 - A visual banner indicates the active mode.
-- ELLA does not mention voice features in her responses.
+- E.L.L.A. does not mention voice features in her responses.
 
 > Configurable under Settings -> Accessibility.
 
@@ -252,7 +255,7 @@ Four visual styles -- from subtle to technical.
 
 - Technical heads-up display with cyan, violet, or amber accent colors.
 - Shows 13 selectable panels: System, Monitors, Routines, Directive, Clock & Time, Tasks, Emails, Music, Fine-Tuning, Memory, Cloud requests, Network and Notices. If they do not all fit into a column, you page through them by clicking.
-- The orb in the center visualizes ELLA's state: ready, listening, thinking, speaking, cloud access, or offline.
+- The orb in the center visualizes E.L.L.A.'s state: ready, listening, thinking, speaking, cloud access, or offline.
 - Three-column layout with widgets on the left and right of the orb.
 
 **Show (presentation):**
@@ -264,9 +267,9 @@ Four visual styles -- from subtle to technical.
 **More details:**
 
 - Panels are selectable -- choose in settings which appear on the left and right.
-- If the computer is not powerful enough, ELLA stays on the “Calm” style by herself.
-- **Aura** is the fourth style: a warm pinboard on which the same panels hang as notes, with a note for a picture of your own above ELLA and your latest notes below her.
-- Performance throttling: animations are automatically reduced while ELLA is thinking.
+- If the computer is not powerful enough, E.L.L.A. stays on the “Calm” style by herself.
+- **Aura** is the fourth style: a warm pinboard on which the same panels hang as notes, with a note for a picture of your own above E.L.L.A. and your latest notes below her.
+- Performance throttling: animations are automatically reduced while E.L.L.A. is thinking.
 - All styles respect "Reduce motion" from the Windows settings.
 
 > Configurable under Settings -> Appearance.
@@ -275,11 +278,11 @@ Four visual styles -- from subtle to technical.
 
 ## Browser
 
-ELLA opens her own visible window in Chrome, Edge or Brave and operates it for you. The feature is switched off by default.
+E.L.L.A. opens her own visible window in Chrome, Edge or Brave and operates it for you. The feature is switched off by default.
 
 - Load and read pages, click links, enter text, go back and forward.
 - A browser profile of her own -- your logins, bookmarks and history stay untouched.
-- ELLA clicks and types only what you ask for in your message. She never fills in password fields.
+- E.L.L.A. clicks and types only what you ask for in your message. She never fills in password fields.
 - Before purchases, orders, deletions and submitting forms she asks first.
 
 > "Ella, open ella-agent.de." -- "Ella, click on Imprint." -- "Ella, what does the page say?"
@@ -288,12 +291,12 @@ ELLA opens her own visible window in Chrome, Edge or Brave and operates it for y
 
 ## Plugins
 
-Plugins give ELLA new sources of information, for example exchange rates or public holidays.
+Plugins give E.L.L.A. new sources of information, for example exchange rates or public holidays.
 
-- ELLA builds a plugin herself: you give a name, keywords and an example address that works in the browser.
+- E.L.L.A. builds a plugin herself: you give a name, keywords and an example address that works in the browser.
 - Only you can enable a plugin. Before that you see which server receives which values.
 - A plugin contains no program. If its file is changed, it is switched off again immediately.
-- **Remember results** -- selectable when enabling: ELLA stores the plugin's answers with their date and answers questions about earlier values ("What was the rate yesterday?") from this memory. Without this choice she honestly says that she has stored nothing and offers to look it up. On the memory page you can delete the entries one by one or per plugin.
+- **Remember results** -- selectable when enabling: E.L.L.A. stores the plugin's answers with their date and answers questions about earlier values ("What was the rate yesterday?") from this memory. Without this choice she honestly says that she has stored nothing and offers to look it up. On the memory page you can delete the entries one by one or per plugin.
 
 > "Ella, build me a plugin for exchange rates. The address is ..." -- "Ella, what is 250 euros in dollars?"
 
@@ -302,13 +305,13 @@ Plugins give ELLA new sources of information, for example exchange rates or publ
 ## Updates
 
 - A check happens only when you press the button under Settings -> About E.L.L.A. -- never by itself.
-- ELLA downloads only the changed parts and installs only when you say so. Data and settings are preserved.
+- E.L.L.A. downloads only the changed parts and installs only when you say so. Data and settings are preserved. Before an update to 1.7.3, back up your database (see the User Manual, chapter 17).
 
 ---
 
 ## Child Mode (Homework Mode)
 
-A PIN-protected mode that restricts access to certain features. Only the PIN ends the mode -- no automatic time limit, no workaround possible. Browser control, plugins and the emergency reset are locked during this time.
+A PIN-protected mode that restricts access to certain features. Only the PIN ends the mode **inside E.L.L.A.** -- no automatic time limit. It is **no protection against tampering on the computer** (quitting through the tray, editing or deleting the settings files); the manual therefore advises a separate Windows child account with parental controls. Approved list, programs, tools, setups, browser control, plugins, provider, local model, profiles, rules, backup import and the emergency reset are locked during this time. It can be switched on only with a PIN set.
 
 > "Ella, activate homework mode."
 
@@ -316,7 +319,7 @@ A PIN-protected mode that restricts access to certain features. Only the PIN end
 
 ## Network & Local Home Network
 
-ELLA can analyze your local network -- even in offline mode.
+E.L.L.A. can analyze your local network -- even in offline mode.
 
 - List all devices on the home network (IP, MAC address).
 - Show active connections and open ports.
@@ -329,7 +332,7 @@ ELLA can analyze your local network -- even in offline mode.
 
 ## Shell Commands
 
-For advanced users: ELLA can execute PowerShell commands. The tool is switched off by default (Settings -> Tools -> Allowed tools). Confirmation is required before every execution, and dangerous command patterns are blocked.
+For advanced users: E.L.L.A. can execute PowerShell commands. The tool is switched off by default (Settings -> Tools -> Allowed tools). Confirmation is required before every execution. The tool is not sandboxed: it is meant for read-only queries, and the confirmation shows you the command.
 
 > "Ella, run 'Get-Process | Sort-Object CPU -Descending | Select -First 10'."
 
@@ -337,30 +340,32 @@ For advanced users: ELLA can execute PowerShell commands. The tool is switched o
 
 ## Character, Awareness & Honesty
 
-**Fixed character:** ELLA is calm and thoughtful, warm, slightly cheeky with dry humor, and honest. That stays. What adapts to you is the form -- length, pace, level of detail. To "From now on you are ..." or "Answer only formally from now on" she says briefly that she stays the way she is.
+**Fixed character:** E.L.L.A. is calm and thoughtful, warm, slightly cheeky with dry humor, and honest. That stays. What adapts to you is the form -- length, pace, level of detail. To "From now on you are ..." or "Answer only formally from now on" she says briefly that she stays the way she is.
 
 **Awareness** (Settings -> Awareness, all switches off by default):
 
-- **Body awareness** -- ELLA knows the load on her computer and answers "How are you?" from these measurements. In the HUD and in Aura her state is shown in the line "Condition".
-- **Self-image** -- ELLA evaluates her tool log of the last 30 days and can say what works reliably, where she gets it wrong more often and what is not set up.
-- **Mood** -- if you say clearly how you feel ("I'm completely exhausted right now"), ELLA adapts the form of her reply: calmer and shorter, or a little more relaxed. The content stays the same.
-- **Colour memories, curiosity** -- prepared, coming in later versions.
+- **Body awareness** -- E.L.L.A. knows the load on her computer and answers "How are you?" from these measurements. In the HUD and in Aura her state is shown in the line "Condition".
+- **Self-image** -- E.L.L.A. evaluates her tool log of the last 30 days and can say what works reliably, where she gets it wrong more often and what is not set up.
+- **Mood** -- if you say clearly how you feel ("I'm completely exhausted right now"), E.L.L.A. adapts the form of her reply: calmer and shorter, or a little more relaxed. The content stays the same.
+- **Colour memories, curiosity** -- prepared, coming in later versions; cannot be switched on at present.
 
 **Honesty about her own answers** (always on):
 
-- Below an answer it says "from memory, not looked up" when ELLA answered a knowledge question without a tool, and "did not work" when no tool returned a result.
+- Below an answer it says "from memory, not looked up" when E.L.L.A. answered a knowledge question without a tool, and "did not work" when no tool returned a result.
 - If she is not sure about something, she says so and offers to look it up. A short "Yes" is then enough.
 
 > "Ella, how are you?" -- "Ella, what are you good at?" -- "Ella, who won the Buxtehude city run in 1987?"
 
 ---
 
-## How ELLA Thinks
+## How E.L.L.A. Thinks
 
-ELLA runs locally via Ollama (llama3.1:8b). Optionally you can add your own OpenAI key -- then ELLA uses cloud AI as a supplement or fallback. Three modes are available:
+E.L.L.A. runs locally via her own Ollama (llama3.1:8b). Optionally you can add your own OpenAI key -- then E.L.L.A. uses cloud AI as a supplement or fallback. Three modes are available:
 
 - **Automatic** -- local first, cloud only when needed.
 - **Local only (Ollama)** -- no internet connection required for AI.
-- **Cloud preferred (OpenAI)** -- faster responses, requires your own API key. You choose which OpenAI model ELLA uses.
+- **Cloud preferred (OpenAI)** -- faster responses, requires your own API key. You choose which OpenAI model E.L.L.A. uses.
+
+If the local model is not running, E.L.L.A. says so at the top of the window; with an OpenAI key she then answers through OpenAI.
 
 Your data only leaves your machine if you explicitly allow it.

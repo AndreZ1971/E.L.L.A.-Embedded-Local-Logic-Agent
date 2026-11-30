@@ -1,6 +1,6 @@
 # E.L.L.A. – Frequently Asked Questions (FAQ)
 
-Version 1.7.2 – as of 24 November 2026
+Version 1.7.3 – as of 30 November 2026 (working state)
 
 Every answer stands on its own. You can give this file, together with the [user manual](bedienungsanleitung.md), to E.L.L.A. to read – she then answers these questions right in the chat (see “Can E.L.L.A. answer questions about herself?”).
 
@@ -34,7 +34,7 @@ Not for the core: chat, memory, file search, system control, music and the local
 
 You need the internet for:
 
-- the license check at startup (without a connection the last stored check applies),
+- the license: when activating and afterwards at most every 30 days (if the license server cannot be reached after activation, the license stays active),
 - web search, weather, location and opening web pages,
 - the German voice from Microsoft (without internet the Windows voice speaks),
 - OpenAI, if you have entered your own key,
@@ -105,7 +105,7 @@ E.L.L.A. is a paid product. Price and offers are on [ella-agent.de](https://ella
 
 ### How does the license work?
 
-After the purchase you receive a license key of the form `ELLA-XXXX-XXXX-XXXX-XXXX`. You enter it on the first start. The license is tied to your computer. E.L.L.A. checks it at startup; without internet the last stored check applies.
+After the purchase you receive a license key of the form `ELLA-XXXX-XXXX-XXXX-XXXX`. You enter it on the first start. The license is tied to your computer. E.L.L.A. checks the format of the key at once, without asking the server, and the license itself when activating and afterwards at most every 30 days. If the server cannot be reached, E.L.L.A. does not lock you out; without an active license she does not work and you see the license window. More in the [User Manual](bedienungsanleitung.md), chapter 3.
 
 ### Are there running costs?
 
@@ -271,7 +271,7 @@ Switch on dictation mode, in the settings or with `Ctrl+Alt+Space`. E.L.L.A. typ
 
 ### Can E.L.L.A. tell whether I am tense?
 
-On request, yes: **Settings → Awareness → Voice Stress Detection → Enable voice analysis**. E.L.L.A. then measures the volume, pitch and sound of your voice during voice input and answers more calmly when it sounds tense. The analysis runs inside E.L.L.A. itself, without an extra program and without the internet. The switch is off by default; without your consent your voice is not analyzed at all. The thresholds are not yet calibrated on real voices – the assessment can be wrong. Homework mode and the emergency reset do not turn this switch off.
+On request, yes: **Settings → Awareness → Voice Stress Detection → Enable voice analysis**. E.L.L.A. then measures the volume, pitch and sound of your voice during voice input and answers more calmly when it sounds tense. The analysis runs inside E.L.L.A. itself, without an extra program and without the internet. The switch is off by default; without your consent your voice is not analyzed at all. The thresholds are not yet calibrated on real voices – the assessment can be wrong. In homework mode voice stress detection is off, and the emergency reset turns it off as well.
 
 Recognising your mood from the text of your messages is a separate switch in the same tab: **Recognise mood** (see “What is “Awareness” in the settings?”).
 
@@ -321,7 +321,7 @@ No. She uses a browser profile of her own. Your normal profile with logins, book
 
 ### Can a web page give E.L.L.A. commands?
 
-No. E.L.L.A. clicks and types only what you asked for in your message. Once she has read foreign content, she may only read for the rest of that answer – not change or send anything. She never fills in password fields. Before purchases, orders, deletions and submitting forms she asks first.
+No. E.L.L.A. clicks and types only what you asked for in your message. Once she has read foreign content (web page, e-mail, file, clipboard, plugin answer), a stricter protection applies for the running conversation (until a break of half an hour): she acts only at your own request, opens only addresses you named and remembers something only after asking (User Manual, chapter 4). This is a layer of protection, not a guarantee. She never fills in password fields. Before purchases, orders, deletions and submitting forms she asks first.
 
 ### Why does E.L.L.A. not click in the browser?
 
@@ -377,7 +377,7 @@ Yes, but only after asking, and only into the recycle bin. You can restore the f
 
 ### Can E.L.L.A. format drives?
 
-The system drive `C:` and the drive E.L.L.A. is installed on are always locked, as are network and CD drives. For other drives E.L.L.A. asks explicitly.
+The system drive `C:` and the drive E.L.L.A. is installed on are always locked, as are internal hard disks, network and CD drives and unrecognised drives. Only for USB drives and other removable media does E.L.L.A. ask explicitly.
 
 ### Which documents can E.L.L.A. read?
 
@@ -472,7 +472,7 @@ Yes, at most once a week. She then derives up to three insights from the latest 
 
 ### Can I back up my memory or take it to another computer?
 
-Yes, under **Settings → Backup**. The backup contains memories, rules, alarms, tasks and setups.
+Yes, under **Settings → Backup**. The backup contains memories, rules, alarms, tasks and setups and applies to the **active profile**: it contains only that profile's data and is put into the active profile when loaded. “Replace” replaces only the memories of this profile; rules, alarms, tasks and setups are only added. In homework mode nothing can be loaded. For a complete state before an update (chat history included), also back up the database with `mysqldump`.
 
 ---
 
@@ -490,13 +490,13 @@ No. To “From now on you are …”, “Forget your personality” or “Answer
 
 A tab of its own: **Settings → Awareness**. A short text at the top explains how it works. Below are five switches that define what E.L.L.A. may perceive about herself and about you, and the voice stress detection:
 
-| Switch          | Status                                                                      |
-| --------------- | --------------------------------------------------------------------------- |
-| Body awareness  | available                                                                   |
-| Self-image      | available                                                                   |
-| Recognise mood  | available                                                                   |
-| Colour memories | note “coming”: already notes the mood for new memories, does not use it yet |
-| Curiosity       | coming in a later version, does nothing yet                                 |
+| Switch          | Status                                                         |
+| --------------- | -------------------------------------------------------------- |
+| Body awareness  | available                                                      |
+| Self-image      | available                                                      |
+| Recognise mood  | available                                                      |
+| Colour memories | note “coming”: not finished, cannot be switched on             |
+| Curiosity       | coming in a later version, cannot be switched on, does nothing |
 
 ### What does “Recognise mood” do?
 
@@ -607,7 +607,7 @@ A red notice with the reason appears in the chat. A refusal by the Directive can
 
 ### E.L.L.A. says the function is disabled. What now?
 
-The tool for it is switched off. Under **Settings → Tools → Allowed tools** each of the 123 tools has a switch. Switch the tool on and click **Save**.
+The tool for it is switched off. Under **Settings → Tools → Allowed tools** each of the 124 tools (123 fixed ones plus “Load setup”, which is only offered when setups exist; 110 on by default, 14 off) has a switch. Switch the tool on and click **Save**.
 
 ### Which tools are switched off by default?
 
@@ -633,15 +633,17 @@ E.L.L.A. only runs a tool when it fits your message. Shutting down, restarting a
 
 ### Can several people use E.L.L.A.?
 
-Yes. Under **Settings → Google & Profiles** you create profiles. Every profile has a memory of its own. A profile can be protected with a PIN.
+Yes. Under **Settings → Google & Profiles** you create profiles. Every profile has a memory of its own, its own chat history and its own name and place (fields **Your name** and **Your city** in the same tab). A profile can be protected with a PIN; the PIN protects the switch into the profile, not the reading of the data on your computer. After the update to 1.7.3 everything from before is in the first profile “Standard”.
 
 ### What is homework mode?
 
-A mode for children: only the approved programs can be opened. Browser control and plugins are locked. You set it up under **Settings → Mode**.
+A mode for children: only the approved programs can be opened. Browser control, plugins, setups, provider, local model, profiles and rules are locked. You set it up under **Settings → Mode** and can switch it on only with a PIN set.
+
+**Important:** The mode works inside E.L.L.A. It is no protection against tampering on the computer: anyone who quits E.L.L.A. through the icon in the notification area, or edits or deletes the settings files, gets around it. Additionally set up a separate Windows child account with parental controls for the child. A hardening is planned for a later version.
 
 ### How do I end homework mode?
 
-Only with the PIN. The mode does not expire by itself.
+Only with the PIN, inside E.L.L.A. The mode does not expire by itself.
 
 ### I forgot the homework mode PIN. What now?
 
@@ -651,7 +653,7 @@ If the mode is currently running, the emergency reset is locked. This is intenti
 
 ### What does the emergency reset do?
 
-The emergency reset at the top of the settings puts E.L.L.A. back to safe defaults: local default model, default tools, browser control, all plugins, the five awareness switches and voice stress detection off. The homework mode PIN is deleted. Programs, setups and rules are preserved. While homework mode is running it is locked.
+The emergency reset at the top of the settings puts E.L.L.A. back to safe defaults: local default model, default tools, browser control, all plugins, the five awareness switches and voice stress detection off. The homework mode PIN is deleted, and released model deviations are withdrawn. Programs, setups and rules are preserved. The emergency reset is also the only way to factory settings; if you delete the settings file by hand, E.L.L.A. restores the backup at the next start. While homework mode is running it is locked.
 
 ### Which aids are there for blind and deaf users?
 
@@ -702,6 +704,18 @@ E.L.L.A. names the reason: connection interrupted, file damaged or not enough di
 
 Say “Run self-test” – E.L.L.A. then checks her most important components and tells you the result.
 
+### At the top it says “The local model isn't running right now …”.
+
+E.L.L.A.'s own Ollama is not running. With an OpenAI key E.L.L.A. answers through OpenAI; without one the AI functions are unavailable. Saving memories and reading documents will work again once the model is running. Restart E.L.L.A. She never uses another Ollama on your computer (User Manual, chapter 16).
+
+### A model is locked. Why?
+
+E.L.L.A. remembers check values of her models. If a model deviates from them, she locks it and shows a dialog. There you reload the model or explicitly release the deviation (not in homework mode). For the memory model you can restore it from the package.
+
+### Do I have to do anything before the update to 1.7.3?
+
+Back up the database with `mysqldump`. Default rules changed in 1.7.2 are reset once at the first start; check them under **Settings → Rules**. Everything from before lands in the first profile “Standard”. Details: User Manual, chapter 17.
+
 ### E.L.L.A. only talks instead of doing something.
 
 She only gets tools when your message shows what it is about. In plain conversation she has none. Name the thing: “Open the calculator”, “Set the volume to 30 percent”, “Search the internet for …”.
@@ -740,6 +754,6 @@ Under **Settings → About E.L.L.A.** you copy the most important details about 
 
 ---
 
-_E.L.L.A. v1.7.2_
+_E.L.L.A. v1.7.3_
 
 _Further documentation: [User manual](bedienungsanleitung.md) – [Hardware](hardware.md) – [Network connections](network.md) – [Plugins](plugins.md)_

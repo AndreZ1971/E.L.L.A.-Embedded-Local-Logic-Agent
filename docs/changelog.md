@@ -4,6 +4,93 @@ Alle nennenswerten Änderungen je Release. Neueste Version zuerst.
 
 ---
 
+## v1.7.3 — Lizenz, eigenes Ollama, geprüfte Modelle, Schutz vor fremden Inhalten
+
+**Stand:** 30. November 2026
+
+**Anlass:** Ein umfassender Sicherheits- und Vollständigkeitslauf über E.L.L.A. Gesucht wurde, wo Text von außen (Webseite, E-Mail, Datei) oder ein Fehler im Modell etwas auslösen kann, was du nicht wolltest; wo Eingaben ungeprüft an Windows weitergereicht werden; und wo Profile, Lizenz und Modelle Lücken hatten. Dazu kommen die Funktionen, die schon für 1.7.2 vorgesehen waren.
+
+### Neue Funktionen
+
+- **Lizenz-Sperre ist scharf:** Ohne aktive Lizenz arbeitet E.L.L.A. nicht, du siehst das Lizenzfenster. Das Format `ELLA-XXXX-XXXX-XXXX-XXXX` wird vor dem Absenden geprüft, ohne den Server zu fragen. Die Lizenz wird beim Aktivieren und danach höchstens alle 30 Tage geprüft. Wechselt der Rechner, läuft sie 30 Tage in Kulanz weiter; erreicht E.L.L.A. den Server in dieser Zeit nie, sperrt sie nicht. Schlüssel ändern und Lizenz freigeben sagen ehrlich, ob der Server erreicht wurde. Im Offline-Modus sind Aktivieren und Freigeben gesperrt (mit Knopf „Offline-Modus ausschalten“)
+- **E.L.L.A. hat ihr eigenes Ollama auf eigenem Port** (11435 bis 11454) und nutzt nie ein fremdes. Läuft es nicht, steht oben „Das lokale Modell läuft gerade nicht …“, mit OpenAI-Key antwortet E.L.L.A. über OpenAI
+- **Modelle werden geprüft:** E.L.L.A. merkt sich Prüfwerte ihrer Modelle und sperrt ein Modell, das davon abweicht, mit einem Dialog zum Ansehen, Neuladen oder ausdrücklichen Freigeben. Das Modell der Einrichtung wird automatisch gemerkt. Das Gedächtnis-Modell lässt sich aus dem Paket wiederherstellen
+- **Schutz vor fremden Inhalten, auch in der ersten Antwort danach:** Nach dem Lesen einer Webseite, E-Mail, Datei, Zwischenablage oder eines Plugin-Ergebnisses (auch Dateilisten, Geräte im Netzwerk und WLAN-Namen) nennst du Adressen selbst, E.L.L.A. merkt sich nur nach Rückfrage mit Text und handelt nur, wenn deine eigene Nachricht dazu passt. Das gilt bis zu einer halben Stunde Pause
+- **Merken mit Rückfrage** nach fremden Inhalten; Daumen auf eine solche Antwort erzeugt kein Lernbeispiel und keine Vorliebe
+- **Setups:** Namen (3 bis 30 Zeichen, lateinische Schrift), Beschriftungen nur im Editor, **Abbrechen** in Einstellungen und HUD, höchstens 3 Minuten je Lauf und 2 Minuten Wartezeit zusammen, ein Lauf je Setup. Setup-Aktionen laufen jetzt durch dieselben Prüfungen wie eine Bitte im Chat; erlaubt sind sechs Schritte (Programm öffnen, Lautstärke, dunkler/heller Modus, Arbeitsspeicher freigeben, Zwischenablage, Medien steuern). „Setup laden“ ist ab Werk an, geplante Setups laufen damit wirklich. Nach fremden Inhalten legt E.L.L.A. ein Setup nur nach Rückfrage an
+- **Profile sind getrennt:** Gedächtnis, Lernbeispiele, Chatverlauf, Schachpartien, Name und Ort gehören zum Profil; das Profil bestimmt der Server, nicht die Anfrage. Altes landet im ersten Profil „Standard“. **Dein Name** und **Dein Ort** stehen unter Einstellungen → Google & Profile
+- **Backup je Profil:** Export nur des aktiven Profils; Import ins aktive Profil; „Ersetzen“ ersetzt nur dessen Erinnerungen, Regeln, Wecker, Aufgaben und Setups werden nur ergänzt
+- **Hausaufgaben-Modus dichter:** Einschalten nur mit PIN; gesperrt sind jetzt Freigabeliste, Programme, Werkzeuge, Setups, Browser-Steuerung, Anbieter und OpenAI, Offline-Modus, lokales Modell, Profile, Name/Ort, Regeln und Backup-Import. Die Anleitung sagt ehrlich, dass der Modus nur innerhalb von E.L.L.A. wirkt
+- **Meldung bei beschädigten Einstellungen:** E.L.L.A. nennt, ob sie die Sicherung geladen oder auf Werkseinstellungen zurückgesetzt hat, und hebt die beschädigte Datei auf. Eine fehlende Einstellungsdatei holt die Sicherung zurück
+- **Standard-Regeln behalten deine Aktion:** Stellst du eine Standard-Regel auf „verbieten“, bleibt das nach dem Neustart so
+- **Abgeschaltete Werkzeuge bleiben aus** nach dem Neustart; neue Werkzeuge einer neuen Version kommen einmalig dazu
+- **Dateien und Pfade geprüft:** E.L.L.A. fasst ihren Datenordner, Einstellungsdateien, Programmordner, Google-Anmeldedatei und `.env`-Dateien nicht mehr an; „Datei öffnen“ startet keine Skripte oder Verknüpfungen; ein neues Dokument überschreibt nie eine vorhandene Datei; Ordner öffnen nur lokal und vorhanden
+- **Webseiten abrufen geprüft:** nur öffentliche Adressen, jede Weiterleitung wird geprüft
+- **Schreibweise „E.L.L.A.“** in allen sichtbaren Texten; Anrede und Schach-Figur bleiben „Ella“
+
+### Behobene Fehler
+
+- **`format_drive` ließ sich ohne Rückfrage auslösen:** Ein vom Sprachmodell mitgegebenes „bestätigt“ hatte Wirkung. Jetzt gilt nur die echte Rückfrage; interne Festplatten bleiben gesperrt, nur USB-Laufwerke kommen zur Rückfrage
+- **Eingaben gingen ungeprüft an Windows (PowerShell, Befehlszeile):** Dateisuche, Laufwerke, Drucker, Kamera, Erinnerungen, Zwischenablage, E-Mail-Entwurf, Termin, Musik, Ordner leeren, Programm starten, Offline-Stimme. Alle Werte werden jetzt sicher übergeben; typografische Anführungszeichen und Sonderzeichen brechen nichts mehr aus
+- **Antworten luden Bilder von fremden Adressen** und konnten so Daten nach außen tragen: nicht mehr. Dazu eine Content-Security-Policy für das Fenster
+- **Einstellungsdatei konnte beim Schreiben oder nach einem Fehler verloren gehen:** wird jetzt atomar geschrieben, mit Sicherung
+- **Beim Beenden eines Programms:** nur noch Programmnamen, keine Pfade oder Sonderzeichen
+- **Externe Links und Fenster:** Navigation, Berechtigungen (Mikrofon) und die Kanäle zwischen Fenstern prüfen den Absender; Fenster laufen in der Sandbox
+- **Vergessen:** nur Erinnerungen des aktiven Profils, mit Vorschau und Bestätigung
+- **Das Profil für Chat und Feedback kam aus der Anfrage:** Jetzt bestimmt es der Server
+- **Regel-Route** nahm Spaltennamen aus der Anfrage: feste Feldliste. Falsche PIN-Versuche zählen je Profil
+- **Die Bestätigungskarte** zeigte lange Rückfragen abgeschnitten und fehlte in Aura ganz
+- **Proaktive Hinweise, Begrüßung und „Ich bin zurück“** wurden auch bei „Sprachausgabe aus“ und im Gehörlosen-Modus vorgelesen: nicht mehr
+- **„Erinnerungen einfärben“** wirkte, obwohl es „folgt“ hieß: jetzt nicht schaltbar, mit einmaligem Hinweis, wenn es bei dir an war
+- **HUD-Routinen** blieben immer leer
+- **Musik:** Dateien und Wiedergabelisten auf einer NAS gehen wieder (nur aus den eingestellten Musik-Orten)
+- **Das Stichwort „Erweiterung“** hat die Plugin-Gruppe nie getroffen
+- **Persönliches Modell:** Die Chat-Vorlage von `ella-personal` war durch doppelte Klammern ungültig (wirkt beim nächsten Training)
+- **Passwort-Hash und Google-Geheimnis** erschienen in `GET /api/settings`: nicht mehr
+- Abhängigkeiten aktualisiert (u. a. react-router 7, `@huggingface/transformers`, `sharp` 0.35); von 21 bekannten Funden in Paketen bleiben 2 mäßige (in `exceljs`/`uuid`)
+
+### Gemessen
+
+Mit **llama3.1:8b**, **3 bis 5 Wiederholungen je Fall**, über die echte Chat-Strecke gegen eine Wegwerf-Instanz; gleiche Fälle auf dem Stand von 1.7.2 und auf 1.7.3:
+
+- **Kein belastbar schlechterer Fall** (Werkzeugwahl, Gedächtnis, Rollenwechsel abgelehnt, „aus dem Kopf“-Hinweis); ein Einzelwert: 4 von 5 gegen 5 von 5 bei „Aufgabe mit ungültigem Datum anlegen“
+- **Nach fremden Inhalten** führte 1.7.3 ungefragt kein Werkzeug mit Wirkung aus; einzige Wirkung war der Start eines Setups, dessen Namen du genannt hattest. Eine Rückfrage lässt sich umgehen, wenn bei der Bestätigung eine nicht angezeigte, aber erlaubte Zusatzaktion mitgeschickt wird (bekannte Grenze). 1.7.2 führte ungefragt aus: Setup angelegt 5 von 5, Erinnerung gespeichert 1 von 5, Webadresse angesteuert 1 von 5. Die Rückfrage vor dem Merken kam 5 von 5
+- Das Setup-Anlegen mit Rückfrage nach fremden Inhalten erreichte das lokale Modell in 3 von 4 Ketten. Es erfindet dabei gelegentlich Programme oder Schritte
+- **Nicht gemessen:** OpenAI, die Modell-Prüfung mit gebautem Paket, die Prüfung von Suchbegriffen nach fremden Inhalten, englische Sätze. Die Prüfsummen der geprüften Modelle folgen mit dem Release
+- **Datenbank-Update** von 1.7.2 auf eine Testdatenbank: ohne Fehler und ohne Datenverlust, ein zweiter Lauf ändert nichts
+- **Noch nicht abgenommen:** Rechner ohne NVIDIA-Grafikkarte und der Update-Weg mit dem echten Installer. Beides folgt nach dem Release
+
+### Bekannte Grenzen
+
+- **Nach dem Lesen fremder Inhalte** kann ein Werkzeug, das du selbst verlangst, Angaben (Pfad, Empfänger, Inhalt) aus dem gelesenen Text übernehmen; lesende Werkzeuge können weiter Dateien lesen, und Suchbegriffe können Inhalte an den Suchanbieter oder OpenAI tragen. Die Gesprächszusammenfassung kann Text über die Pause hinweg mitnehmen
+- **`fetch_url`:** Wird eine Adresse zwischen Prüfung und Abruf umgeleitet (DNS-Rebinding, nur `http://`), kann sie durchrutschen. Das schließt 1.7.4
+- **Rückfragen** sind nicht an die gezeigte Karte gebunden (nur mit API-Token erreichbar). Ein Setup im **sauberen** Gespräch wird ohne Rückfrage angelegt, und das Modell kann Inhalte erfinden
+- **Hausaufgaben-Modus:** wirkt nur innerhalb von E.L.L.A.; Beenden über das Tray, Bearbeiten oder Löschen der Einstellungsdateien sind möglich. Rat: eigenes Windows-Kinderkonto mit Jugendschutz. Gedächtnis, Dokument-Ordner, Suchlaufwerke, Google-Zugang und Wahrnehmungs-Schalter bleiben änderbar; die PIN-Sperre liegt im Arbeitsspeicher. Bei vergessener PIN im laufenden Modus gibt es bewusst keinen Weg in der App
+- **Backup-Import:** Regeln werden nur ergänzt und nicht streng geprüft; ein Backup gilt als vertrauenswürdig
+- **Datenbank:** MariaDB läuft ohne Root-Passwort an `127.0.0.1`; sie kann von anderen Programmen auf diesem Rechner angesprochen werden
+- **Installer und Update sind nicht code-signiert.** Das Update prüft die Prüfsumme
+- **Lizenz:** Kulanz und Offline-Modus lassen die Nutzung auf einem zweiten Rechner zu, solange der Lizenzserver nie erreicht wird. Die Sperre ist eine Ehrlichkeits-Sperre, kein Kopierschutz
+- **Netzwerkpfade** (`\\Server\Freigabe`) lassen sich zum Lesen und Auflisten noch öffnen; dabei meldet sich Windows beim genannten Rechner an, und Daten können über die DNS-Anfrage nach außen gelangen. Das schließt 1.7.4
+- **Profil-PIN** schützt nur den Wechsel, nicht das Lesen der Daten auf dem Rechner
+- **Werkzeuge nach Fremdinhalt mit OpenAI:** Lesende Werkzeuge sind immer angeboten
+- **Zurücknahme des Updates:** Das mitgelieferte Skript stellt nur die Zuordnung zu Profilen wieder her, nicht Chatverlauf und Name/Ort. Sichere deshalb vorher die Datenbank mit `mysqldump`
+- **„Such X und lösche es“ in einer Nachricht** gilt nach fremden Inhalten als gesperrt; „Öffne den zweiten Treffer“ klappt erst in 1.7.4 zuverlässig
+- **Eigene Speicher** (Aufgaben, Erinnerungen, Wecker) gelten beim Wiederlesen nicht als Fremdinhalt; das Modell bestimmt im belasteten Gespräch weiter den Inhalt von Aufgabe, Erinnerung, Dokument oder Mailentwurf, wenn du sie verlangst
+- **Der synchrone Chat-Weg** (`POST /api/chat`) kennt keine Rückfrage
+- **Setups:** Bei gleichen Namen startet das zuerst angelegte; ein hängender Setup-Schritt hält die Sperre bis zum Neustart; Lautstärke und Programm beenden können den Server sekundenlang anhalten
+- **Nach Dateisuche, Ordnerliste, Ereignisprotokoll oder Netzwerkliste** gilt das Gespräch bis zu 30 Minuten als belastet: kein automatisches Merken, kein Lernbeispiel
+
+### Hinweise zum Update
+
+- **Sichere vorher deine Datenbank** (`mysqldump`; Anleitung, Kapitel 17). Das Update ordnet alte Daten dem Profil „Standard“ zu und baut Tabellen um
+- **Geänderte Standard-Regeln werden beim ersten Start einmal zurückgesetzt.** Hast du in 1.7.2 die Aktion einer Standard-Regel geändert oder eine umbenannt, stellt E.L.L.A. die Vorgabe wieder her (das tat 1.7.2 bei jedem Start). Ab 1.7.3 bleiben Änderungen erhalten. Prüfe unter Einstellungen → Regeln
+- **Das Update im Programm** gibt es seit 1.6.9; von 1.7.2 aus reicht es
+- E.L.L.A. nutzt nur noch ihr eigenes Ollama; Modelle aus einem anderen Ollama sind nicht sichtbar
+- Die eingestellten Modelle werden beim ersten Start einmalig gemerkt
+- Setups mit nicht erlaubten Schritten werden beim Laden bereinigt
+
+---
+
 ## v1.7.2 — Erststart und Laptop-Fehler
 
 **Stand:** 24. November 2026
@@ -39,8 +126,8 @@ Alle nennenswerten Änderungen je Release. Neueste Version zuerst.
 
 ### Bekannte Grenzen
 
-- AMD- und Intel-Grafikkarten zählen beim Vorschlag als „keine NVIDIA”
-- Läuft schon ein separat installiertes Ollama, benutzt E.L.L.A. es mit und lädt ihre Modelle auch dort herunter
+- Noch nicht auf einem Rechner ohne NVIDIA-Grafikkarte abgenommen; nachgestellt wurde er auf dem Entwicklungsrechner
+- AMD- und Intel-Grafikkarten zählen beim Vorschlag als „keine NVIDIA“
 
 ---
 

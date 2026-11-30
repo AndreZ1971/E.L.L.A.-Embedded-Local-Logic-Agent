@@ -1,21 +1,21 @@
 # Wann verbindet sich E.L.L.A. mit dem Internet?
 
-Version 1.7.2
+Version 1.7.3
 
 **Keine Telemetrie. Kein Tracking. Kein Cloud-Zwang.**
 E.L.L.A. sendet keine Nutzungsdaten, keine Fehlerberichte und keine Auswertungen an uns oder Dritte.
 
-Verbindungen gibt es nur für Funktionen, die du nutzt oder einschaltest – und für die Lizenzprüfung beim Start.
+Verbindungen gibt es nur für Funktionen, die du nutzt oder einschaltest – und für die Lizenzprüfung (beim Aktivieren und danach im Regelfall höchstens alle 30 Tage; nach einem Rechnerwechsel oder einem Widerruf öfter).
 
 ---
 
 ## Übersicht aller Verbindungen
 
-### Immer beim Start
+### Lizenzprüfung
 
-| Verbindung        | Ziel         | Was wird gesendet                                                                                     | Abschaltbar?                                                                    |
-| ----------------- | ------------ | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| **Lizenzprüfung** | Lizenzserver | Lizenzschlüssel und ein Fingerabdruck der Hardware (SHA-256 aus Rechnername, Prozessor, Netzadressen) | Nein. Ohne Internet oder im Offline-Modus gilt die zuletzt gespeicherte Prüfung |
+| Verbindung        | Ziel         | Was wird gesendet                                                                                     | Abschaltbar?                                                                                                                                                                                                                                                                                   |
+| ----------------- | ------------ | ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Lizenzprüfung** | Lizenzserver | Lizenzschlüssel und ein Fingerabdruck der Hardware (SHA-256 aus Rechnername, Prozessor, Netzadressen) | Im Offline-Modus: ja — dann wird der Server nie gefragt (Aktivieren und Freigeben sind gesperrt). Sonst: beim Aktivieren und danach im Regelfall höchstens alle 30 Tage (nach einem Rechnerwechsel oder einem Widerruf öfter); ist der Server danach nicht erreichbar, bleibt die Lizenz aktiv |
 
 ### Deutsche Sprachausgabe
 
@@ -27,13 +27,13 @@ Englisch, Französisch und Spanisch spricht eine lokale Stimme (Kokoro) ohne Ver
 
 ### Einmalige Downloads
 
-| Was                                                                  | Woher                                  | Größe ca.            | Wann                                                                                                                  |
-| -------------------------------------------------------------------- | -------------------------------------- | -------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| Sprachmodell (Standard: `llama3.1:8b`)                               | Ollama-Registry (`registry.ollama.ai`) | 5 GB, je nach Modell | nach der Modellwahl beim ersten Start                                                                                 |
-| Lokale Stimme Kokoro (EN/FR/ES)                                      | Hugging Face (`huggingface.co`)        | 80 MB                | beim ersten Start                                                                                                     |
-| Modell für die lokale Spracherkennung (`onnx-community/whisper-medium-ONNX`) | Hugging Face (`huggingface.co`) | 0,9 GB               | bei der ersten Spracheingabe; ist die Spracheingabe eingeschaltet, schon beim Start. Mit Fortschrittsanzeige |
+| Was                                                                          | Woher                                  | Größe ca.            | Wann                                                                                                         |
+| ---------------------------------------------------------------------------- | -------------------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Sprachmodell (Standard: `llama3.1:8b`)                                       | Ollama-Registry (`registry.ollama.ai`) | 5 GB, je nach Modell | nach der Modellwahl beim ersten Start                                                                        |
+| Lokale Stimme Kokoro (EN/FR/ES)                                              | Hugging Face (`huggingface.co`)        | 80 MB                | beim ersten Start                                                                                            |
+| Modell für die lokale Spracherkennung (`onnx-community/whisper-medium-ONNX`) | Hugging Face (`huggingface.co`)        | 0,9 GB               | bei der ersten Spracheingabe; ist die Spracheingabe eingeschaltet, schon beim Start. Mit Fortschrittsanzeige |
 
-Das **Gedächtnis-Modell** `nomic-embed-text` liegt seit v1.7.1 im Installer und wird beim ersten Start ohne Verbindung übernommen. Nur wenn es trotzdem fehlt – etwa weil E.L.L.A. ein separat installiertes Ollama mitbenutzt –, lädt sie es einmalig aus der Ollama-Registry (`registry.ollama.ai`, 0,3 GB) nach.
+Das **Gedächtnis-Modell** `nomic-embed-text` liegt seit v1.7.1 im Installer und wird beim ersten Start ohne Verbindung übernommen. Nur wenn es trotzdem fehlt, lädt E.L.L.A. es einmalig aus der Ollama-Registry (`registry.ollama.ai`, 0,3 GB) in ihr eigenes Ollama nach.
 
 Ohne Internet funktioniert die allererste lokale Spracheingabe nicht, weil das Modell dafür noch fehlt; ein gescheiterter Download wird bei der nächsten Aufnahme erneut versucht. Das Modell landet im Datenordner (`…\ELLA\whisper-cache`).
 
@@ -94,7 +94,7 @@ Der Schalter unter **Einstellungen → Tools → Offline-Modus** sperrt:
 - Plugins für Dienste im Internet
 - die Update-Prüfung und den Update-Download
 - die deutsche Microsoft-Stimme – stattdessen spricht die Windows-Stimme
-- die Lizenzprüfung beim Server – es gilt die gespeicherte Prüfung
+- die Lizenzprüfung beim Server – der Server wird nie gefragt, eine bereits aktive Lizenz bleibt aktiv
 
 Weiter verfügbar bleiben die Funktionen im eigenen Netz (Geräte im Netzwerk, Verbindungen) und Plugins für Geräte im Heimnetz.
 
@@ -104,7 +104,7 @@ Weiter verfügbar bleiben die Funktionen im eigenen Netz (Geräte im Netzwerk, V
 
 E.L.L.A. arbeitet im Kern lokal. Verbindungen nach außen gibt es nur für:
 
-1. die Lizenzprüfung beim Start
+1. die Lizenzprüfung (beim Aktivieren und danach im Regelfall höchstens alle 30 Tage; nach einem Rechnerwechsel oder einem Widerruf öfter)
 2. die deutsche Sprachausgabe (Microsoft), außer im Offline-Modus
 3. Online-Funktionen, die du nutzt (Websuche, Wetter, Standort, Webseiten, Browser, E-Mail)
 4. Plugins, denen du zugestimmt hast

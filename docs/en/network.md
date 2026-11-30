@@ -1,21 +1,21 @@
 # When does E.L.L.A. connect to the internet?
 
-Version 1.7.2
+Version 1.7.3
 
 **No telemetry. No tracking. No forced cloud.**
 E.L.L.A. sends no usage data, no error reports and no analytics to us or to third parties.
 
-Connections exist only for features you use or switch on – and for the license check at startup.
+Connections exist only for features you use or switch on – and for the license check (on activation and then, as a rule, at most every 30 days; more often after a machine change or a revocation).
 
 ---
 
 ## Overview of all connections
 
-### Always at startup
+### License check
 
-| Connection        | Destination    | What is sent                                                                                           | Can it be switched off?                                               |
-| ----------------- | -------------- | ------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------- |
-| **License check** | License server | License key and a fingerprint of the hardware (SHA-256 of computer name, processor, network addresses) | No. Without internet or in offline mode the last stored check applies |
+| Connection        | Destination    | What is sent                                                                                           | Can it be switched off?                                                                                                                                                                                                                                                                  |
+| ----------------- | -------------- | ------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **License check** | License server | License key and a fingerprint of the hardware (SHA-256 of computer name, processor, network addresses) | In offline mode: yes — the server is never asked then (activating and releasing are blocked). Otherwise: on activation and then, as a rule, at most every 30 days (more often after a machine change or a revocation); if the server is unreachable afterwards, the license stays active |
 
 ### German voice output
 
@@ -27,13 +27,13 @@ English, French and Spanish are spoken by a local voice (Kokoro) without a conne
 
 ### One-time downloads
 
-| What                                                                 | From                                   | Size approx.             | When                                                                                                         |
-| -------------------------------------------------------------------- | -------------------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| Language model (default: `llama3.1:8b`)                              | Ollama registry (`registry.ollama.ai`) | 5 GB, depending on model | after choosing the model on the first start                                                                  |
-| Local voice Kokoro (EN/FR/ES)                                        | Hugging Face (`huggingface.co`)        | 80 MB                    | on the first start                                                                                           |
-| Model for local speech recognition (`onnx-community/whisper-medium-ONNX`) | Hugging Face (`huggingface.co`)   | 0.9 GB                   | on the first voice input; if voice input is switched on, already at start. With a progress display |
+| What                                                                      | From                                   | Size approx.             | When                                                                                               |
+| ------------------------------------------------------------------------- | -------------------------------------- | ------------------------ | -------------------------------------------------------------------------------------------------- |
+| Language model (default: `llama3.1:8b`)                                   | Ollama registry (`registry.ollama.ai`) | 5 GB, depending on model | after choosing the model on the first start                                                        |
+| Local voice Kokoro (EN/FR/ES)                                             | Hugging Face (`huggingface.co`)        | 80 MB                    | on the first start                                                                                 |
+| Model for local speech recognition (`onnx-community/whisper-medium-ONNX`) | Hugging Face (`huggingface.co`)        | 0.9 GB                   | on the first voice input; if voice input is switched on, already at start. With a progress display |
 
-Since v1.7.1 the **memory model** `nomic-embed-text` is included in the installer and is taken over without a connection on the first start. Only if it is missing anyway – for example because E.L.L.A. uses a separately installed Ollama – does she download it once from the Ollama registry (`registry.ollama.ai`, 0.3 GB).
+Since v1.7.1 the **memory model** `nomic-embed-text` is included in the installer and is taken over without a connection on the first start. Only if it is missing anyway does E.L.L.A. download it once from the Ollama registry (`registry.ollama.ai`, 0.3 GB) into her own Ollama.
 
 Without internet the very first local voice input does not work, because its model is still missing; a failed download is retried on the next recording. The model is stored in the data folder (`…\ELLA\whisper-cache`).
 
@@ -94,7 +94,7 @@ The switch under **Settings → Tools → Offline Mode** blocks:
 - plugins for services on the internet
 - the update check and the update download
 - the German Microsoft voice – the Windows voice speaks instead
-- the license check with the server – the stored check applies
+- the license check with the server – the server is never asked, an already active license stays active
 
 Features in your own network (devices on the network, connections) and plugins for devices in the home network remain available.
 
@@ -104,7 +104,7 @@ Features in your own network (devices on the network, connections) and plugins f
 
 E.L.L.A. works locally at its core. Connections to the outside exist only for:
 
-1. the license check at startup
+1. the license check (on activation and then, as a rule, at most every 30 days; more often after a machine change or a revocation)
 2. German voice output (Microsoft), except in offline mode
 3. online features you use (web search, weather, location, web pages, browser, email)
 4. plugins you approved
