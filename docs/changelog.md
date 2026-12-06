@@ -4,6 +4,77 @@ Alle nennenswerten Änderungen je Release. Neueste Version zuerst.
 
 ---
 
+## v1.7.8 — Neue Datenbank mit Vektorsuche, Rückfrage vor Herunterfahren und Foto
+
+**Stand:** 6. Dezember 2026. Erstes Release seit 1.7.3; enthält auch 1.7.4 bis 1.7.7.
+
+### Vor dem Update
+
+- E.L.L.A. beenden und `%APPDATA%\ELLA` kopieren (mindestens `mariadb-data`). Von 1.7.3 das Setup von Hand ausführen.
+- Die Datenbank wird von MariaDB 11.4.5 auf 11.8.10 umgestellt. Beim ersten Start sichert E.L.L.A. den Datenordner und stellt ihn um; nötig sind 1,1 × Datenordner + 512 MiB freier Platz.
+- Beim ersten Leerlauf löscht E.L.L.A. Werkzeug-Protokoll und Systemereignisse älter als 90 Tage, Chat-Nachrichten älter als 180 Tage und leere Sitzungen. Doppelte Erinnerungen werden zusammengeführt.
+
+### Höhepunkte
+
+- **Vektorsuche im Download** — semantische Suche über deine Dokumente funktioniert jetzt auch in der installierten Fassung, ohne zusätzliche Einrichtung.
+- **Seite „Selbstbild"** — zeigt, was E.L.L.A. über sich misst: Wochenbericht, Meilensteine, Reflexion aus gezählten Werten und eine Neugier-Karte. Alle Schalter ab Werk aus.
+- **Rückfrage vor Folgenschwerem** — Herunterfahren, Neustart, Ruhezustand und Webcam-Fotos erst nach Bestätigung auf einer Karte.
+- **Hausaufgaben-Modus verstärkt** — nichts geht an OpenAI; Beenden über den Infobereich braucht jetzt die PIN.
+- **Offline-Modus erweitert** — sperrt jetzt auch Gmail, Google Kalender und Internetadressen.
+- **Erinnerungen einfärben** — eine optionale Anzeige, wie eine Nachricht geklungen hat. Ab Werk aus.
+- **Klügere Gespräche** — ein kurzes „Ja", eine Uhrzeit oder Zahl als Antwort auf E.L.L.A.s Frage behält die Werkzeuge der ursprünglichen Bitte.
+- **Besserer Installer** — prüft den freien Speicherplatz, meldet fehlende Dateien und zeigt ein sichtbares Fenster.
+- **Neue Mikrofon-Regeln** — roter Punkt bei offenem Mikrofon; im Gehörlosen-Modus pausieren Wakeword und Freisprechen.
+- **Wartung im Leerlauf** — doppelte Erinnerungen werden zusammengeführt, Protokolle nach 90 und Chat-Nachrichten nach 180 Tagen aufgeräumt.
+- **Vier Erscheinungsbilder** — Calm, HUD, Show und das neue Aura.
+- **Stimmungs- und Stress-Hinweis** — ein optionaler Einzeiler zur Antwortform, basierend auf Textstimmung und Stresslevel der Stimme.
+- **Datenbank-Sicherung sichtbar** — unter „Über E.L.L.A." einsehbar und löschbar, wird nach 14 Tagen automatisch entfernt.
+- **Verbesserte Gedächtnis-Verwaltung** — Dubletten werden strenger erkannt; gelöschte und verschobene Dateien verlassen den Dokument-Index.
+
+---
+
+## v1.7.7 — Wachstum und Anzeige (nie einzeln veröffentlicht, enthalten in 1.7.8)
+
+**Stand:** 4. Dezember 2026, nie einzeln veröffentlicht, enthalten in 1.7.8.
+
+- Seite „Selbstbild" mit Wochenbericht und Meilensteinen, aus gezählten Werten ohne Sprachmodell
+- Schalter „Wachstum" (ab Werk aus)
+- Eine gemeinsame Kontextgröße für Chat und Hilfsdienste, dadurch weniger Neuladen des lokalen Modells
+
+---
+
+## v1.7.6 — Kognition: Reflexion, Neugier, Leerlauf (nie einzeln veröffentlicht, enthalten in 1.7.8)
+
+**Stand:** 4. Dezember 2026, nie einzeln veröffentlicht, enthalten in 1.7.8.
+
+- Reflexion aus Messwerten (ab Werk aus): feste Sätze mit Zahlen, ohne Sprachmodell, dazu ein Werte-Kompass
+- Wartung im Leerlauf: Reflexion, Gedächtnis-Deduplizierung und Aufräumen
+- Neugier-Karte: höchstens eine feste Frage am Tag (ab Werk aus)
+- Die freie wöchentliche Reflexion entfällt; zwei Anweisungen an das Modell gestrichen
+
+---
+
+## v1.7.5 — Soziales: Stimmungs- und Stress-Hinweis (nie einzeln veröffentlicht, enthalten in 1.7.8)
+
+**Stand:** 3. Dezember 2026, nie einzeln veröffentlicht, enthalten in 1.7.8.
+
+- Stimmung im Text und Stress in der Stimme ergeben höchstens einen Hinweis zur Antwortform
+- Verbesserte regelbasierte Stimmungserkennung (Deutsch und Englisch)
+
+---
+
+## v1.7.4 — Fix-Runde: Update-Weg, HUD-Last, Sicherheit (nie einzeln veröffentlicht, enthalten in 1.7.8)
+
+**Stand:** 2. Dezember 2026, nie einzeln veröffentlicht, enthalten in 1.7.8.
+
+- Der Installer läuft sichtbar und prüft vorher den Speicherplatz
+- Netzwerkpfade nur unter eingetragenen Orten
+- Hausaufgaben-Modus verstärkt: Beenden nur mit PIN, steigende Sperrzeiten
+- Engere Regeln für die Google-Anmeldung und den Abruf von Webseiten
+- Bestätigungen gelten nur für genau die gezeigte Rückfrage
+
+---
+
 ## v1.7.3 — Lizenz, eigenes Ollama, geprüfte Modelle, Schutz vor fremden Inhalten
 
 **Stand:** 30. November 2026

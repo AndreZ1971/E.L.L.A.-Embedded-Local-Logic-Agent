@@ -1,6 +1,8 @@
 # E.L.L.A. – Häufig gestellte Fragen (FAQ)
 
-Version 1.7.3 – Stand: 30.11.2026 (Arbeitsstand)
+Version 1.7.8 – Stand: 05.12.2026
+
+1.7.8 ist das erste Release seit 1.7.3 und bringt auch alles aus 1.7.4 bis 1.7.7 mit.
 
 Jede Antwort steht für sich. Du kannst diese Datei zusammen mit der [Bedienungsanleitung](bedienungsanleitung.md) E.L.L.A. zu lesen geben – dann beantwortet sie diese Fragen direkt im Chat (siehe „Kann E.L.L.A. Fragen zu sich selbst beantworten?“).
 
@@ -125,7 +127,7 @@ Der Installer bringt alles mit. Du musst nichts zusätzlich installieren. E.L.L.
 
 ### Warum dauert die Installation so lange?
 
-Der Installer liefert die Datenbank, Ollama, das Gedächtnis-Modell und weitere Bausteine mit – zusammen gut 1 GB. Das Entpacken dauert einige Minuten. Die Spracherkennung ist nicht dabei; sie wird bei der ersten Spracheingabe geladen.
+Der Installer liefert die Datenbank, Ollama, das Gedächtnis-Modell und weitere Bausteine mit; er ist rund 1,2 GB groß. Das Entpacken dauert einige Minuten. Die Spracherkennung ist nicht dabei; sie wird bei der ersten Spracheingabe geladen.
 
 ### Windows zeigt beim Installer einen Sicherheitshinweis. Ist das normal?
 
@@ -210,7 +212,7 @@ Ja, unter **Einstellungen → LLM** wählst du ein anderes Hardware-Profil oder 
 
 ### Was ist das persönliche Modell?
 
-E.L.L.A. kann aus deinen Bewertungen ein eigenes Modell trainieren. Eine Antwort mit Daumen hoch wird ein Lernbeispiel – außer Antworten, für die E.L.L.A. Werkzeuge benutzt hat. Ab 50 Beispielen kannst du unter **Einstellungen → Tools → Persönliches Modell (LoRA)** ein Training starten. Es läuft vollständig lokal und braucht eine Grafikkarte mit mindestens 12 GB Speicher.
+E.L.L.A. kann aus deinen Bewertungen ein eigenes Modell trainieren. Eine Antwort mit Daumen hoch wird ein Lernbeispiel – außer Antworten, für die E.L.L.A. Werkzeuge benutzt hat. Ab 50 Beispielen kannst du unter **Einstellungen → Tools → Persönliches Modell (LoRA)** ein Training starten. Es läuft vollständig lokal und braucht eine Grafikkarte mit mindestens 12 GB Speicher. Im installierten Programm ist das Training gesperrt; die nötigen Skripte wurden nie mit ausgeliefert, auch früher konnte es dort nicht laufen. Ein vorhandenes persönliches Modell lässt sich weiter nutzen.
 
 ---
 
@@ -232,7 +234,7 @@ Nur einmal. Die Spracherkennung läuft auf deinem Rechner, ihr Modell (rund 945 
 
 Das Wakeword wird ohne Internet und ohne Zusatzprogramm auf deinem Rechner erkannt.
 
-Steht der Anbieter auf **OpenAI** und ist ein Key hinterlegt, gehen deine Aufnahmen an OpenAI. Bei **Auto** nur dann, wenn die lokale Spracherkennung nicht funktioniert.
+Steht der Anbieter auf **OpenAI** und ist ein Key hinterlegt, gehen deine Aufnahmen an OpenAI. Bei **Auto** nur dann, wenn die lokale Spracherkennung nicht funktioniert. Im Hausaufgaben-Modus und im Offline-Modus nie.
 
 ### Was ist der Unterschied zwischen Wakeword und Freihand?
 
@@ -240,7 +242,9 @@ Im **Wakeword-Modus** reagiert E.L.L.A. erst, wenn du „Ella“ sagst – am be
 
 ### Hört E.L.L.A. immer zu – auch wenn ich telefoniere?
 
-Nur im Freihand-Modus. Wenn du das nicht willst, nimm den Wakeword-Modus, „Manuell“ oder „Aus“. Du kannst auch sagen: „Ella, mach 30 Minuten Pause.“
+Alles, was du sagst, verarbeitet sie nur im Freihand-Modus. Wenn du das nicht willst, nimm den Wakeword-Modus, „Manuell“ oder „Aus“. Du kannst auch sagen: „Ella, mach 30 Minuten Pause.“
+
+Ist das Fenster geschlossen oder minimiert, läuft das Wakeword weiter, „Freihand“ pausiert, Diktat läuft nur, wenn es per Tastenkürzel gestartet wurde, und eine manuelle Aufnahme endet und wird verarbeitet. Solange das Mikrofon offen ist, zeigt das Symbol im Infobereich einen roten Punkt und „E.L.L.A. – Mikrofon an“.
 
 ### Reagiert E.L.L.A. auch auf ähnlich klingende Wörter?
 
@@ -275,6 +279,8 @@ Auf Wunsch ja: **Einstellungen → Wahrnehmung → Stress-Erkennung → Stimmana
 
 Das Erkennen der Stimmung aus dem Text deiner Nachrichten ist ein eigener Schalter im selben Reiter: **Stimmung erkennen** (siehe „Was ist die „Wahrnehmung“ in den Einstellungen?“).
 
+Text und Stimme ergeben gemeinsam höchstens einen Hinweis zur Antwortform. Die Stimme zählt dabei nur, wenn sie deutlich angespannt eingeschätzt wird (Stufe „hoch“). Klingt dein Text gut und deine Stimme angespannt, gibt es keinen Hinweis. Wirkt der Hinweis, steht das unter der Antwort, zum Beispiel „E.L.L.A. antwortet gerade ruhiger und kürzer, weil …“ (im Präsentationsmodus ausgeblendet). Der Hinweis ist eine Bitte an das Sprachmodell, keine Garantie: Mit dem lokalen `llama3.1:8b` war eine Wirkung in Messungen nicht belegt. Mit eigenem OpenAI-Schlüssel geht der Hinweis wie jede Nachricht an OpenAI.
+
 ---
 
 ## 7. Erscheinungsbild
@@ -285,7 +291,7 @@ Vier, wählbar unter **Einstellungen → Aussehen**: **Ruhig** (schlicht und dun
 
 ### Was zeigen die Felder im HUD und in Aura?
 
-Du wählst selbst aus 13 Feldern: System, Monitore, Routinen, Directive, Uhr & Zeit, Aufgaben, E-Mails, Musik, Fine-Tuning, Gedächtnis, Cloud-Anfragen, Netzwerk und Hinweise. Passen nicht alle in eine Spalte, blätterst du per Klick.
+Du wählst selbst aus 14 Feldern: System, Monitore, Routinen, Directive, Uhr & Zeit, Aufgaben, E-Mails, Musik, Fine-Tuning, Gedächtnis, Cloud-Anfragen, Netzwerk, Hinweise und Selbstbild (ab Werk nicht ausgewählt). Passen nicht alle in eine Spalte, blätterst du per Klick.
 
 ### Wie hänge ich ein eigenes Bild an die Pinnwand?
 
@@ -373,7 +379,7 @@ Zunächst sucht sie auf `C:`. Weitere Laufwerke trägst du unter **Einstellungen
 
 ### Kann E.L.L.A. Dateien löschen?
 
-Ja, aber nur nach Rückfrage, und nur in den Papierkorb. Du kannst die Dateien von dort zurückholen.
+Ja, aber nur nach Rückfrage. Dateien auf internen Laufwerken werden in den Papierkorb verschoben; von dort kannst du sie zurückholen. Auf Netz- und USB-Laufwerken, bei abgeschaltetem Papierkorb oder bei Dateien, die für ihn zu groß sind, kann stattdessen endgültig gelöscht werden.
 
 ### Kann E.L.L.A. Laufwerke formatieren?
 
@@ -388,6 +394,8 @@ Word-Dokumente, PDFs, Excel-Tabellen, HTML- und Textdateien. Sie öffnet die Dat
 Unter **Einstellungen → Tools → Lokales RAG – Dokument-Wissen** fügst du Ordner oder einzelne Dateien hinzu (TXT, MD, DOCX, PDF, XLSX). E.L.L.A. liest sie im Hintergrund ein und meldet sich, wenn sie fertig ist. Danach zieht sie passende Stellen bei deinen Fragen automatisch heran.
 
 Nach dem Hinzufügen siehst du das Ergebnis: Ließ sich eine Datei nicht einlesen, nennt E.L.L.A. den Grund; enthält sie keinen lesbaren Text, steht dort „kein lesbarer Text gefunden“.
+
+Von selbst kommen Stellen nur ins Gespräch, wenn sie deutlich passen oder deine Nachricht von Dokumenten handelt; einzelne passende Fragen bekommen keinen Treffer. Unveränderte Dateien liest E.L.L.A. nicht noch einmal ein. Kann sie eine geänderte Datei gerade nicht lesen oder fehlt das Gedächtnis-Modell, bleibt der bisherige Stand im Index. Gelöschte oder verschobene Dateien verschwinden beim nächsten Einlesen ihres Ordners aus dem Index, auch beim nächtlichen um 3 Uhr, wenn E.L.L.A. dann läuft. Ist ein Ordner nicht lesbar oder völlig leer oder fehlt das Laufwerk, bleiben die Einträge stehen. Hast du einen ganzen Ordner geleert oder gelöscht, nimm ihn in den Einstellungen heraus.
 
 ### Wo legt E.L.L.A. hinzugefügte Dokumente ab?
 
@@ -468,11 +476,38 @@ Ihren Charakter ändern Bewertungen nicht: Ein Daumen runter auf eine freche Ant
 
 ### Denkt E.L.L.A. über ihre Erfahrungen nach?
 
-Ja, höchstens einmal pro Woche. Sie leitet dann aus den neuesten Erinnerungen deines Profils bis zu drei Erkenntnisse ab und speichert sie. Hat sie etwas Neues gefunden, meldet sie das im Chat. Du kannst es auch anstoßen: „Reflektiere über deine Erfahrungen.“ Mit dem lokalen Modell fallen die Erkenntnisse oft allgemein aus.
+Die frühere wöchentliche Reflexion durch das Sprachmodell gibt es nicht mehr; schon gespeicherte Erkenntnisse bleiben. Stattdessen gibt es den Schalter **Reflexion** unter **Einstellungen → Wahrnehmung** (ab Werk aus). E.L.L.A. zählt dann für abgeschlossene Tage, was bei ihrer eigenen Arbeit auffiel: ungeprüfte Antworten, Fehler bei Werkzeugen, Daumen runter. Das sind höchstens drei Befunde je Tag in festen Sätzen mit Zahlen, ohne Sprachmodell. Nach dem Einschalten wertet sie auch die letzten 7 Tage davor aus (Befunde zu Werkzeugen erst für die Zeit nach dem Update). Von selbst spricht sie nicht davon. Du liest die Befunde auf der Seite **Selbstbild** unter **Reflexion** oder fragst: „Was ist dir an dir aufgefallen?“ Dann zeigt E.L.L.A. den Bericht wörtlich. Einträge kannst du mit **Löschen** und **Alle löschen** entfernen; nach 90 Tagen werden sie gelöscht. Im Backup sind sie nicht enthalten.
+
+### Was ist der Werte-Kompass?
+
+Eine Anzeige auf der Seite **Selbstbild**, solange die Reflexion eingeschaltet ist: vier feste Werte (Ehrlich, Verlässlich, Hilfreich, Offen) mit Gewichten, die aus den Zahlen der letzten 14 abgeschlossenen Tage berechnet werden. Du kannst sie nicht einstellen. Sie ändern weder E.L.L.A.s Verhalten noch ihre Antworten, nur die Reihenfolge der Befunde und höchstens einen Fokus-Satz.
+
+### Was erledigt E.L.L.A. im Leerlauf, und was löscht sie dabei?
+
+Kommt 10 Minuten lang keine Chat-Nachricht und ist der Prozessor wenig ausgelastet, erledigt E.L.L.A. Wartung für alle Profile:
+
+- Reflexion auswerten (nur mit eingeschaltetem Schalter),
+- Wochenbericht und Meilensteine festhalten (nur mit dem Schalter Wachstum),
+- doppelte Erinnerungen zusammenführen (alle 7 Tage),
+- aufräumen (täglich): Werkzeug-Protokoll und Systemereignisse, die älter als 90 Tage sind, Chat-Nachrichten, die älter als 180 Tage sind, leere Sitzungen und Reflexionen, die älter als 90 Tage sind. **Das Gelöschte ist weg.**
+
+Beim ersten Leerlauf nach dem Update passiert das alles gebündelt. Ist das Aufräumen schon einmal gelaufen und mehr als zwei Tage überfällig, läuft es auch unter Last. Was erledigt wurde, steht auf der Seite **Selbstbild** unter **Im Leerlauf erledigt**.
+
+### Was ist die Seite „Selbstbild“?
+
+Eine eigene Seite mit dem, was E.L.L.A. über sich gemessen hat: Befinden (Schalter Körperbewusstsein, nur der aktuelle Stand), Bereiche (Schalter Selbstbild, gilt für das ganze Gerät), die Einordnung der Antworten der letzten 30 Tage, Wochenbericht und Meilensteine (Schalter Wachstum) sowie Reflexion, Werte-Kompass und „Im Leerlauf erledigt“. Geschaltet wird weiter unter **Einstellungen → Wahrnehmung**.
+
+### Was sind Wochenbericht und Meilensteine?
+
+Mit dem Schalter **Wachstum** (ab Werk aus) fasst E.L.L.A. jede abgeschlossene Kalenderwoche in Zahlen zusammen (nach dem Einschalten bis zu 4 Wochen rückwirkend) und hält fest, was zum ersten Mal gelungen ist oder zum ersten Mal zuverlässig gemessen wurde. Ein Sprachmodell ist nicht beteiligt, und sie spricht nicht von selbst davon. Teile des Berichts erscheinen erst ab 5 Fällen, Berichte werden nach 90 Tagen gelöscht; gelöschte Meilensteine bleiben ausgeblendet. Fragst du nur nach dem Wochenbericht („Zeig mir deinen Wochenbericht“), verweist sie mit einem festen Satz auf die Seite **Selbstbild**. Am Anfang ist vieles leer, und im Backup ist beides nicht enthalten.
+
+### Stellt E.L.L.A. mir von sich aus Fragen?
+
+Nur mit dem Schalter **Neugier** (ab Werk aus). Dann stellt sie höchstens eine Frage am Tag, wenn sie über einen Bereich (Projekte, Vorlieben, Orte, dich) wenig weiß: als Karte **Frage von E.L.L.A.** neben dem Chat, nicht als Chat-Nachricht und nicht vorgelesen. Die Fragen sind fest, jede kommt nur einmal. Deine Antwort geht nicht an den Chat; mit **Merken** wird sie wörtlich zusammen mit der Frage als Erinnerung gespeichert. Wie jede Erinnerung kann sie in spätere Antworten einfließen; nutzt du deinen eigenen OpenAI-Schlüssel, geht sie dann auch an OpenAI. Direkt danach kannst du **Rückgängig** wählen, vorher auch **Nicht jetzt**, **Diese nicht mehr** oder **Keine Fragen mehr**.
 
 ### Kann ich mein Gedächtnis sichern oder auf einen anderen Rechner mitnehmen?
 
-Ja, unter **Einstellungen → Backup**. Das Backup enthält Erinnerungen, Regeln, Wecker, Aufgaben und Setups und gilt für das **aktive Profil**: Es enthält nur dessen Daten und wird beim Einspielen ins aktive Profil gelegt. „Ersetzen“ ersetzt nur die Erinnerungen dieses Profils; Regeln, Wecker, Aufgaben und Setups werden nur ergänzt. Im Hausaufgaben-Modus lässt sich nichts einspielen. Für einen vollständigen Stand vor einem Update (auch Chatverlauf) sichere zusätzlich die Datenbank mit `mysqldump`.
+Ja, unter **Einstellungen → Backup**. Das Backup enthält Erinnerungen, Regeln, Wecker, Aufgaben und Setups und gilt für das **aktive Profil**: Es enthält nur dessen Daten und wird beim Einspielen ins aktive Profil gelegt. „Ersetzen“ ersetzt nur die Erinnerungen dieses Profils; Regeln, Wecker, Aufgaben und Setups werden nur ergänzt. Im Hausaufgaben-Modus lässt sich nichts einspielen. Für einen vollständigen Stand vor einem Update (auch Chatverlauf) kopiere zusätzlich bei beendetem Programm den Datenordner `%APPDATA%\ELLA`.
 
 ---
 
@@ -488,23 +523,31 @@ Nein. Auf „Ab jetzt bist du …“, „Vergiss deine Persönlichkeit“ oder �
 
 ### Was ist die „Wahrnehmung“ in den Einstellungen?
 
-Ein eigener Reiter: **Einstellungen → Wahrnehmung**. Oben erklärt ein kurzer Text, wie es funktioniert. Darunter stehen fünf Schalter, die festlegen, was E.L.L.A. über sich und über dich wahrnehmen darf, und die Stress-Erkennung:
+Ein eigener Reiter: **Einstellungen → Wahrnehmung**. Oben erklärt ein kurzer Text, wie es funktioniert. Darunter stehen die Schalter, die festlegen, was E.L.L.A. über sich und über dich wahrnehmen darf, und die Stress-Erkennung:
 
-| Schalter               | Stand                                                            |
-| ---------------------- | ---------------------------------------------------------------- |
-| Körperbewusstsein      | verfügbar                                                        |
-| Selbstbild             | verfügbar                                                        |
-| Stimmung erkennen      | verfügbar                                                        |
-| Erinnerungen einfärben | Hinweis „folgt“: noch nicht fertig, nicht schaltbar              |
-| Neugier                | folgt in einer späteren Version, nicht schaltbar, bewirkt nichts |
+| Schalter               | Wofür                                                     |
+| ---------------------- | --------------------------------------------------------- |
+| Körperbewusstsein      | Auslastung ihres Rechners                                 |
+| Selbstbild             | was bei ihr klappt und was nicht                          |
+| Stimmung erkennen      | Form der Antwort an deine Stimmung anpassen               |
+| Reflexion              | Befunde zu ihrer eigenen Arbeit                           |
+| Neugier                | höchstens eine Frage am Tag                               |
+| Wachstum               | Wochenbericht und Meilensteine                            |
+| Erinnerungen einfärben | Vermerk in der Gedächtnis-Liste, wie eine Nachricht klang |
+
+### Was macht „Erinnerungen einfärben“?
+
+Übernimmt E.L.L.A. aus deiner Nachricht nebenbei eine Erinnerung und klang die Nachricht eindeutig belastet oder gut gelaunt, steht das als „Geschätzt: …“ bei diesem Eintrag in der Gedächtnis-Liste. Mehr passiert damit nicht: Der Vermerk ändert weder Antworten noch Erinnern, geht nicht an OpenAI und ist nicht im Backup. Er entsteht nach festen Wortmustern, erkennt nur rund 36 bis 37 Prozent der belasteten oder guten Sätze und kann sich irren; ohne Vermerk ist nichts über die Stimmung gesagt. Der Schalter ist ab Werk aus; war er früher an, wird er einmalig ausgeschaltet. Vermerke löschst du einzeln in der Liste oder alle des aktiven Profils im Reiter **Wahrnehmung** (nicht im Hausaufgaben-Modus). Schaltest du die Option aus, werden sie ausgeblendet, aber nicht gelöscht.
 
 ### Was macht „Stimmung erkennen“?
 
-E.L.L.A. erkennt eine klar ausgedrückte Stimmung in deiner Nachricht, etwa „Mir geht es schlecht“, „Ich bin total erschöpft“ oder „Ich freu mich“. Dann antwortet sie ruhig und kurz, ohne Witze – oder bei guter Laune etwas lockerer. Das ändert nur die Form, nicht den Inhalt und nicht ihren Charakter. Erkannt wird nach festen Mustern in der aktuellen Nachricht, ohne Sprachmodell; was nicht klar ausgedrückt ist, gilt als neutral. Gespeichert wird dabei nichts.
+E.L.L.A. erkennt eine klar ausgedrückte Stimmung in deiner Nachricht, etwa „Mir geht es schlecht“, „Ich bin total erschöpft“ oder „Ich freu mich“. Dann antwortet sie ruhig und kurz, ohne Witze – oder bei guter Laune etwas lockerer. Das ändert nur die Form, nicht den Inhalt und nicht ihren Charakter. Erkannt wird nach festen Mustern in der aktuellen Nachricht, ohne Sprachmodell; was nicht klar ausgedrückt ist, gilt als neutral. Viele Sätze werden so nicht erkannt. Mit eigenem OpenAI-Schlüssel geht der Hinweis zur Antwortform wie jede Nachricht an OpenAI.
+
+Wirkt der Hinweis, steht das unter der Antwort, und ein Eintrag im Ereignisprotokoll hält fest, dass er angewendet wurde (Profil, Form, erkannte Stimmung bzw. Stimm-Stufe), nie deinen Text. Zusammen mit der Stimme: siehe „Kann E.L.L.A. erkennen, ob ich angespannt bin?“.
 
 ### Warum sind alle Schalter der Wahrnehmung ausgeschaltet?
 
-Weil das Einschalten eine bewusste Entscheidung sein soll. Nichts davon läuft, ohne dass du es willst. Im Hausaufgaben-Modus sind die fünf Schalter und die Stress-Erkennung immer aus, und der Notschalter schaltet sie wieder aus. Im Gespräch kann E.L.L.A. die Schalter nicht selbst umlegen.
+Weil das Einschalten eine bewusste Entscheidung sein soll. Nichts davon läuft, ohne dass du es willst. Im Hausaufgaben-Modus sind alle diese Schalter und die Stress-Erkennung immer aus, und der Notschalter schaltet sie wieder aus. Im Gespräch kann E.L.L.A. die Schalter nicht selbst umlegen.
 
 ### Was macht das Körperbewusstsein?
 
@@ -572,7 +615,7 @@ Auf deinem Rechner: Gesprächsverlauf und Gedächtnis in der lokalen Datenbank, 
 
 ### Kann E.L.L.A. ohne mein Wissen Kamera, Mikrofon oder Bildschirm erfassen?
 
-Nein. Bildschirm, Kamera und Zwischenablage erfasst E.L.L.A. nur, wenn du sie direkt darum bittest – nie in einem selbst gewählten Folgeschritt. Das Mikrofon ist nur in dem Sprachmodus aktiv, den du gewählt hast. Laufende Erfassungen zeigt der Chat an.
+Nein. Bildschirm, Kamera und Zwischenablage erfasst E.L.L.A. nur, wenn du sie direkt darum bittest – nie in einem selbst gewählten Folgeschritt. Ein Foto mit der Webcam macht sie außerdem erst nach deiner Bestätigung auf einer Rückfrage-Karte, die sich nicht per Geste bestätigen lässt. Soll das Foto beschrieben werden, kann es je nach Einstellung an OpenAI gehen; die Karte sagt das. Das Mikrofon ist nur in dem Sprachmodus aktiv, den du gewählt hast. Laufende Erfassungen zeigt der Chat an; bei offenem Mikrofon zeigt das Symbol im Infobereich zusätzlich einen roten Punkt.
 
 ### Kann E.L.L.A. meine Passwörter lesen?
 
@@ -580,11 +623,11 @@ Fenster von Passwort-Managern und Banking-Seiten sind für die Maus- und Fenster
 
 ### Wie sicher sind die PINs?
 
-PINs werden nicht im Klartext gespeichert, sondern mit einem anerkannten Verfahren (PBKDF2 mit Salt, 100.000 Durchläufe) verschlüsselt abgelegt. Nach fünf falschen Versuchen ist die Eingabe für eine Minute gesperrt.
+Gespeichert wird nicht die PIN, sondern ein Prüfwert (PBKDF2 mit Salt, 100.000 Durchläufe). Das gilt für Profil-PINs und die PIN des Hausaufgaben-Modus; eine Hausaufgaben-PIN im älteren Format wird bei der nächsten richtigen Eingabe umgestellt. Nach fünf falschen Versuchen ist die Eingabe eine Minute gesperrt, danach jeweils doppelt so lang, höchstens eine Stunde.
 
 ### Was sperrt der Offline-Modus?
 
-Websuche, Wetter, Standort, Webseiten, OpenAI, die Browser-Steuerung und die Update-Prüfung. Plugins funktionieren nur noch für Geräte im Heimnetz. Deutsch spricht die Windows-Stimme. Funktionen im eigenen Netz bleiben verfügbar. Du findest den Schalter unter **Einstellungen → Tools → Offline-Modus**.
+Websuche, Wetter, Standort, Webseiten, OpenAI, die Browser-Steuerung, das Öffnen von Internetadressen mit einem Browser (lokale Dateien gehen weiter), Gmail und Google Kalender und die Update-Prüfung. Plugins funktionieren nur noch für Geräte im Heimnetz. Deutsch spricht die Windows-Stimme. Funktionen im eigenen Netz bleiben verfügbar. Du findest den Schalter unter **Einstellungen → Tools → Offline-Modus**.
 
 ---
 
@@ -625,7 +668,7 @@ Einige: Anbieter und Modell, die Art der Spracheingabe, Vorlesen an oder aus, di
 
 ### Kann E.L.L.A. meinen Rechner versehentlich herunterfahren?
 
-E.L.L.A. führt ein Werkzeug nur aus, wenn es zu deiner Nachricht passt. Herunterfahren, Neustart und Ruhezustand kommen also nur infrage, wenn du davon sprichst („Fahr den PC runter“). Eine zusätzliche Rückfrage vor dem Herunterfahren ist für eine spätere Version geplant.
+Herunterfahren, Neustart und Ruhezustand führt E.L.L.A. nur nach einer Rückfrage aus. Bestätigen kannst du nur per Mausklick oder Tastatur – nicht per Geste und nicht durch ein gesprochenes „Ja“. Die Karte verfällt nach 10 Minuten und schließt bei einer neuen Nachricht, ohne etwas auszuführen. Ohne Programmfenster wird nichts ausgeführt.
 
 ---
 
@@ -633,17 +676,19 @@ E.L.L.A. führt ein Werkzeug nur aus, wenn es zu deiner Nachricht passt. Herunte
 
 ### Können mehrere Personen E.L.L.A. nutzen?
 
-Ja. Unter **Einstellungen → Google & Profile** legst du Profile an. Jedes Profil hat sein eigenes Gedächtnis, seinen eigenen Chatverlauf sowie eigenen Namen und Ort (Felder **Dein Name** und **Dein Ort** im selben Reiter). Ein Profil lässt sich mit einer PIN schützen; die PIN schützt den Wechsel in das Profil, nicht das Lesen der Daten auf deinem Rechner. Nach dem Update auf 1.7.3 liegt alles Bisherige im ersten Profil „Standard“.
+Ja. Unter **Einstellungen → Google & Profile** legst du Profile an. Jedes Profil hat sein eigenes Gedächtnis, seinen eigenen Chatverlauf sowie eigenen Namen und Ort (Felder **Dein Name** und **Dein Ort** im selben Reiter). Ein Profil lässt sich mit einer PIN schützen; die PIN schützt den Wechsel in das Profil, nicht das Lesen der Daten auf deinem Rechner. Wer von 1.7.2 oder älter kommt, findet alles Bisherige im ersten Profil „Standard“.
 
 ### Was ist der Hausaufgaben-Modus?
 
 Ein Modus für Kinder: Nur die freigegebenen Programme lassen sich öffnen. Browser-Steuerung, Plugins, Setups, Anbieter, lokales Modell, Profile und Regeln sind gesperrt. Du richtest ihn unter **Einstellungen → Modus** ein und kannst ihn nur mit gesetzter PIN einschalten.
 
-**Wichtig:** Der Modus wirkt innerhalb von E.L.L.A. Er ist kein Schutz gegen Eingriffe am Rechner: Wer E.L.L.A. über das Symbol im Infobereich beendet oder die Einstellungsdateien bearbeitet oder löscht, umgeht ihn. Richte für das Kind zusätzlich ein eigenes Windows-Kinderkonto mit Jugendschutz ein. Eine Härtung ist für eine spätere Version vorgesehen.
+Im Modus geht außerdem nichts an OpenAI, auch nicht mit hinterlegtem Key; es arbeitet nur das lokale Modell. Die Sperre gilt nur im laufenden Modus: Verlauf und Erinnerungen daraus können danach mit späteren Anfragen an OpenAI gehen.
+
+**Wichtig:** Der Modus wirkt innerhalb von E.L.L.A. Er ist kein Schutz gegen Eingriffe am Rechner: Wer E.L.L.A. im Task-Manager beendet oder die Einstellungsdateien bearbeitet oder löscht, umgeht ihn. Seit 1.7.4 beendet das Symbol im Infobereich E.L.L.A. im Modus nur noch mit der PIN, und es laufen nur noch Werkzeuge einer festen Liste (Explorer-Fenster, Drucken, Word, Outlook und das Standardprogramm einer Datei sind gesperrt). Richte für das Kind zusätzlich ein eigenes Windows-Kinderkonto mit Jugendschutz ein.
 
 ### Wie beende ich den Hausaufgaben-Modus?
 
-Nur mit der PIN, innerhalb von E.L.L.A. Der Modus läuft nicht von selbst ab.
+Nur mit der PIN, innerhalb von E.L.L.A. Der Modus läuft nicht von selbst ab. Auch „Beenden“ im Symbol im Infobereich verlangt im Modus die PIN. Nach fünf Fehlversuchen ist die Eingabe eine Minute gesperrt, danach jeweils doppelt so lang (höchstens eine Stunde).
 
 ### Ich habe die PIN des Hausaufgaben-Modus vergessen. Was tun?
 
@@ -653,14 +698,14 @@ Läuft der Modus gerade, ist der Notschalter gesperrt. Das ist Absicht: Sonst k�
 
 ### Was macht der Notschalter?
 
-Der Notschalter oben in den Einstellungen setzt E.L.L.A. auf sichere Vorgaben zurück: lokales Standardmodell, Standard-Werkzeuge, Browser-Steuerung, alle Plugins, die fünf Schalter der Wahrnehmung und die Stress-Erkennung aus. Die PIN des Hausaufgaben-Modus wird gelöscht, und freigegebene Abweichungen bei Modellen werden zurückgenommen. Programme, Setups und Regeln bleiben erhalten. Der Notschalter ist auch der einzige Weg zu Werkseinstellungen; löschst du die Einstellungsdatei von Hand, holt E.L.L.A. beim nächsten Start die Sicherung zurück. Im laufenden Hausaufgaben-Modus ist er gesperrt.
+Der Notschalter oben in den Einstellungen setzt E.L.L.A. auf sichere Vorgaben zurück: lokales Standardmodell, Standard-Werkzeuge, Browser-Steuerung, alle Plugins, die Schalter der Wahrnehmung und die Stress-Erkennung aus. Die PIN des Hausaufgaben-Modus wird gelöscht, und freigegebene Abweichungen bei Modellen werden zurückgenommen. Programme, Setups und Regeln bleiben erhalten. Der Notschalter ist auch der einzige Weg zu Werkseinstellungen; löschst du die Einstellungsdatei von Hand, holt E.L.L.A. beim nächsten Start die Sicherung zurück. Im laufenden Hausaufgaben-Modus ist er gesperrt.
 
 ### Welche Hilfen gibt es für blinde und gehörlose Nutzer?
 
 Unter **Einstellungen → Modus → Barrierefreiheit**:
 
 - **Blind-Modus:** Jede Antwort wird vorgelesen, Antworten kommen ohne Formatierung, Töne zeigen den Zustand an, alle Knöpfe sind für Bildschirmleser beschriftet.
-- **Gehörlosen-Modus:** Sprachausgabe und Mikrofon sind ausgeblendet, alles läuft über Text.
+- **Gehörlosen-Modus:** E.L.L.A. liest nichts vor; es gibt kein Wakeword, kein „Freihand“ und keine manuelle Aufnahme. Diktat bleibt möglich (auch per Tastenkürzel), mit sichtbarer Anzeige. Ein Hinweisbalken zeigt den Modus.
 
 ---
 
@@ -668,7 +713,19 @@ Unter **Einstellungen → Modus → Barrierefreiheit**:
 
 ### Wie aktualisiere ich E.L.L.A.?
 
-Öffne **Einstellungen → Über E.L.L.A.** und klicke auf **Jetzt prüfen**. Gibt es eine neue Version, klicke auf **Herunterladen** und danach auf **Neu starten und installieren**. Deine Daten und Einstellungen bleiben erhalten.
+Öffne **Einstellungen → Über E.L.L.A.** und klicke auf **Jetzt prüfen**. Gibt es eine neue Version, klicke auf **Herunterladen** und danach auf **Neu starten und installieren**. Deine Daten und Einstellungen bleiben erhalten. Von 1.7.3 auf 1.7.8 lies vorher die nächste Frage.
+
+### Was muss ich beim Update von 1.7.3 beachten?
+
+Sichere vorher den Ordner `%APPDATA%\ELLA` (E.L.L.A. beendet) und führe `ELLA-Setup-1.7.8.exe` am besten **von Hand** aus. Nutzt du den Update-Knopf in 1.7.3, zeigt sich beim Update ein sichtbares Installer-Fenster (E.L.L.A. startet danach über den Haken auf der Abschlussseite), und vor dem Entfernen der alten Version wird der freie Platz geprüft. Nach einem Abbruch startest du E.L.L.A. selbst neu. Fehlt danach das Programm, führe das Setup von Hand erneut aus; deine Daten in `%APPDATA%\ELLA` bleiben. Grenze: Greift ein Virenschutz nach dem Entfernen ein, kann die alte Version trotzdem weg sein. Einzelheiten: Bedienungsanleitung, Kapitel 17.
+
+### Was passiert mit meiner Datenbank?
+
+1.7.8 bringt MariaDB 11.8 statt 11.4 mit. Beim ersten Start kopiert E.L.L.A. den Datenordner nach `%APPDATA%\ELLA\mariadb-backup` (nötig ist freier Platz in Höhe des 1,1-Fachen des Datenordners plus 512 MiB) und stellt ihn dann um; dieser Start dauert länger. Reicht der Platz nicht oder scheitert die Kopie, wird nichts umgestellt. Die Sicherung enthält persönliche Daten, ist unter **Einstellungen → Über E.L.L.A.** sichtbar und löschbar und wird nach 14 Tagen entfernt. Solange die Umstellung nicht abgeschlossen ist (gescheitert, unterbrochen oder nicht begonnen), werden beide Sicherungen (die erste und die jüngste) nicht automatisch entfernt.
+
+### Kann ich zurück zu 1.7.3?
+
+Nur von Hand: deinstallieren, den Datenordner durch die Sicherung ersetzen, dann 1.7.3 installieren. Was nach der Sicherung gespeichert wurde, geht verloren. **In der Store-Fassung löscht das Deinstallieren auch die Sicherung** – kopiere sie vorher aus dem Paketordner heraus. Die genaue Reihenfolge steht in der Bedienungsanleitung, Kapitel 17.
 
 ### Sucht E.L.L.A. von selbst nach Updates?
 
@@ -676,7 +733,7 @@ Nein. Geprüft wird nur, wenn du auf den Knopf drückst. Dabei werden keine Date
 
 ### Muss ich bei jedem Update den ganzen Installer laden?
 
-Nein. E.L.L.A. lädt nur die Teile, die sich geändert haben. Dafür bewahrt sie eine Kopie des letzten Installers auf deinem Rechner auf (rund 1 GB).
+Nein. E.L.L.A. lädt nur die Teile, die sich geändert haben. Dafür bewahrt sie eine Kopie des letzten Installers auf deinem Rechner auf: rund 1,2 GB.
 
 ### Ich habe eine Version vor 1.6.9. Wie komme ich auf den neuesten Stand?
 
@@ -688,7 +745,11 @@ Das Update im Programm gibt es ab Version 1.6.9. Lade den Installer für 1.6.9 o
 
 ### Das Update schlägt fehl. Was tun?
 
-E.L.L.A. nennt den Grund: Verbindung unterbrochen, Datei beschädigt oder zu wenig Speicherplatz. Versuche es erneut. Klappt es weiterhin nicht, lade den Installer von Hand über den angezeigten Link.
+E.L.L.A. nennt den Grund: Verbindung unterbrochen, Datei beschädigt oder zu wenig Speicherplatz (gebraucht werden bei getrennten Laufwerken rund 4 GB auf dem Laufwerk des Programms und 5 GB im Temp-Ordner; liegen beide auf demselben Laufwerk, zusammen rund 6 GB). Versuche es erneut. Klappt es weiterhin nicht, lade den Installer von Hand über den angezeigten Link.
+
+### Nach dem Update ist E.L.L.A. weg oder läuft noch in der alten Version.
+
+Der Installer läuft mit Fenster. Bricht er ab oder kommt keine Meldung, starte den heruntergeladenen Installer von Hand: `%LOCALAPPDATA%\@elladesktop-updater\pending\ELLA-Setup-<Version>.exe`, Doppelklick, „Für alle Benutzer“. Deine Daten und die Lizenz bleiben erhalten, ein neues Onboarding ist nicht nötig. Windows warnt bei einer von Hand gestarteten Datei vor einem „unbekannten Herausgeber“ (der Installer ist nicht signiert): **Weitere Informationen → Trotzdem ausführen**. Stört ein Virenschutz-Programm die Installation, lege eine Ausnahme für den Installer an.
 
 ---
 
@@ -706,19 +767,19 @@ Sag „Mach einen Selbsttest“ – E.L.L.A. prüft dann ihre wichtigsten Bauste
 
 ### Oben steht „Das lokale Modell läuft gerade nicht …“.
 
-E.L.L.A.s eigenes Ollama läuft nicht. Mit OpenAI-Key antwortet E.L.L.A. über OpenAI; ohne ihn sind die KI-Funktionen nicht verfügbar. Erinnerungen speichern und Dokumente einlesen gehen erst wieder, wenn das Modell läuft. Starte E.L.L.A. neu. Ein anderes Ollama auf deinem Rechner nutzt E.L.L.A. nie (Bedienungsanleitung, Kapitel 16).
+E.L.L.A.s eigenes Ollama läuft nicht. Mit OpenAI-Key antwortet E.L.L.A. über OpenAI – nicht im Hausaufgaben- oder Offline-Modus und nicht mit dem Anbieter **Ollama (lokal)**. Sonst sind die KI-Funktionen nicht verfügbar. Erinnerungen speichern und Dokumente einlesen gehen erst wieder, wenn das Modell läuft. Starte E.L.L.A. neu. Ein anderes Ollama auf deinem Rechner nutzt E.L.L.A. nie (Bedienungsanleitung, Kapitel 16).
 
 ### Ein Modell ist gesperrt. Warum?
 
 E.L.L.A. merkt sich Prüfwerte ihrer Modelle. Weicht ein Modell davon ab, sperrt sie es und zeigt einen Dialog. Dort lädst du das Modell neu oder gibst die Abweichung ausdrücklich frei (nicht im Hausaufgaben-Modus). Beim Gedächtnis-Modell kannst du es aus dem Paket wiederherstellen.
 
-### Muss ich vor dem Update auf 1.7.3 etwas tun?
+### Ich komme von 1.7.2 oder älter. Was ändert sich zusätzlich?
 
-Sichere die Datenbank mit `mysqldump`. Geänderte Standard-Regeln aus 1.7.2 werden beim ersten Start einmal zurückgesetzt; prüfe sie unter **Einstellungen → Regeln**. Alles Bisherige landet im ersten Profil „Standard“. Einzelheiten: Bedienungsanleitung, Kapitel 17.
+Sichere vorher den Datenordner. Geänderte Standard-Regeln aus 1.7.2 werden beim ersten Start einmal zurückgesetzt; prüfe sie unter **Einstellungen → Regeln**. Alles Bisherige landet im ersten Profil „Standard“. Einzelheiten: Bedienungsanleitung, Kapitel 17.
 
 ### E.L.L.A. redet nur, statt etwas zu tun.
 
-Sie bekommt Werkzeuge nur, wenn deine Nachricht erkennen lässt, worum es geht. Im reinen Gespräch hat sie keine. Nenne die Sache beim Namen: „Öffne den Rechner“, „Stell die Lautstärke auf 30 Prozent“, „Such im Internet nach …“.
+Sie bekommt Werkzeuge nur, wenn deine Nachricht erkennen lässt, worum es geht. Im reinen Gespräch hat das lokale Modell keine. Nenne die Sache beim Namen: „Öffne den Rechner“, „Stell die Lautstärke auf 30 Prozent“, „Such im Internet nach …“.
 
 ### Die Spracherkennung funktioniert nicht.
 
@@ -754,6 +815,6 @@ Unter **Einstellungen → Über E.L.L.A.** kopierst du die wichtigsten Angaben z
 
 ---
 
-_E.L.L.A. v1.7.3_
+_E.L.L.A. v1.7.8_
 
 _Weitere Dokumentation: [Bedienungsanleitung](bedienungsanleitung.md) – [Hardware](hardware.md) – [Netzwerkverbindungen](netzwerk.md) – [Plugins](plugins.md)_

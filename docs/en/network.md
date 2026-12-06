@@ -1,6 +1,6 @@
 # When does E.L.L.A. connect to the internet?
 
-Version 1.7.3
+Version 1.7.8
 
 **No telemetry. No tracking. No forced cloud.**
 E.L.L.A. sends no usage data, no error reports and no analytics to us or to third parties.
@@ -13,9 +13,9 @@ Connections exist only for features you use or switch on – and for the license
 
 ### License check
 
-| Connection        | Destination    | What is sent                                                                                           | Can it be switched off?                                                                                                                                                                                                                                                                  |
-| ----------------- | -------------- | ------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **License check** | License server | License key and a fingerprint of the hardware (SHA-256 of computer name, processor, network addresses) | In offline mode: yes — the server is never asked then (activating and releasing are blocked). Otherwise: on activation and then, as a rule, at most every 30 days (more often after a machine change or a revocation); if the server is unreachable afterwards, the license stays active |
+| Connection        | Destination    | What is sent                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Can it be switched off?                                                                                                                                                                                                                                                                  |
+| ----------------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **License check** | License server | On activation: license key, a hardware fingerprint (truncated SHA-256 value, primarily of the Windows machine ID MachineGuid; only if that cannot be read: of computer name, processor name, operating system platform and MAC addresses), the number of the method used and the program version. On later checks and on release: the stored, signed license token (after a machine change and when older activations are converted, the activation data again) | In offline mode: yes — the server is never asked then (activating and releasing are blocked). Otherwise: on activation and then, as a rule, at most every 30 days (more often after a machine change or a revocation); if the server is unreachable afterwards, the license stays active |
 
 ### German voice output
 
@@ -41,14 +41,15 @@ The model for gesture control and the wake word models are included in the insta
 
 ### Only at your request
 
-| Feature                                  | Destination               | What is sent                                                | In offline mode |
-| ---------------------------------------- | ------------------------- | ----------------------------------------------------------- | --------------- |
-| Web search                               | DuckDuckGo                | the search term                                             | blocked         |
-| Weather                                  | Open-Meteo                | place or coordinates                                        | blocked         |
-| Location                                 | ip-api.com                | your internet address (IP), unencrypted – only after asking | blocked         |
-| Fetching or describing a web page        | the address named         | the page request                                            | blocked         |
-| Browser control (if switched on)         | the pages you have opened | what a browser sends while browsing                         | blocked         |
-| Gmail and Google Calendar (if connected) | Google                    | the respective request                                      | –               |
+| Feature                                                               | Destination               | What is sent                                                | In offline mode |
+| --------------------------------------------------------------------- | ------------------------- | ----------------------------------------------------------- | --------------- |
+| Web search                                                            | DuckDuckGo                | the search term                                             | blocked         |
+| Weather                                                               | Open-Meteo                | place or coordinates                                        | blocked         |
+| Location                                                              | ip-api.com                | your internet address (IP), unencrypted – only after asking | blocked         |
+| Fetching or describing a web page                                     | the address named         | the page request                                            | blocked         |
+| Opening an internet address in a browser (“open file” with a browser) | the address named         | the page request                                            | blocked         |
+| Browser control (if switched on)                                      | the pages you have opened | what a browser sends while browsing                         | blocked         |
+| Gmail and Google Calendar (if connected)                              | Google                    | the respective request                                      | blocked         |
 
 ### Plugins (only enabled ones)
 
@@ -82,6 +83,16 @@ Every request to OpenAI is counted and shown in the dashboard and in the “Clou
 
 Without a stored key there is no connection to OpenAI.
 
+**Translating and summarising:** With the setting **OpenAI** the text goes straight to OpenAI. With **Auto** the local model works first; if that fails and a key is stored, the text goes to OpenAI. With **Ollama (local)** never. If the local model is locked because of a model deviation, there is no way out through OpenAI.
+
+**Homework mode:** There is no connection to OpenAI with any provider – no chat, no memory evaluation, no image analysis, no web search through OpenAI, no text services, no chess, no multi-agents, no model list, no speech recognition through OpenAI. If the provider is set to **OpenAI**, the local speech recognition model may then be downloaded from Hugging Face for the first time (not in offline mode). After the mode has ended, history and memories from it may go to OpenAI with later requests.
+
+**Memorising:** **Auto** also stays local first when memorising. Your sentence goes to OpenAI for evaluation only if OpenAI is the chosen provider or the reply itself came from OpenAI. Recognised passwords, access keys, account and card numbers and e-mail addresses are redacted before that (pattern matching, no guarantee). The chat itself is not redacted by this.
+
+**With the history or the memories** the following can additionally go to OpenAI: the hint about the form of the answer from text and voice, saved curiosity answers, and a reflection report shown in the conversation. The mood notes (“Colour memories”) do not go to OpenAI. The weekly report and milestones are produced without a language model; the “Multi-Agents” page does not receive the reflection report.
+
+**Webcam:** If a photo is to be described, it may go to OpenAI depending on the setting; the confirmation card before the capture says so.
+
 ---
 
 ## What offline mode blocks
@@ -91,12 +102,16 @@ The switch under **Settings → Tools → Offline Mode** blocks:
 - web search, weather, location and fetching web pages
 - all requests to OpenAI
 - browser control
+- opening an internet address (`http://`, `https://`) with a browser through “open file” – E.L.L.A. still opens local files, also with a program
+- Gmail and Google Calendar (including connecting a Google account)
 - plugins for services on the internet
 - the update check and the update download
 - the German Microsoft voice – the Windows voice speaks instead
 - the license check with the server – the server is never asked, an already active license stays active
 
 Features in your own network (devices on the network, connections) and plugins for devices in the home network remain available.
+
+**Not blocked** are commands through the `run_command` tool (off by default). Read from the source code, not reproduced: programs started with freely chosen arguments as well as keystrokes and clicks (all off by default), music playlists with internet streams, local files that load content themselves, and links you click can also reach an internet address.
 
 ---
 

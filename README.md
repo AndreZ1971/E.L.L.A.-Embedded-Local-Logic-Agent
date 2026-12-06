@@ -8,7 +8,7 @@
 
 **A personal AI assistant for Windows — fully offline, fully yours.**
 
-[![Version](https://img.shields.io/badge/version-1.7.3-7c6af7?style=flat-square)](https://github.com/AndreZ1971/E.L.L.A.-Embedded-Local-Logic-Agent/releases)
+[![Version](https://img.shields.io/badge/version-1.7.8-7c6af7?style=flat-square)](https://github.com/AndreZ1971/E.L.L.A.-Embedded-Local-Logic-Agent/releases)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D4?style=flat-square&logo=windows)](https://ella-agent.de)
 [![License](https://img.shields.io/badge/license-Proprietary-ff6500?style=flat-square)](LICENSE)
 [![Directive](https://img.shields.io/badge/Directive-v1.0.0%20%E2%80%94%20sealed-3ecf8e?style=flat-square)](https://github.com/AndreZ1971/The-E.L.L.A.-Directive-)
@@ -52,9 +52,9 @@ These are not rules you can turn off. They are architectural impossibilities —
 
 ---
 
-## 123 Tools — All Under the Directive
+## 124 Tools — All Under the Directive
 
-Full system control through natural language. Each of these tools runs locally on your machine and cannot violate the four prohibitions above — that's the difference between _collecting capabilities_ and _being responsible for capabilities_.
+Full system control through natural language. Each of these tools runs locally on your machine and cannot violate the four prohibitions above — that's the difference between _collecting capabilities_ and _being responsible for capabilities_. Webcam photos only after your confirmation.
 
 - **Files & Folders** — search, open, copy, rename, find duplicates
 - **Documents** — create Word files, dictate, summarize, translate, correct, semantic search (RAG)
@@ -105,21 +105,27 @@ Why do we state this so clearly? Because the Directive prohibits "concealment." 
 
 **🎲 Chess** — a real window with four board themes, its own chess AI, move commentary via TTS, and persistent game state. Not a demo — proof that E.L.L.A. can manage independent windows, a sub-AI, and state simultaneously.
 
-**🖐️ Gesture Control · 🖥️ HUD Mode · 🎤 Dictation Mode** — hand recognition via MediaPipe (Stage 1), three appearances (Calm / HUD / Show), and system-wide dictation directly into the active Windows window.
+**🖐️ Gesture Control · 🖥️ HUD Mode · 🎤 Dictation Mode** — hand recognition via MediaPipe (Stage 1), four appearances (Calm / HUD / Show / Aura), and system-wide dictation directly into the active Windows window.
 
 **🔇 Stop-Interrupt & Follow-Up** — "Stop" or "Be quiet" during voice output interrupts immediately; an 8-second window allows follow-up questions without the wakeword afterward.
 
-**🔒 Offline Mode & Data Redaction** — offline mode blocks all network tools and cloud access. Sensitive data (API keys, IBANs, passwords) is automatically redacted before being stored in memory or clipboard history.
+**🔒 Offline Mode & Data Redaction** — offline mode blocks network tools, Gmail, Google Calendar and internet addresses. Sensitive data (API keys, IBANs, passwords) is automatically redacted before being stored in memory or clipboard history.
 
 **👁️ Proactive Intelligence** — E.L.L.A. speaks up on her own when something matters: RAM, disk, and temperature alerts, new USB devices, suspicious network connections, comeback briefing after absence, meeting prep, and end-of-day summary. 14 approval categories, auto-mute after 5 dismissals, mute button on every notification.
 
-**🔄 In-App Update** — from 1.6.9 on, check for updates under Settings → About E.L.L.A. Only on button press, and only the changed parts are downloaded. If you're on an older version, install 1.6.9 once by hand.
+**🔄 In-App Update** — from 1.6.9 on, check for updates under Settings → About E.L.L.A. Only on button press, and only the changed parts are downloaded. Coming from 1.7.3, run `ELLA-Setup-1.7.8.exe` by hand and back up `%APPDATA%\ELLA` first.
 
 **🧩 Plugins** — give E.L.L.A. a name, keywords and an example address, and she builds the plugin herself. Only you can enable it — E.L.L.A. can create a plugin but never turn it on.
 
 **🌐 Browser Control** — E.L.L.A. can open and read pages in a visible, dedicated Chrome/Edge/Brave window. Opt-in, off by default. Click only what you named; purchases and form submissions require your confirmation.
 
 **📖 E.L.L.A. Knows Her Manual** — give E.L.L.A. the user manual and FAQ from `docs/de` or `docs/en` as documents, and she answers questions about herself in chat.
+
+**Confirmation before anything consequential** — shutdown, restart, sleep and webcam photos happen only after you confirm on a card, not by gesture.
+
+**Self-image, reflection, curiosity, growth** — a page showing what E.L.L.A. measures about herself: fixed sentences and counted values, a weekly report and milestones. The switches are off by default.
+
+**Housekeeping while idle** — E.L.L.A. merges duplicate memories and deletes logs and system events after 90 days, chat messages after 180 days.
 
 ---
 
@@ -147,7 +153,7 @@ The installer includes everything: Node.js, MariaDB, and Ollama as portable bina
 
 | File                   | Description                |
 | ---------------------- | -------------------------- |
-| `ELLA-Setup-1.7.3.exe` | Windows installer (NSIS)   |
+| `ELLA-Setup-1.7.8.exe` | Windows installer (NSIS)   |
 | `SHA256SUMS.txt`       | Checksums for verification |
 
 ---

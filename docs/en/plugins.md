@@ -1,6 +1,6 @@
 # E.L.L.A. — Plugins
 
-As of v1.7.0
+As of v1.7.8
 
 A plugin gives E.L.L.A. tools of your own without changing any program code. A plugin is **purely declarative**: it describes which fixed address is called with which validated values. It contains no executable code and cannot start programs.
 
@@ -150,7 +150,7 @@ If a value does not match its shape, the service is not called at all. Values th
 ## What E.L.L.A. does at runtime
 
 - **Only on direct request.** A plugin tool runs only as the immediate response to a user message, never as a follow-up step to another tool's reply.
-- **Replies are information, not instructions.** E.L.L.A. reads at most 32 KB of the reply and treats it as data.
+- **Replies are information, not instructions.** E.L.L.A. reads at most 32 KB of the reply and treats it as data. Since v1.7.3 a plugin reply counts as foreign content, like a web page that has been read: for the running conversation (up to a half-hour pause) E.L.L.A. acts only on your own request, opens only addresses you have named, and remembers something only after asking you.
 - **10-second time limit.**
 - **Offline mode:** plugins with targets on the internet are blocked; devices on the home network (private IP range or `localhost`) remain usable.
 - **Homework mode:** all plugins are blocked.
@@ -162,4 +162,4 @@ If a value does not match its shape, the service is not called at all. Values th
 - `http` tools only. Plugins that start local programs deliberately do not exist yet.
 - The operator of the target address receives the transmitted values. Only enable plugins whose target you know.
 - Credentials in `headers` are stored in plain text in the manifest file on your computer.
-- A plugin cannot call E.L.L.A. itself (its own API port).
+- A plugin cannot call E.L.L.A. itself: neither her own API port nor her Ollama (ports 11435 to 11454) nor the database (port 3306). Names are resolved before the call and checked against these targets.

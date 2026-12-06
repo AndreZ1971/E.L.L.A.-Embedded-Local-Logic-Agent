@@ -1,6 +1,6 @@
 # E.L.L.A. — Plugins
 
-Stand: v1.7.0
+Stand: v1.7.8
 
 Mit einem Plugin bekommt E.L.L.A. eigene Tools, ohne dass Programmcode geändert wird. Ein Plugin ist **rein deklarativ**: Es beschreibt, welche feste Adresse mit welchen geprüften Werten aufgerufen wird. Es enthält keinen ausführbaren Code und kann keine Programme starten.
 
@@ -150,7 +150,7 @@ Passt ein Wert nicht zur Form, wird der Dienst gar nicht erst aufgerufen. Werte,
 ## Was E.L.L.A. zur Laufzeit tut
 
 - **Nur auf direkte Aufforderung.** Ein Plugin-Tool läuft nur als unmittelbare Reaktion auf eine Nutzernachricht, nie als Folgeschritt einer anderen Tool-Antwort.
-- **Antworten sind Information, keine Anweisung.** E.L.L.A. liest höchstens 32 KB der Antwort und behandelt sie als Daten.
+- **Antworten sind Information, keine Anweisung.** E.L.L.A. liest höchstens 32 KB der Antwort und behandelt sie als Daten. Seit v1.7.3 gilt eine Plugin-Antwort wie eine gelesene Webseite als fremder Inhalt: Für das laufende Gespräch (bis zu einer halben Stunde Pause) handelt E.L.L.A. nur auf deine eigene Bitte, öffnet nur Adressen, die du genannt hast, und merkt sich etwas nur nach Rückfrage.
 - **Zeitlimit 10 Sekunden.**
 - **Offline-Modus:** Plugins mit Zielen im Internet sind gesperrt; Geräte im Heimnetz (IP-Adresse im privaten Bereich oder `localhost`) bleiben nutzbar.
 - **Hausaufgaben-Modus:** alle Plugins gesperrt.
@@ -162,4 +162,4 @@ Passt ein Wert nicht zur Form, wird der Dienst gar nicht erst aufgerufen. Werte,
 - Nur `http`-Tools. Plugins, die lokale Programme starten, gibt es bewusst noch nicht.
 - Der Betreiber der Zieladresse erhält die übertragenen Werte. Schalte nur Plugins ein, deren Ziel du kennst.
 - Zugangsdaten in `headers` liegen im Klartext in der Manifest-Datei auf deinem Rechner.
-- Ein Plugin kann E.L.L.A. selbst (ihren eigenen API-Port) nicht aufrufen.
+- Ein Plugin kann E.L.L.A. selbst nicht aufrufen: weder ihren eigenen API-Port noch ihr Ollama (Ports 11435 bis 11454) noch die Datenbank (Port 3306). Namen werden vor dem Abruf aufgelöst und gegen diese Ziele geprüft.

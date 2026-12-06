@@ -2,11 +2,10 @@
 
 ## Supported Versions
 
-| Version | Supported              |
-| ------- | ---------------------- |
-| 1.6.x   | ✅ Active              |
-| 1.5.x   | ⚠️ Critical fixes only |
-| < 1.5   | ❌ No longer supported |
+| Version | Supported        |
+| ------- | ---------------- |
+| 1.7.8   | ✅ Active        |
+| < 1.7.8 | ❌ Please update |
 
 ## Reporting a Vulnerability
 

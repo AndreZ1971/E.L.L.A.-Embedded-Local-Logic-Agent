@@ -8,7 +8,7 @@
 
 **Ein persönlicher KI-Assistent für Windows — vollständig offline, vollständig deiner.**
 
-[![Version](https://img.shields.io/badge/version-1.7.3-7c6af7?style=flat-square)](https://github.com/AndreZ1971/E.L.L.A.-Embedded-Local-Logic-Agent/releases)
+[![Version](https://img.shields.io/badge/version-1.7.8-7c6af7?style=flat-square)](https://github.com/AndreZ1971/E.L.L.A.-Embedded-Local-Logic-Agent/releases)
 [![Plattform](https://img.shields.io/badge/plattform-Windows%2010%2F11-0078D4?style=flat-square&logo=windows)](https://ella-agent.de)
 [![Lizenz](https://img.shields.io/badge/lizenz-Proprietär-ff6500?style=flat-square)](LICENSE)
 [![Directive](https://img.shields.io/badge/Directive-v1.0.0%20%E2%80%94%20versiegelt-3ecf8e?style=flat-square)](https://github.com/AndreZ1971/The-E.L.L.A.-Directive-)
@@ -50,9 +50,9 @@ Das sind keine Regeln, die man abschaltet. Es sind architektonische Unmöglichke
 
 ---
 
-## 123 Werkzeuge — alle unter der Directive
+## 124 Werkzeuge — alle unter der Directive
 
-Vollständige Systemsteuerung per natürlicher Sprache. Jedes dieser Werkzeuge läuft lokal auf deinem Rechner und kann die vier Verbote oben nicht verletzen — das ist der Unterschied zwischen _Fähigkeiten sammeln_ und _Fähigkeiten verantworten_.
+Vollständige Systemsteuerung per natürlicher Sprache. Jedes dieser Werkzeuge läuft lokal auf deinem Rechner und kann die vier Verbote oben nicht verletzen — das ist der Unterschied zwischen _Fähigkeiten sammeln_ und _Fähigkeiten verantworten_. Webcam-Fotos nur nach deiner Bestätigung.
 
 - **Dateien & Ordner** — suchen, öffnen, kopieren, umbenennen, Duplikate finden
 - **Dokumente** — Word-Dateien erstellen, diktieren, zusammenfassen, übersetzen, korrigieren, semantische Suche (RAG)
@@ -103,21 +103,27 @@ Warum sagen wir das so deutlich? Weil die Directive „conceal" verbietet. **Wir
 
 **🎲 Schach** — ein echtes Fenster mit vier Brett-Themes, eigener Schach-KI, Zug-Kommentar via TTS und persistentem Spielstand. Kein Demo — ein Beweis, dass E.L.L.A. eigenständige Fenster, eine Sub-KI und Zustand gleichzeitig verwaltet.
 
-**🖐️ Gestensteuerung · 🖥️ HUD-Modus · 🎤 Diktat-Modus** — Handerkennung via MediaPipe (Stufe 1), drei Erscheinungsbilder (Calm / HUD / Show) und systemweites Diktat direkt ins aktive Windows-Fenster.
+**🖐️ Gestensteuerung · 🖥️ HUD-Modus · 🎤 Diktat-Modus** — Handerkennung via MediaPipe (Stufe 1), vier Erscheinungsbilder (Calm / HUD / Show / Aura) und systemweites Diktat direkt ins aktive Windows-Fenster.
 
 **🔇 Stop-Interrupt & Follow-Up** — „Stopp" oder „Sei still" während der Sprachausgabe unterbricht sofort; ein 8-Sekunden-Fenster erlaubt danach Rückfragen ohne Wakeword.
 
-**🔒 Offline-Modus & Datenschwärzung** — der Offline-Modus sperrt alle Netzwerk-Tools und Cloud-Zugriffe. Sensible Daten (API-Keys, IBANs, Passwörter) werden automatisch geschwärzt, bevor sie in Erinnerungen oder Zwischenablage-Historie gespeichert werden.
+**🔒 Offline-Modus & Datenschwärzung** — der Offline-Modus sperrt Netzwerk-Tools, Gmail, Google Kalender und Internetadressen. Sensible Daten (API-Keys, IBANs, Passwörter) werden automatisch geschwärzt, bevor sie in Erinnerungen oder Zwischenablage-Historie gespeichert werden.
 
 **👁️ Proaktive Intelligenz** — E.L.L.A. meldet sich von sich aus, wenn etwas wichtig ist: RAM-, Festplatten- und Temperatur-Alerts, neue USB-Geräte, verdächtige Netzwerkverbindungen, Comeback-Briefing nach Abwesenheit, Meeting-Prep und Tagesabschluss. 14 Approval-Kategorien, Auto-Mute nach 5× Wegwischen, Mute-Button an jeder Meldung.
 
-**🔄 Update im Programm** — ab 1.6.9 unter Einstellungen → Über E.L.L.A. prüfen, herunterladen und installieren. Nur auf Knopfdruck, und es werden nur die geänderten Teile geladen. Wer eine ältere Version hat, installiert 1.6.9 einmal von Hand.
+**🔄 Update im Programm** — ab 1.6.9 unter Einstellungen → Über E.L.L.A. prüfen, herunterladen und installieren. Nur auf Knopfdruck, und es werden nur die geänderten Teile geladen. Von 1.7.3 aus: `ELLA-Setup-1.7.8.exe` von Hand ausführen und vorher `%APPDATA%\ELLA` sichern.
 
 **🧩 Plugins** — nenne E.L.L.A. einen Namen, Stichwörter und eine Beispiel-Adresse, und sie baut das Plugin selbst. Einschalten kannst nur du — E.L.L.A. kann ein Plugin anlegen, aber nie einschalten.
 
 **🌐 Browser-Steuerung** — E.L.L.A. kann Seiten in einem sichtbaren, eigenen Chrome-/Edge-/Brave-Fenster öffnen und lesen. Opt-in, standardmäßig aus. Geklickt wird nur, was du benannt hast; Käufe und Formularabsendungen brauchen deine Bestätigung.
 
 **📖 E.L.L.A. kennt ihre Anleitung** — gib E.L.L.A. die Bedienungsanleitung und FAQ aus `docs/de` oder `docs/en` als Dokumente, und sie beantwortet Fragen zur Bedienung im Chat.
+
+**Rückfrage vor Folgenschwerem** — Herunterfahren, Neustart, Ruhezustand und Webcam-Fotos geschehen erst nach deiner Bestätigung auf einer Karte, nicht per Geste.
+
+**Selbstbild, Reflexion, Neugier, Wachstum** — eine Seite zeigt, was E.L.L.A. über sich misst: feste Sätze und gezählte Werte, Wochenbericht und Meilensteine. Die Schalter sind ab Werk aus.
+
+**Wartung im Leerlauf** — E.L.L.A. führt doppelte Erinnerungen zusammen und löscht Protokolle und Systemereignisse nach 90, Chat-Nachrichten nach 180 Tagen.
 
 ---
 
@@ -145,7 +151,7 @@ Der Installer enthält alles: Node.js, MariaDB und Ollama als portable Binaries.
 
 | Datei                  | Beschreibung                |
 | ---------------------- | --------------------------- |
-| `ELLA-Setup-1.7.3.exe` | Windows-Installer (NSIS)    |
+| `ELLA-Setup-1.7.8.exe` | Windows-Installer (NSIS)    |
 | `SHA256SUMS.txt`       | Prüfsummen zur Verifikation |
 
 ---

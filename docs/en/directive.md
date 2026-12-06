@@ -56,6 +56,8 @@ no_match                       → deny (default-deny)
 toolExecutor.execute(tool)     → call handler (only on allow)
 ```
 
+> **State of the implementation in E.L.L.A. v1.7.8:** The scheme above and the term “default-deny” (also under Prohibition III) describe the concept of the Directive. In E.L.L.A., additional checks run in the executor before the rules (tool not offered, surveillance, automation, protection from foreign content). After that: `DIRECTIVE_DENY`, then deny rules, then allow rules; **without a matching rule a tool is allowed** (`evaluateRules()` ends with `allow`). There are 120 default rules. The four prohibitions themselves are unchanged.
+
 ---
 
 ## Why "Impossibility" Instead of "Rule"?

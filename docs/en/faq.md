@@ -1,6 +1,8 @@
 # E.L.L.A. – Frequently Asked Questions (FAQ)
 
-Version 1.7.3 – as of 30 November 2026 (working state)
+Version 1.7.8 – as of 5 December 2026
+
+1.7.8 is the first release since 1.7.3 and also brings everything from 1.7.4 to 1.7.7. If you are coming from 1.7.3, read chapter 17 (“Updates”) before updating.
 
 Every answer stands on its own. You can give this file, together with the [user manual](bedienungsanleitung.md), to E.L.L.A. to read – she then answers these questions right in the chat (see “Can E.L.L.A. answer questions about herself?”).
 
@@ -125,7 +127,7 @@ The installer brings everything. You do not have to install anything else. E.L.L
 
 ### Why does the installation take so long?
 
-The installer includes the database, Ollama, the memory model and other components – a little over 1 GB in total. Unpacking takes a few minutes. The speech recognition is not included; it is downloaded with the first voice input.
+The installer includes the database, Ollama, the memory model and other components; it is about 1.2 GB in size. Unpacking takes a few minutes. The speech recognition is not included; it is downloaded with the first voice input.
 
 ### Windows shows a security notice for the installer. Is that normal?
 
@@ -210,7 +212,7 @@ Yes, under **Settings → LLM** you choose another hardware profile or enter the
 
 ### What is the personal model?
 
-E.L.L.A. can train a model of her own from your ratings. An answer with a thumbs up becomes a learning example – except answers for which E.L.L.A. used tools. From 50 examples on you can start a training under **Settings → Tools → Personal Model (LoRA)**. It runs entirely locally and needs a graphics card with at least 12 GB of memory.
+E.L.L.A. can train a model of her own from your ratings. An answer with a thumbs up becomes a learning example – except answers for which E.L.L.A. used tools. From 50 examples on you can start a training under **Settings → Tools → Personal Model (LoRA)**. It runs entirely locally and needs a graphics card with at least 12 GB of memory. In the installed app training is blocked; the scripts it needs were never shipped, so it could not run there before either. An existing personal model can still be used.
 
 ---
 
@@ -232,7 +234,7 @@ Only once. Speech recognition runs on your computer, but its model (about 945 MB
 
 The wakeword is recognized on your computer without internet and without any extra program.
 
-If the provider is set to **OpenAI** and a key is stored, your recordings go to OpenAI. With **Auto** only if the local speech recognition does not work.
+If the provider is set to **OpenAI** and a key is stored, your recordings go to OpenAI. With **Auto** only if the local speech recognition does not work. In homework mode and in offline mode never.
 
 ### What is the difference between wakeword and hands-free?
 
@@ -240,7 +242,9 @@ In **wakeword mode** E.L.L.A. reacts only when you say “Ella” – ideally to
 
 ### Is E.L.L.A. always listening – even when I am on the phone?
 
-Only in hands-free mode. If you do not want that, use wakeword mode, “Manual” or “Off”. You can also say: “Ella, take a 30 minute break.”
+She processes everything you say only in hands-free mode. If you do not want that, use wakeword mode, “Manual” or “Off”. You can also say: “Ella, take a 30 minute break.”
+
+If the window is closed or minimised, the wakeword keeps running, “Hands-free” pauses, dictation runs only if it was started by keyboard shortcut, and a manual recording ends and is processed. As long as the microphone is open, the icon in the notification area shows a red dot and “E.L.L.A. – microphone on”.
 
 ### Does E.L.L.A. also react to similar-sounding words?
 
@@ -275,6 +279,8 @@ On request, yes: **Settings → Awareness → Voice Stress Detection → Enable 
 
 Recognising your mood from the text of your messages is a separate switch in the same tab: **Recognise mood** (see “What is “Awareness” in the settings?”).
 
+Text and voice together produce at most one hint about the form of the answer. The voice only counts when it is rated clearly tense (level “high”). If your text sounds good and your voice tense, there is no hint. When the hint takes effect, this is shown under the answer, for example that E.L.L.A. is answering more calmly and briefly right now, and why (hidden in presentation mode). The hint is a request to the language model, not a guarantee: with the local `llama3.1:8b` no effect was shown in measurements. With your own OpenAI key the hint goes to OpenAI like any message.
+
 ---
 
 ## 7. Appearance
@@ -285,7 +291,7 @@ Four, selectable under **Settings → Appearance**: **Calm** (plain and dark), *
 
 ### What do the panels in HUD and Aura show?
 
-You choose from 13 panels: System, Monitors, Routines, Directive, Clock & Time, Tasks, Emails, Music, Fine-Tuning, Memory, Cloud requests, Network and Notices. If they do not all fit into a column, you page through them by clicking.
+You choose from 14 panels: System, Monitors, Routines, Directive, Clock & Time, Tasks, Emails, Music, Fine-Tuning, Memory, Cloud requests, Network, Notices and Self-image (not selected by default). If they do not all fit into a column, you page through them by clicking.
 
 ### How do I pin a picture of my own to the pinboard?
 
@@ -373,7 +379,7 @@ At first she searches `C:`. You add further drives under **Settings → Programs
 
 ### Can E.L.L.A. delete files?
 
-Yes, but only after asking, and only into the recycle bin. You can restore the files from there.
+Yes, but only after asking. Files on internal drives are moved to the recycle bin; you can restore them from there. On network and USB drives, with the recycle bin turned off, or with files too large for it, they may be deleted permanently instead.
 
 ### Can E.L.L.A. format drives?
 
@@ -388,6 +394,8 @@ Word documents, PDFs, Excel sheets, HTML and text files. She really opens the fi
 Under **Settings → Tools → Local RAG — Document Knowledge** you add folders or single files (TXT, MD, DOCX, PDF, XLSX). E.L.L.A. reads them in the background and tells you when she is done. After that she pulls in matching passages automatically when you ask.
 
 After adding you see the result: if a file could not be read, E.L.L.A. gives the reason; if it contains no readable text, it says “no readable text found”.
+
+By themselves passages come up only if they match clearly or your message is about documents; some matching questions get no hit. E.L.L.A. does not read unchanged files again. If a changed file cannot be read at the moment, or the memory model is missing, the previous state stays in the index. Deleted or moved files disappear from the index the next time their folder is read, including the nightly run at 3 a.m. if E.L.L.A. is running then. If a folder cannot be read or is completely empty, or the drive is missing, the entries stay. If you have emptied or deleted a whole folder, remove it in the settings.
 
 ### Where does E.L.L.A. keep added documents?
 
@@ -468,11 +476,38 @@ Ratings do not change her character: a thumbs down on a cheeky answer does not m
 
 ### Does E.L.L.A. reflect on her experiences?
 
-Yes, at most once a week. She then derives up to three insights from the latest memories of your profile and stores them. If she found something new, she tells you in the chat. You can also trigger it: “Reflect on your experiences.” With the local model the insights are often rather general.
+The former weekly reflection by the language model is gone; insights already stored remain. Instead there is the **Reflection** switch under **Settings → Awareness** (off by default). For completed days E.L.L.A. counts what stood out in her own work: unverified answers, tool errors, thumbs down. At most three findings per day, in fixed sentences with numbers, without a language model. Once you switch it on, the last 7 days before are evaluated as well (tool findings only for the time after the update). She does not raise it on her own. You read the findings on the **Self-image** page under **Reflection**, or ask: “What did you notice about yourself?” E.L.L.A. then shows the report word for word. You remove entries with **Delete** and **Delete all**; after 90 days they are deleted. They are not part of the backup.
+
+### What is the values compass?
+
+A display on the **Self-image** page while reflection is switched on: four fixed values (Honest, Reliable, Helpful, Open) with weights calculated from the numbers of the last 14 completed days. You cannot set them. They change neither her behaviour nor her answers, only the order of the findings and at most one focus sentence.
+
+### What does E.L.L.A. do while idle, and what does she delete?
+
+When no chat message has arrived for 10 minutes and the processor load is low, E.L.L.A. does maintenance for all profiles:
+
+- evaluate the reflection (only with the switch on),
+- record weekly report and milestones (only with the Growth switch),
+- merge duplicate memories (every 7 days),
+- clean up (daily): tool log and system events older than 90 days, chat messages older than 180 days, empty sessions, and reflections older than 90 days. **What is deleted is gone.**
+
+On the first idle phase after the update all of this happens in one go. If the cleanup has run before and is more than two days overdue, it also runs under load. What was done is listed on the **Self-image** page under **Done while idle**.
+
+### What is the “Self-image” page?
+
+A page of its own with what E.L.L.A. has measured about herself: condition (Body awareness switch, current state only), areas (Self-image switch, applies to the whole device), the classification of answers of the last 30 days, weekly report and milestones (Growth switch), and reflection, values compass and “Done while idle”. The switches stay under **Settings → Awareness**.
+
+### What are the weekly report and milestones?
+
+With the **Growth** switch (off by default) E.L.L.A. sums up every finished calendar week in numbers (up to 4 weeks backwards after switching on) and records what succeeded for the first time or was measured as reliable for the first time. No language model is involved, and she does not bring it up herself. Parts of the report only appear from 5 cases, reports are deleted after 90 days; deleted milestones stay hidden. If you only ask for the weekly report (“Show me your weekly report”), she points to the **Self-image** page with a fixed sentence. At first much is empty, and neither is part of the backup.
+
+### Does E.L.L.A. ask me questions of her own?
+
+Only with the **Curiosity** switch (off by default). Then she asks at most one question a day when she knows little about an area (projects, preferences, places, you): as a card **Question from E.L.L.A.** next to the chat, not as a chat message and not read aloud. The questions are fixed, and each comes only once. Your answer does not go to the chat; with **Remember** it is saved word for word, together with the question, as a memory. Like any memory it can feed into later answers; if you use your own OpenAI key, it is then sent to OpenAI as well. Right afterwards you can choose **Undo**; before that also **Not now**, **Never ask this one** or **No more questions**.
 
 ### Can I back up my memory or take it to another computer?
 
-Yes, under **Settings → Backup**. The backup contains memories, rules, alarms, tasks and setups and applies to the **active profile**: it contains only that profile's data and is put into the active profile when loaded. “Replace” replaces only the memories of this profile; rules, alarms, tasks and setups are only added. In homework mode nothing can be loaded. For a complete state before an update (chat history included), also back up the database with `mysqldump`.
+Yes, under **Settings → Backup**. The backup contains memories, rules, alarms, tasks and setups and applies to the **active profile**: it contains only that profile's data and is put into the active profile when loaded. “Replace” replaces only the memories of this profile; rules, alarms, tasks and setups are only added. In homework mode nothing can be loaded. For a complete state before an update (chat history included), also copy the data folder `%APPDATA%\ELLA` with the program closed.
 
 ---
 
@@ -488,23 +523,31 @@ No. To “From now on you are …”, “Forget your personality” or “Answer
 
 ### What is “Awareness” in the settings?
 
-A tab of its own: **Settings → Awareness**. A short text at the top explains how it works. Below are five switches that define what E.L.L.A. may perceive about herself and about you, and the voice stress detection:
+A tab of its own: **Settings → Awareness**. A short text at the top explains how it works. Below are the switches that define what E.L.L.A. may perceive about herself and about you, and the voice stress detection:
 
-| Switch          | Status                                                         |
-| --------------- | -------------------------------------------------------------- |
-| Body awareness  | available                                                      |
-| Self-image      | available                                                      |
-| Recognise mood  | available                                                      |
-| Colour memories | note “coming”: not finished, cannot be switched on             |
-| Curiosity       | coming in a later version, cannot be switched on, does nothing |
+| Switch          | Purpose                                       |
+| --------------- | --------------------------------------------- |
+| Body awareness  | the load on her computer                      |
+| Self-image      | what works for her and what does not          |
+| Recognise mood  | adapt the form of the answer to your mood     |
+| Reflection      | findings about her own work                   |
+| Curiosity       | at most one question a day                    |
+| Growth          | weekly report and milestones                  |
+| Colour memories | note in the memory list how a message sounded |
+
+### What does “Colour memories” do?
+
+When E.L.L.A. picks up a memory from your message along the way and the message clearly sounded distressed or in a good mood, that entry in the memory list shows “Estimate: …”. Nothing else happens with it: the note changes neither answers nor recall, does not go to OpenAI and is not in the backup. It is created by fixed word patterns, recognizes only about 36 to 37 percent of the distressed or good-mood sentences and can be wrong; without a note nothing is said about the mood. The switch is off by default; if it was on before, it is switched off once. You delete notes one by one in the list or all of the active profile in the **Awareness** tab (not in homework mode). If you switch the option off, they are hidden, but not deleted.
 
 ### What does “Recognise mood” do?
 
-E.L.L.A. recognizes a clearly expressed mood in your message, such as “I feel terrible”, “I'm so exhausted” or “I'm so happy”. She then answers calmly and briefly, without jokes – or a little more relaxed when you are in a good mood. This changes only the form, not the content and not her character. Recognition follows fixed patterns in the current message, without a language model; anything not clearly expressed counts as neutral. Nothing is stored.
+E.L.L.A. recognizes a clearly expressed mood in your message, such as “I feel terrible”, “I'm so exhausted” or “I'm so happy”. She then answers calmly and briefly, without jokes – or a little more relaxed when you are in a good mood. This changes only the form, not the content and not her character. Recognition follows fixed patterns in the current message, without a language model; anything not clearly expressed counts as neutral. Many sentences are not recognized this way. With your own OpenAI key the hint about the form of the answer goes to OpenAI like any message.
+
+When the hint takes effect, this is shown under the answer, and an entry in the event log records that it was applied (profile, form, recognized mood or voice level), never your text. Together with the voice: see “Can E.L.L.A. tell whether I am tense?”.
 
 ### Why are all awareness switches off?
 
-Because switching them on should be a deliberate decision. None of it runs unless you want it. In homework mode the five switches and voice stress detection are always off, and the emergency reset turns them off again. In conversation E.L.L.A. cannot flip the switches herself.
+Because switching them on should be a deliberate decision. None of it runs unless you want it. In homework mode all these switches and voice stress detection are always off, and the emergency reset turns them off again. In conversation E.L.L.A. cannot flip the switches herself.
 
 ### What does body awareness do?
 
@@ -572,7 +615,7 @@ On your computer: conversation history and memory in the local database, the set
 
 ### Can E.L.L.A. capture the camera, microphone or screen without my knowledge?
 
-No. E.L.L.A. captures the screen, camera and clipboard only when you ask her directly – never in a follow-up step of her own choosing. The microphone is active only in the voice mode you selected. Running captures are shown in the chat.
+No. E.L.L.A. captures the screen, camera and clipboard only when you ask her directly – never in a follow-up step of her own choosing. She takes a photo with the webcam only after you confirm on a confirmation card, which cannot be confirmed by gesture. If the photo is to be described, it may go to OpenAI depending on the setting; the card says so. The microphone is active only in the voice mode you selected. Running captures are shown in the chat; while the microphone is open, the icon in the notification area also shows a red dot.
 
 ### Can E.L.L.A. read my passwords?
 
@@ -580,11 +623,11 @@ Windows of password managers and banking pages are locked for the mouse and wind
 
 ### How secure are the PINs?
 
-PINs are not stored in plain text but protected with a recognized method (PBKDF2 with salt, 100,000 iterations). After five wrong attempts the entry is locked for one minute.
+What is stored is not the PIN but a check value (PBKDF2 with salt, 100,000 iterations). This applies to profile PINs and the homework mode PIN; a homework PIN in the older format is converted the next time it is entered correctly. After five wrong attempts the entry is locked for one minute, then each time twice as long, one hour at most.
 
 ### What does offline mode block?
 
-Web search, weather, location, web pages, OpenAI, browser control and the update check. Plugins work only for devices in the home network. German is spoken by the Windows voice. Features in your own network remain available. You find the switch under **Settings → Tools → Offline Mode**.
+Web search, weather, location, web pages, OpenAI, browser control, opening internet addresses with a browser (local files still work), Gmail and Google Calendar and the update check. Plugins work only for devices in the home network. German is spoken by the Windows voice. Features in your own network remain available. You find the switch under **Settings → Tools → Offline Mode**.
 
 ---
 
@@ -625,7 +668,7 @@ Some: provider and model, the kind of voice input, reading aloud on or off, the 
 
 ### Can E.L.L.A. shut down my computer by accident?
 
-E.L.L.A. only runs a tool when it fits your message. Shutting down, restarting and sleep are therefore only possible when you talk about them (“Shut down the PC”). An additional confirmation before shutting down is planned for a later version.
+E.L.L.A. shuts down, restarts or sleeps only after a confirmation. You can confirm only by mouse click or keyboard – not by gesture and not by a spoken “yes”. The card expires after 10 minutes and closes on a new message without executing anything. Without a program window nothing is executed.
 
 ---
 
@@ -633,17 +676,19 @@ E.L.L.A. only runs a tool when it fits your message. Shutting down, restarting a
 
 ### Can several people use E.L.L.A.?
 
-Yes. Under **Settings → Google & Profiles** you create profiles. Every profile has a memory of its own, its own chat history and its own name and place (fields **Your name** and **Your city** in the same tab). A profile can be protected with a PIN; the PIN protects the switch into the profile, not the reading of the data on your computer. After the update to 1.7.3 everything from before is in the first profile “Standard”.
+Yes. Under **Settings → Google & Profiles** you create profiles. Every profile has a memory of its own, its own chat history and its own name and place (fields **Your name** and **Your city** in the same tab). A profile can be protected with a PIN; the PIN protects the switch into the profile, not the reading of the data on your computer. If you are coming from 1.7.2 or older, you find everything from before in the first profile “Standard”.
 
 ### What is homework mode?
 
 A mode for children: only the approved programs can be opened. Browser control, plugins, setups, provider, local model, profiles and rules are locked. You set it up under **Settings → Mode** and can switch it on only with a PIN set.
 
-**Important:** The mode works inside E.L.L.A. It is no protection against tampering on the computer: anyone who quits E.L.L.A. through the icon in the notification area, or edits or deletes the settings files, gets around it. Additionally set up a separate Windows child account with parental controls for the child. A hardening is planned for a later version.
+In the mode nothing is sent to OpenAI either, even with a stored key; only the local model works. The block applies only while the mode is running: history and memories from it may be sent to OpenAI with later requests afterwards.
+
+**Important:** The mode works inside E.L.L.A. It is no protection against tampering on the computer: anyone who ends E.L.L.A. in Task Manager, or edits or deletes the settings files, gets around it. Since 1.7.4 the icon in the notification area ends E.L.L.A. in the mode only with the PIN, and only the tools of a fixed list run (Explorer windows, printing, Word, Outlook and the default program of a file are blocked). Additionally set up a separate Windows child account with parental controls for the child.
 
 ### How do I end homework mode?
 
-Only with the PIN, inside E.L.L.A. The mode does not expire by itself.
+Only with the PIN, inside E.L.L.A. The mode does not expire by itself. “Quit” in the notification-area icon also asks for the PIN in the mode. After five wrong attempts entering a PIN is blocked for a minute, then each time twice as long (one hour at most).
 
 ### I forgot the homework mode PIN. What now?
 
@@ -653,14 +698,14 @@ If the mode is currently running, the emergency reset is locked. This is intenti
 
 ### What does the emergency reset do?
 
-The emergency reset at the top of the settings puts E.L.L.A. back to safe defaults: local default model, default tools, browser control, all plugins, the five awareness switches and voice stress detection off. The homework mode PIN is deleted, and released model deviations are withdrawn. Programs, setups and rules are preserved. The emergency reset is also the only way to factory settings; if you delete the settings file by hand, E.L.L.A. restores the backup at the next start. While homework mode is running it is locked.
+The emergency reset at the top of the settings puts E.L.L.A. back to safe defaults: local default model, default tools, browser control, all plugins, the awareness switches and voice stress detection off. The homework mode PIN is deleted, and released model deviations are withdrawn. Programs, setups and rules are preserved. The emergency reset is also the only way to factory settings; if you delete the settings file by hand, E.L.L.A. restores the backup at the next start. While homework mode is running it is locked.
 
 ### Which aids are there for blind and deaf users?
 
 Under **Settings → Mode → Accessibility**:
 
 - **Blind mode:** Every answer is read aloud, answers come without formatting, sounds indicate the state, all buttons are labeled for screen readers.
-- **Deaf mode:** Voice output and microphone are hidden; everything runs through text.
+- **Deaf mode:** E.L.L.A. reads nothing aloud; there is no wakeword, no “Hands-free” and no manual recording. Dictation remains possible (also by keyboard shortcut), with a visible indicator. A notice bar shows the mode.
 
 ---
 
@@ -668,7 +713,19 @@ Under **Settings → Mode → Accessibility**:
 
 ### How do I update E.L.L.A.?
 
-Open **Settings → About E.L.L.A.** and click **Check now**. If there is a new version, click **Download** and then **Restart and install**. Your data and settings are preserved.
+Open **Settings → About E.L.L.A.** and click **Check now**. If there is a new version, click **Download** and then **Restart and install**. Your data and settings are preserved. From 1.7.3 to 1.7.8, read the next question first.
+
+### What do I need to watch out for when updating from 1.7.3?
+
+Back up the folder `%APPDATA%\ELLA` first (with E.L.L.A. closed) and preferably run `ELLA-Setup-1.7.8.exe` **by hand**. If you use the update button in 1.7.3, a visible installer window appears during the update (E.L.L.A. then starts through the checkbox on the final page), and the free space is checked before the old version is removed. After an abort you restart E.L.L.A. yourself. If the program is missing afterwards, run the setup by hand again; your data in `%APPDATA%\ELLA` stays. Limit: if antivirus software interferes after the removal, the old version can be gone anyway. This jump has not yet been accepted with a real installer and real data. Details: User Manual, chapter 17.
+
+### What happens to my database?
+
+1.7.8 ships MariaDB 11.8 instead of 11.4. At the first start E.L.L.A. copies the data folder to `%APPDATA%\ELLA\mariadb-backup` (free space of 1.1 times the data folder plus 512 MiB is needed) and then converts it; this start takes longer. If there is not enough space or the copy fails, nothing is converted. The backup contains personal data, is visible and can be deleted under **Settings → About E.L.L.A.**, and is removed after 14 days. As long as the conversion is unfinished (failed, interrupted or not begun), both backups (the first and the latest) are not removed automatically.
+
+### Can I go back to 1.7.3?
+
+Only by hand: uninstall, replace the data folder with the backup, then install 1.7.3. Anything saved after the backup is lost. **In the Store version uninstalling also deletes the backup** – copy it out of the package folder first. The exact order is in the User Manual, chapter 17.
 
 ### Does E.L.L.A. check for updates by herself?
 
@@ -676,7 +733,7 @@ No. A check happens only when you press the button. No data about you or your co
 
 ### Do I have to download the whole installer for every update?
 
-No. E.L.L.A. downloads only the parts that have changed. In return she keeps a copy of the last installer on your computer (about 1 GB).
+No. E.L.L.A. downloads only the parts that have changed. In return she keeps a copy of the last installer on your computer: about 1.2 GB.
 
 ### I have a version before 1.6.9. How do I get up to date?
 
@@ -688,7 +745,11 @@ Through the Store. It installs updates by itself or via “Library → Get updat
 
 ### The update fails. What now?
 
-E.L.L.A. names the reason: connection interrupted, file damaged or not enough disk space. Try again. If it still does not work, download the installer by hand through the link shown.
+E.L.L.A. names the reason: connection interrupted, file damaged or not enough disk space (with separate drives about 4 GB are needed on the drive of the program and 5 GB in the temp folder; if both are on the same drive, about 6 GB in total). Try again. If it still does not work, download the installer by hand through the link shown.
+
+### After the update E.L.L.A. is gone or still runs the old version.
+
+The installer runs with a window. If it stops or shows no message, start the downloaded installer by hand: `%LOCALAPPDATA%\@elladesktop-updater\pending\ELLA-Setup-<version>.exe`, double-click, “For all users”. Your data and license are preserved, and no new onboarding is needed. For a file started by hand Windows warns about an “unknown publisher” (the installer is not signed): **More info → Run anyway**. If an antivirus program disturbs the installation, add an exception for the installer.
 
 ---
 
@@ -706,19 +767,19 @@ Say “Run self-test” – E.L.L.A. then checks her most important components a
 
 ### At the top it says “The local model isn't running right now …”.
 
-E.L.L.A.'s own Ollama is not running. With an OpenAI key E.L.L.A. answers through OpenAI; without one the AI functions are unavailable. Saving memories and reading documents will work again once the model is running. Restart E.L.L.A. She never uses another Ollama on your computer (User Manual, chapter 16).
+E.L.L.A.'s own Ollama is not running. With an OpenAI key E.L.L.A. answers through OpenAI – not in homework mode or offline mode and not with the provider **Ollama (local)**. Otherwise the AI functions are unavailable. Saving memories and reading documents will work again once the model is running. Restart E.L.L.A. She never uses another Ollama on your computer (User Manual, chapter 16).
 
 ### A model is locked. Why?
 
 E.L.L.A. remembers check values of her models. If a model deviates from them, she locks it and shows a dialog. There you reload the model or explicitly release the deviation (not in homework mode). For the memory model you can restore it from the package.
 
-### Do I have to do anything before the update to 1.7.3?
+### I am coming from 1.7.2 or older. What else changes?
 
-Back up the database with `mysqldump`. Default rules changed in 1.7.2 are reset once at the first start; check them under **Settings → Rules**. Everything from before lands in the first profile “Standard”. Details: User Manual, chapter 17.
+Back up the data folder first. Default rules changed in 1.7.2 are reset once at the first start; check them under **Settings → Rules**. Everything from before lands in the first profile “Standard”. Details: User Manual, chapter 17.
 
 ### E.L.L.A. only talks instead of doing something.
 
-She only gets tools when your message shows what it is about. In plain conversation she has none. Name the thing: “Open the calculator”, “Set the volume to 30 percent”, “Search the internet for …”.
+She only gets tools when your message shows what it is about. In plain conversation the local model has none. Name the thing: “Open the calculator”, “Set the volume to 30 percent”, “Search the internet for …”.
 
 ### Speech recognition does not work.
 
@@ -754,6 +815,6 @@ Under **Settings → About E.L.L.A.** you copy the most important details about 
 
 ---
 
-_E.L.L.A. v1.7.3_
+_E.L.L.A. v1.7.8_
 
 _Further documentation: [User manual](bedienungsanleitung.md) – [Hardware](hardware.md) – [Network connections](network.md) – [Plugins](plugins.md)_
