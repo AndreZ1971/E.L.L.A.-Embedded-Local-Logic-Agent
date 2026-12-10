@@ -1,8 +1,8 @@
 # E.L.L.A. – Frequently Asked Questions (FAQ)
 
-Version 1.7.8 – as of 5 December 2026
+Version 1.7.9 – as of 10 December 2026
 
-1.7.8 is the first release since 1.7.3 and also brings everything from 1.7.4 to 1.7.7. If you are coming from 1.7.3, read chapter 17 (“Updates”) before updating.
+1.7.9 brings, among other things, Claude and Hetzner as additional cloud providers. If you are coming from 1.7.3 or older, read chapter 17 (“Updates”) before updating.
 
 Every answer stands on its own. You can give this file, together with the [user manual](bedienungsanleitung.md), to E.L.L.A. to read – she then answers these questions right in the chat (see “Can E.L.L.A. answer questions about herself?”).
 
@@ -39,7 +39,7 @@ You need the internet for:
 - the license: when activating and afterwards at most every 30 days (if the license server cannot be reached after activation, the license stays active),
 - web search, weather, location and opening web pages,
 - the German voice from Microsoft (without internet the Windows voice speaks),
-- OpenAI, if you have entered your own key,
+- a cloud provider (OpenAI, Claude or Hetzner), if you have entered your own key for it,
 - Gmail and Google Calendar, if connected,
 - plugins that query a service on the internet,
 - the update check (only at the push of a button),
@@ -55,7 +55,7 @@ In purely local operation no conversation content leaves your computer. Two thin
 - **German voice:** The text E.L.L.A. reads aloud in German goes to Microsoft servers. In offline mode the Windows voice speaks instead and nothing is sent. English, French and Spanish are spoken by a local voice.
 - **What you start yourself:** A web search sends the search term to the search engine; a plugin sends the values you approved to its server.
 
-If you enter an **OpenAI key** and use OpenAI, your chat messages go to OpenAI – together with what E.L.L.A. draws on for them: matching memories, documents she has read and pages she reads in the browser. Images are added for image analysis, and audio recordings if speech recognition runs through OpenAI. Each of these requests is counted and shown in the dashboard and in the “Cloud requests” panel.
+If you enter your own key for **OpenAI, Claude or Hetzner** and use that provider, your chat messages go to it – together with what E.L.L.A. draws on for them: matching memories, documents she has read and pages she reads in the browser. Images are added for image analysis and, with OpenAI only, audio recordings if speech recognition runs through OpenAI. Before you first use a provider, E.L.L.A. asks for your consent; without it nothing goes to that provider. Each of these requests is counted and shown, split by provider, in the dashboard and in the “Cloud requests” panel.
 
 ---
 
@@ -80,18 +80,18 @@ Yes, from 8 GB of memory (16 GB recommended). How fast she answers depends on th
 
 - **Laptop with a strong NVIDIA graphics card:** runs like a desktop computer.
 - **Laptop with a small graphics card:** works, but answers more slowly.
-- **Laptop without a dedicated graphics card:** works, but is slow. An OpenAI key is recommended here.
+- **Laptop without a dedicated graphics card:** works, but is slow. A cloud provider with your own key is recommended here.
 
 On the first start E.L.L.A. checks your hardware and suggests a suitable model.
 
 ### E.L.L.A. answers slowly – what can I do?
 
-| Cause                      | Solution                                                         |
-| -------------------------- | ---------------------------------------------------------------- |
-| No or small graphics card  | Choose a smaller hardware profile or use OpenAI (Settings → LLM) |
-| Too little memory          | Close other programs                                             |
-| First answer after startup | The model is loaded into memory first – wait a moment            |
-| Elaborate appearance       | Switch to “Calm” (Settings → Appearance)                         |
+| Cause                      | Solution                                                                   |
+| -------------------------- | -------------------------------------------------------------------------- |
+| No or small graphics card  | Choose a smaller hardware profile or use a cloud provider (Settings → LLM) |
+| Too little memory          | Close other programs                                                       |
+| First answer after startup | The model is loaded into memory first – wait a moment                      |
+| Elaborate appearance       | Switch to “Calm” (Settings → Appearance)                                   |
 
 ### Why does E.L.L.A. stay on the “Calm” appearance?
 
@@ -111,7 +111,7 @@ After the purchase you receive a license key of the form `ELLA-XXXX-XXXX-XXXX-XX
 
 ### Are there running costs?
 
-Not in local operation. If you use your own OpenAI key, OpenAI bills you for the usage. The amount depends on the model chosen. An OpenAI key is not required.
+Not in local operation. If you use your own key for OpenAI, Claude or Hetzner, the provider bills you for the usage. The amount depends on the model chosen. A cloud key is not required.
 
 ---
 
@@ -166,41 +166,49 @@ The local language model is not ready yet – usually it is being loaded. Wait a
 
 ---
 
-## 5. Language models and OpenAI
+## 5. Language models and cloud providers
 
 ### Which models does E.L.L.A. use?
 
-| Model                       | For                            | Runs on your computer?   |
-| --------------------------- | ------------------------------ | ------------------------ |
-| `llama3.1:8b` (via Ollama)  | Chat and tools                 | Yes                      |
-| `nomic-embed-text`          | Memory and document knowledge  | Yes, comes with E.L.L.A. |
-| Whisper                     | Speech recognition             | Yes, one-time download   |
-| OpenAI model of your choice | Chat, tools, images (optional) | No, needs a key          |
+| Model                                                | For                            | Runs on your computer?   |
+| ---------------------------------------------------- | ------------------------------ | ------------------------ |
+| `llama3.1:8b` (via Ollama)                           | Chat and tools                 | Yes                      |
+| `nomic-embed-text`                                   | Memory and document knowledge  | Yes, comes with E.L.L.A. |
+| Whisper                                              | Speech recognition             | Yes, one-time download   |
+| Cloud model of your choice (OpenAI, Claude, Hetzner) | Chat, tools, images (optional) | No, needs your own key   |
 
-### Do I need an OpenAI key?
+### Which cloud providers can E.L.L.A. use? What about Gemini?
 
-No. E.L.L.A. works without OpenAI. A key is worthwhile if your computer is too weak for the local model, or if you want features that work better or only with OpenAI: analyzing images and screenshots is possible only to a limited extent with the local default model, and the “Multi-Agents” page runs exclusively through OpenAI. You enter the key under **Settings → LLM → OpenAI API Key**.
+OpenAI, Claude (Anthropic) and Hetzner AI Inference, each with your own key. Gemini is not supported. Local (Ollama) stays the default; the cloud is a deliberate choice. Under **Settings → LLM** you choose the provider, enter its key (**Remove key** takes it out again), choose the model and test it with **Check**. You give consent per provider (tile in the LLM tab); nothing goes to the provider without it. If the mode is **Cloud** and consent is missing, E.L.L.A. answers locally and shows a fixed notice in the chat. If you had already entered an OpenAI key, you count as having consented, once.
 
-The memory model `nomic-embed-text` always runs on your computer, even with OpenAI. If it is missing, “The memory model is missing …” appears at the top of E.L.L.A., and memories and documents do not work. A restart with an internet connection downloads it.
+### Do I need a cloud key (OpenAI, Claude or Hetzner)?
 
-### What is the difference between Ollama and OpenAI?
+No. E.L.L.A. works without the cloud. A key is worthwhile if your computer is too weak for the local model, or if you want features that work better with a cloud model or only with OpenAI: analyzing images and screenshots is possible only to a limited extent with the local default model, cloud speech recognition and the OpenAI web search exist only when OpenAI is your chosen cloud provider, and the “Multi-Agents” page needs a cloud provider that is set up (it runs through the chosen one). You enter the key under **Settings → LLM** for the respective provider. With Claude or Hetzner, speech recognition stays local and web search goes only through DuckDuckGo.
 
-|                | Ollama (local)           | OpenAI (cloud)                 |
-| -------------- | ------------------------ | ------------------------------ |
-| Costs          | none                     | billed by usage through OpenAI |
-| Data           | stays on your computer   | goes to OpenAI                 |
-| Speed          | depends on your hardware | consistently fast              |
-| Image analysis | limited                  | available                      |
+The memory model `nomic-embed-text` always runs on your computer, even with a cloud provider. The memory search always stays local. If it is missing, “The memory model is missing …” appears at the top of E.L.L.A., and memories and documents do not work. A restart with an internet connection downloads it.
+
+### What is the difference between Ollama and a cloud provider?
+
+|                | Ollama (local)           | Cloud (OpenAI, Claude, Hetzner)      |
+| -------------- | ------------------------ | ------------------------------------ |
+| Costs          | none                     | billed by usage through the provider |
+| Data           | stays on your computer   | goes to the chosen provider          |
+| Speed          | depends on your hardware | consistently fast                    |
+| Image analysis | limited                  | available                            |
 
 ### What does the “Auto” setting mean?
 
-E.L.L.A. works locally first. OpenAI steps in only if Ollama is not running and a key is stored. That is why the setting is labeled “Auto (local first — OpenAI only if Ollama is not running)”. With “Ollama (local)” OpenAI is never used; with “OpenAI” the answers always come from OpenAI.
+There are three modes: **Local (Ollama)**, **Auto** and **Cloud** (internally: cloud first). With **Auto** E.L.L.A. works locally first. The cloud provider steps in only if Ollama is not running, a key is stored and you have consented to that provider. With **Local (Ollama)** no cloud provider is ever used; with **Cloud** the answers come from the chosen provider.
 
-Your choice of provider under **Settings → LLM** takes effect immediately – you do not need to click **Save**.
+Your choice of mode and provider under **Settings → LLM** takes effect immediately – you do not need to click **Save**. Key fields are saved with **Save**.
+
+### What happens if my cloud provider reports an error or its limit is reached?
+
+E.L.L.A. shows a fixed message and answers in the same turn with the local model. The provider is then paused for a short while before E.L.L.A. tries it again. You bear the costs with the provider.
 
 ### Which OpenAI model does E.L.L.A. use, and can I change it?
 
-You choose it yourself under **Settings → LLM → OpenAI models**: a main model for chat, tools and images, and a fast model for helper tasks. Without a choice of your own, the recommendation `gpt-6-luna` applies. With **Check** you test whether a model can call tools, understand images and answer continuously.
+You choose it yourself under **Settings → LLM → OpenAI models**: a main model for chat, tools and images, and a fast model for helper tasks. Without a choice of your own, the recommendation `gpt-6-luna` applies. Claude (`claude-sonnet-5-5`, fast `claude-haiku-5-5`) and Hetzner (`zai-org/GLM-5.3`, fast `zai-org/GLM-5.3-Flash`; `Aleph-Alpha/Kolibri-1` is also selectable) have a default as well, which may still change. With **Check** you test whether a model can call tools, understand images and answer continuously.
 
 ### OpenAI is shutting down gpt-4o. Does that affect me?
 
@@ -234,7 +242,7 @@ Only once. Speech recognition runs on your computer, but its model (about 945 MB
 
 The wakeword is recognized on your computer without internet and without any extra program.
 
-If the provider is set to **OpenAI** and a key is stored, your recordings go to OpenAI. With **Auto** only if the local speech recognition does not work. In homework mode and in offline mode never.
+If **OpenAI** is your chosen cloud provider and a key is stored, your recordings go to OpenAI. With **Auto** only if the local speech recognition does not work. With Claude or Hetzner speech recognition always runs locally. In homework mode and in offline mode no recordings ever go to the cloud.
 
 ### What is the difference between wakeword and hands-free?
 
@@ -279,7 +287,7 @@ On request, yes: **Settings → Awareness → Voice Stress Detection → Enable 
 
 Recognising your mood from the text of your messages is a separate switch in the same tab: **Recognise mood** (see “What is “Awareness” in the settings?”).
 
-Text and voice together produce at most one hint about the form of the answer. The voice only counts when it is rated clearly tense (level “high”). If your text sounds good and your voice tense, there is no hint. When the hint takes effect, this is shown under the answer, for example that E.L.L.A. is answering more calmly and briefly right now, and why (hidden in presentation mode). The hint is a request to the language model, not a guarantee: with the local `llama3.1:8b` no effect was shown in measurements. With your own OpenAI key the hint goes to OpenAI like any message.
+Text and voice together produce at most one hint about the form of the answer. The voice only counts when it is rated clearly tense (level “high”). If your text sounds good and your voice tense, there is no hint. When the hint takes effect, this is shown under the answer, for example that E.L.L.A. is answering more calmly and briefly right now, and why (hidden in presentation mode). The hint is a request to the language model, not a guarantee: with the local `llama3.1:8b` no effect was shown in measurements. With your own cloud key the hint goes to the cloud provider like any message.
 
 ---
 
@@ -503,7 +511,7 @@ With the **Growth** switch (off by default) E.L.L.A. sums up every finished cale
 
 ### Does E.L.L.A. ask me questions of her own?
 
-Only with the **Curiosity** switch (off by default). Then she asks at most one question a day when she knows little about an area (projects, preferences, places, you): as a card **Question from E.L.L.A.** next to the chat, not as a chat message and not read aloud. The questions are fixed, and each comes only once. Your answer does not go to the chat; with **Remember** it is saved word for word, together with the question, as a memory. Like any memory it can feed into later answers; if you use your own OpenAI key, it is then sent to OpenAI as well. Right afterwards you can choose **Undo**; before that also **Not now**, **Never ask this one** or **No more questions**.
+Only with the **Curiosity** switch (off by default). Then she asks at most one question a day when she knows little about an area (projects, preferences, places, you): as a card **Question from E.L.L.A.** next to the chat, not as a chat message and not read aloud. The questions are fixed, and each comes only once. Your answer does not go to the chat; with **Remember** it is saved word for word, together with the question, as a memory. Like any memory it can feed into later answers; if you use your own cloud key, it is then sent to the cloud provider as well. Right afterwards you can choose **Undo**; before that also **Not now**, **Never ask this one** or **No more questions**.
 
 ### Can I back up my memory or take it to another computer?
 
@@ -537,11 +545,11 @@ A tab of its own: **Settings → Awareness**. A short text at the top explains h
 
 ### What does “Colour memories” do?
 
-When E.L.L.A. picks up a memory from your message along the way and the message clearly sounded distressed or in a good mood, that entry in the memory list shows “Estimate: …”. Nothing else happens with it: the note changes neither answers nor recall, does not go to OpenAI and is not in the backup. It is created by fixed word patterns, recognizes only about 36 to 37 percent of the distressed or good-mood sentences and can be wrong; without a note nothing is said about the mood. The switch is off by default; if it was on before, it is switched off once. You delete notes one by one in the list or all of the active profile in the **Awareness** tab (not in homework mode). If you switch the option off, they are hidden, but not deleted.
+When E.L.L.A. picks up a memory from your message along the way and the message clearly sounded distressed or in a good mood, that entry in the memory list shows “Estimate: …”. Nothing else happens with it: the note changes neither answers nor recall, is not sent to any cloud provider and is not in the backup. It is created by fixed word patterns, recognizes only about 36 to 37 percent of the distressed or good-mood sentences and can be wrong; without a note nothing is said about the mood. The switch is off by default; if it was on before, it is switched off once. You delete notes one by one in the list or all of the active profile in the **Awareness** tab (not in homework mode). If you switch the option off, they are hidden, but not deleted.
 
 ### What does “Recognise mood” do?
 
-E.L.L.A. recognizes a clearly expressed mood in your message, such as “I feel terrible”, “I'm so exhausted” or “I'm so happy”. She then answers calmly and briefly, without jokes – or a little more relaxed when you are in a good mood. This changes only the form, not the content and not her character. Recognition follows fixed patterns in the current message, without a language model; anything not clearly expressed counts as neutral. Many sentences are not recognized this way. With your own OpenAI key the hint about the form of the answer goes to OpenAI like any message.
+E.L.L.A. recognizes a clearly expressed mood in your message, such as “I feel terrible”, “I'm so exhausted” or “I'm so happy”. She then answers calmly and briefly, without jokes – or a little more relaxed when you are in a good mood. This changes only the form, not the content and not her character. Recognition follows fixed patterns in the current message, without a language model; anything not clearly expressed counts as neutral. Many sentences are not recognized this way. With your own cloud key the hint about the form of the answer goes to the cloud provider like any message.
 
 When the hint takes effect, this is shown under the answer, and an entry in the event log records that it was applied (profile, form, recognized mood or voice level), never your text. Together with the voice: see “Can E.L.L.A. tell whether I am tense?”.
 
@@ -615,7 +623,7 @@ On your computer: conversation history and memory in the local database, the set
 
 ### Can E.L.L.A. capture the camera, microphone or screen without my knowledge?
 
-No. E.L.L.A. captures the screen, camera and clipboard only when you ask her directly – never in a follow-up step of her own choosing. She takes a photo with the webcam only after you confirm on a confirmation card, which cannot be confirmed by gesture. If the photo is to be described, it may go to OpenAI depending on the setting; the card says so. The microphone is active only in the voice mode you selected. Running captures are shown in the chat; while the microphone is open, the icon in the notification area also shows a red dot.
+No. E.L.L.A. captures the screen, camera and clipboard only when you ask her directly – never in a follow-up step of her own choosing. She takes a photo with the webcam only after you confirm on a confirmation card, which cannot be confirmed by gesture. If the photo is to be described, it may go to the selected cloud provider depending on the setting; the card points this out. The microphone is active only in the voice mode you selected. Running captures are shown in the chat; while the microphone is open, the icon in the notification area also shows a red dot.
 
 ### Can E.L.L.A. read my passwords?
 
@@ -627,7 +635,17 @@ What is stored is not the PIN but a check value (PBKDF2 with salt, 100,000 itera
 
 ### What does offline mode block?
 
-Web search, weather, location, web pages, OpenAI, browser control, opening internet addresses with a browser (local files still work), Gmail and Google Calendar and the update check. Plugins work only for devices in the home network. German is spoken by the Windows voice. Features in your own network remain available. You find the switch under **Settings → Tools → Offline Mode**.
+Web search, weather, location, web pages, all cloud providers (OpenAI, Claude, Hetzner), browser control, opening internet addresses with a browser (local files still work; from 1.7.9, with a program only common document, image, audio and video files whose content does not look like a list or a network reference), Gmail and Google Calendar and the update check. Plugins work only for devices in the home network. German is spoken by the Windows voice. Features in your own network remain available. You find the switch under **Settings → Tools → Offline Mode**.
+
+From 1.7.9 these are blocked too: running commands, sending keystrokes and clicking, “Launch program directly” with extra arguments, “Open file” for file types that point to the network, and playlists and media files with network references. If you disconnect Google while offline, the access is not revoked at Google; the interface points this out.
+
+### Does offline mode rule out every connection?
+
+No. Outlook still synchronizes through its own server, a browser loads its start page when launched, and Office, PDF or media files can contain network references of their own. All limits are listed in the [user manual](bedienungsanleitung.md), chapter 15.
+
+### E.L.L.A. does not play my music library while offline. Why?
+
+From 1.7.9 she checks the content offline before handing anything to the player. A whole library with more than 2000 files, more than four folder levels or more than 2 seconds of checking is then blocked. Name an album or a track.
 
 ---
 
@@ -664,7 +682,7 @@ A rule from the chat always applies to exactly one tool, and E.L.L.A. only creat
 
 ### Can I change settings in conversation?
 
-Some: provider and model, the kind of voice input, reading aloud on or off, the length of the history and your name. E.L.L.A. only changes a setting when your message is about it, and only to valid values. Everything related to security – PIN, homework mode, OpenAI key, allowed tools, browser control, plugins, offline mode, awareness – can only be changed in the settings.
+Some: provider and model, the kind of voice input, reading aloud on or off, the length of the history and your name. E.L.L.A. only changes a setting when your message is about it, and only to valid values. Everything related to security – PIN, homework mode, cloud key, allowed tools, browser control, plugins, offline mode, awareness – can only be changed in the settings.
 
 ### Can E.L.L.A. shut down my computer by accident?
 
@@ -682,7 +700,7 @@ Yes. Under **Settings → Google & Profiles** you create profiles. Every profile
 
 A mode for children: only the approved programs can be opened. Browser control, plugins, setups, provider, local model, profiles and rules are locked. You set it up under **Settings → Mode** and can switch it on only with a PIN set.
 
-In the mode nothing is sent to OpenAI either, even with a stored key; only the local model works. The block applies only while the mode is running: history and memories from it may be sent to OpenAI with later requests afterwards.
+In the mode nothing is sent to a cloud provider (OpenAI, Claude, Hetzner) either, even with a stored key; only the local model works. The block applies only while the mode is running: history and memories from it may be sent to the cloud provider with later requests afterwards.
 
 **Important:** The mode works inside E.L.L.A. It is no protection against tampering on the computer: anyone who ends E.L.L.A. in Task Manager, or edits or deletes the settings files, gets around it. Since 1.7.4 the icon in the notification area ends E.L.L.A. in the mode only with the PIN, and only the tools of a fixed list run (Explorer windows, printing, Word, Outlook and the default program of a file are blocked). Additionally set up a separate Windows child account with parental controls for the child.
 
@@ -698,7 +716,7 @@ If the mode is currently running, the emergency reset is locked. This is intenti
 
 ### What does the emergency reset do?
 
-The emergency reset at the top of the settings puts E.L.L.A. back to safe defaults: local default model, default tools, browser control, all plugins, the awareness switches and voice stress detection off. The homework mode PIN is deleted, and released model deviations are withdrawn. Programs, setups and rules are preserved. The emergency reset is also the only way to factory settings; if you delete the settings file by hand, E.L.L.A. restores the backup at the next start. While homework mode is running it is locked.
+The emergency reset at the top of the settings puts E.L.L.A. back to safe defaults: local default model, default tools, browser control, all plugins, the awareness switches and voice stress detection off. The homework mode PIN is deleted, and released model deviations are withdrawn. Programs, setups and rules are preserved, as are your cloud keys and your consents to cloud providers. The emergency reset is also the only way to factory settings; if you delete the settings file by hand, E.L.L.A. restores the backup at the next start. While homework mode is running it is locked.
 
 ### Which aids are there for blind and deaf users?
 
@@ -713,15 +731,15 @@ Under **Settings → Mode → Accessibility**:
 
 ### How do I update E.L.L.A.?
 
-Open **Settings → About E.L.L.A.** and click **Check now**. If there is a new version, click **Download** and then **Restart and install**. Your data and settings are preserved. From 1.7.3 to 1.7.8, read the next question first.
+Open **Settings → About E.L.L.A.** and click **Check now**. If there is a new version, click **Download** and then **Restart and install**. Your data and settings are preserved. From 1.7.8 to 1.7.9 you can also run the installer by hand. If you are coming from 1.7.3, read the next question first.
 
 ### What do I need to watch out for when updating from 1.7.3?
 
-Back up the folder `%APPDATA%\ELLA` first (with E.L.L.A. closed) and preferably run `ELLA-Setup-1.7.8.exe` **by hand**. If you use the update button in 1.7.3, a visible installer window appears during the update (E.L.L.A. then starts through the checkbox on the final page), and the free space is checked before the old version is removed. After an abort you restart E.L.L.A. yourself. If the program is missing afterwards, run the setup by hand again; your data in `%APPDATA%\ELLA` stays. Limit: if antivirus software interferes after the removal, the old version can be gone anyway. This jump has not yet been accepted with a real installer and real data. Details: User Manual, chapter 17.
+Back up the folder `%APPDATA%\ELLA` first (with E.L.L.A. closed) and preferably run `ELLA-Setup-1.7.9.exe` **by hand**. If you use the update button in 1.7.3, a visible installer window appears during the update (E.L.L.A. then starts through the checkbox on the final page), and the free space is checked before the old version is removed. After an abort you restart E.L.L.A. yourself. If the program is missing afterwards, run the setup by hand again; your data in `%APPDATA%\ELLA` stays. Limit: if antivirus software interferes after the removal, the old version can be gone anyway. No test run of this jump with the 1.7.9 installer is documented. Details: User Manual, chapter 17.
 
 ### What happens to my database?
 
-1.7.8 ships MariaDB 11.8 instead of 11.4. At the first start E.L.L.A. copies the data folder to `%APPDATA%\ELLA\mariadb-backup` (free space of 1.1 times the data folder plus 512 MiB is needed) and then converts it; this start takes longer. If there is not enough space or the copy fails, nothing is converted. The backup contains personal data, is visible and can be deleted under **Settings → About E.L.L.A.**, and is removed after 14 days. As long as the conversion is unfinished (failed, interrupted or not begun), both backups (the first and the latest) are not removed automatically.
+Since 1.7.8 E.L.L.A. ships MariaDB 11.8 instead of 11.4. At the first start after the update from 1.7.3 or older E.L.L.A. copies the data folder to `%APPDATA%\ELLA\mariadb-backup` (free space of 1.1 times the data folder plus 512 MiB is needed) and then converts it; this start takes longer. If there is not enough space or the copy fails, nothing is converted. The backup contains personal data, is visible and can be deleted under **Settings → About E.L.L.A.**, and is removed after 14 days. As long as the conversion is unfinished (failed, interrupted or not begun), both backups (the first and the latest) are not removed automatically. From 1.7.9 the 14-day period only starts once the conversion has succeeded, and **About E.L.L.A.** warns before you delete the first backup: it is your way back.
 
 ### Can I go back to 1.7.3?
 
@@ -745,7 +763,7 @@ Through the Store. It installs updates by itself or via “Library → Get updat
 
 ### The update fails. What now?
 
-E.L.L.A. names the reason: connection interrupted, file damaged or not enough disk space (with separate drives about 4 GB are needed on the drive of the program and 5 GB in the temp folder; if both are on the same drive, about 6 GB in total). Try again. If it still does not work, download the installer by hand through the link shown.
+E.L.L.A. names the reason: connection interrupted, file damaged or not enough disk space (with separate drives about 4 GB are needed on the drive of the program and 5 GB in the temp folder; if both are on the same drive, about 6 GB in total). From 1.7.9 the copy of the setup comes on top: up to about 1.2 GB, usually on the drive of the temp folder (on a drive of its own up to about 2.2 GB there); with everything on one drive up to about 7.5 GB in total. Try again. If it still does not work, download the installer by hand through the link shown.
 
 ### After the update E.L.L.A. is gone or still runs the old version.
 
@@ -761,13 +779,13 @@ The installer runs with a window. If it stops or shows no message, start the dow
 | ----------------------------- | ---------------------------------- |
 | Language model not loaded yet | Wait – the orange bar shows it     |
 | Database not started          | Click “Retry” or restart E.L.L.A.  |
-| OpenAI key invalid            | Check the key under Settings → LLM |
+| Cloud key invalid             | Check the key under Settings → LLM |
 
 Say “Run self-test” – E.L.L.A. then checks her most important components and tells you the result.
 
 ### At the top it says “The local model isn't running right now …”.
 
-E.L.L.A.'s own Ollama is not running. With an OpenAI key E.L.L.A. answers through OpenAI – not in homework mode or offline mode and not with the provider **Ollama (local)**. Otherwise the AI functions are unavailable. Saving memories and reading documents will work again once the model is running. Restart E.L.L.A. She never uses another Ollama on your computer (User Manual, chapter 16).
+E.L.L.A.'s own Ollama is not running. With a cloud key E.L.L.A. answers through the cloud provider – not in homework mode or offline mode and not in the **Local (Ollama)** mode. Otherwise the AI functions are unavailable. Saving memories and reading documents will work again once the model is running. Restart E.L.L.A. She never uses another Ollama on your computer (User Manual, chapter 16).
 
 ### A model is locked. Why?
 
@@ -790,7 +808,7 @@ She only gets tools when your message shows what it is about. In plain conversat
 
 ### At the top it says “The memory model is missing …”.
 
-Without this model E.L.L.A. stores no memories and reads no documents – not even with OpenAI. Restart E.L.L.A. with an internet connection and she downloads it.
+Without this model E.L.L.A. stores no memories and reads no documents – not even with a cloud provider. Restart E.L.L.A. with an internet connection and she downloads it.
 
 ### E.L.L.A. does not speak.
 
@@ -804,7 +822,7 @@ Check under **Settings → LLM → Voice output (TTS)** whether voice output is 
 
 ### A setting was not applied.
 
-Many settings take effect only after clicking **Save** at the bottom of the page. If it worked, the button shows “Saved ✓”. If it says “Not saved (…)”, the message gives the reason – then try again. The choice of provider under **Settings → LLM** takes effect immediately.
+Many settings take effect only after clicking **Save** at the bottom of the page. If it worked, the button shows “Saved ✓”. If it says “Not saved (…)”, the message gives the reason – then try again. The choice of mode and provider under **Settings → LLM** takes effect immediately; key fields are saved with **Save**.
 
 ### Where do I find details for a support request?
 
@@ -815,6 +833,6 @@ Under **Settings → About E.L.L.A.** you copy the most important details about 
 
 ---
 
-_E.L.L.A. v1.7.8_
+_E.L.L.A. v1.7.9_
 
 _Further documentation: [User manual](bedienungsanleitung.md) – [Hardware](hardware.md) – [Network connections](network.md) – [Plugins](plugins.md)_

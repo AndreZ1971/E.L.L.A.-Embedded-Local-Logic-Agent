@@ -1,6 +1,6 @@
 # E.L.L.A. – Hardware Guide
 
-Version 1.7.8
+Version 1.7.9
 
 The figures on [ella-agent.de](https://ella-agent.de) are binding. This guide explains them.
 
@@ -28,12 +28,12 @@ With the minimum configuration E.L.L.A. runs but answers more slowly. With the r
 
 On the first start E.L.L.A. checks your hardware and suggests a suitable language model. The suggestion is preselected; you confirm it or choose differently. Nothing is downloaded before that.
 
-| Found                                               | Suggestion                               |
-| --------------------------------------------------- | ---------------------------------------- |
-| NVIDIA graphics card with 6 GB of VRAM or more      | `llama3.1:8b`                            |
-| NVIDIA graphics card with 4 to 6 GB of VRAM         | `llama3.2:3b`                            |
-| no or a smaller NVIDIA card, 8 GB of memory or more | `llama3.2:3b` – slow, OpenAI is faster   |
-| no or a smaller NVIDIA card, less memory            | no local model, OpenAI with your own key |
+| Found                                               | Suggestion                                       |
+| --------------------------------------------------- | ------------------------------------------------ |
+| NVIDIA graphics card with 6 GB of VRAM or more      | `llama3.1:8b`                                    |
+| NVIDIA graphics card with 4 to 6 GB of VRAM         | `llama3.2:3b`                                    |
+| no or a smaller NVIDIA card, 8 GB of memory or more | `llama3.2:3b` – slow; alternative: a cloud provider |
+| no or a smaller NVIDIA card, less memory            | no local model, cloud provider with your own key |
 
 Any other choice remains possible, including "No local model".
 
@@ -59,13 +59,13 @@ The default model is `llama3.1:8b`. On a card with 12 GB of VRAM it fits complet
 
 Without a suitable graphics card the processor computes the answers. That works but takes noticeably longer.
 
-**Tip:** With your own **OpenAI key** E.L.L.A. can have the answers computed by OpenAI. Your own hardware then matters less. In return your messages go to OpenAI, and OpenAI bills you for the usage.
+**Tip:** With your own **cloud key** (OpenAI, Claude or Hetzner AI Inference) E.L.L.A. can have the answers computed there. Your own hardware then matters less. In return your messages go to the chosen provider, and the provider bills you for the usage. This requires your explicit consent for that provider.
 
-| Setting        | Speed                                       | Data                   |
-| -------------- | ------------------------------------------- | ---------------------- |
-| Ollama (local) | fast with a graphics card, otherwise slower | stays on your computer |
-| OpenAI         | consistently fast                           | goes to OpenAI         |
-| Auto           | local first, OpenAI only as a fallback      | depends on the request |
+| Mode (Settings → LLM)           | Speed                                       | Data                              |
+| ------------------------------- | ------------------------------------------- | --------------------------------- |
+| Local (Ollama)                  | fast with a graphics card, otherwise slower | stays on your computer            |
+| Cloud (internally: cloud first) | independent of your own graphics card       | goes to the chosen cloud provider |
+| Auto                            | local first, the cloud only as a fallback   | depends on the request            |
 
 ---
 
@@ -73,11 +73,11 @@ Without a suitable graphics card the processor computes the answers. That works 
 
 Yes, from 8 GB of memory (16 GB recommended). How fast she answers depends on the graphics card:
 
-| Laptop                             | Experience                                       |
-| ---------------------------------- | ------------------------------------------------ |
-| with a strong NVIDIA graphics card | like a desktop computer                          |
-| with a small NVIDIA graphics card  | works, answers more slowly                       |
-| without a dedicated graphics card  | works but is slow – an OpenAI key is recommended |
+| Laptop                             | Experience                                     |
+| ---------------------------------- | ---------------------------------------------- |
+| with a strong NVIDIA graphics card | like a desktop computer                        |
+| with a small NVIDIA graphics card  | works, answers more slowly                     |
+| without a dedicated graphics card  | works but is slow – a cloud key is recommended |
 
 **Battery:** The language model uses a lot of energy. On a laptop, mains power is recommended.
 
@@ -116,7 +116,7 @@ The language model takes up most of the space. Its download shows progress, spee
 
 ### Can I choose a smaller language model?
 
-Yes. Under **Settings → LLM** you choose another hardware profile or enter the name of your own Ollama model. Smaller models need less graphics memory and answer faster but understand difficult requests less well. Not every model can use tools – E.L.L.A. is proven with `llama3.1:8b`. E.L.L.A. uses her own Ollama; models of another Ollama are not visible there. If the local model is not running, E.L.L.A. says so at the top of the window; with an OpenAI key she then answers through OpenAI – not in homework mode or offline mode, and not with the provider “Ollama (local)”.
+Yes. Under **Settings → LLM** you choose another hardware profile or enter the name of your own Ollama model. Smaller models need less graphics memory and answer faster but understand difficult requests less well. Not every model can use tools – E.L.L.A. is proven with `llama3.1:8b`. E.L.L.A. uses her own Ollama; models of another Ollama are not visible there. If the local model is not running, E.L.L.A. says so at the top of the window; with a key and your consent for a cloud provider she then answers through that provider – not in homework mode or offline mode, and not with the mode “Local (Ollama)”.
 
 ### My computer has only 8 GB of memory – does that work?
 
@@ -132,6 +132,6 @@ If the language model occupies the graphics memory, little is left for games. Qu
 
 ---
 
-_E.L.L.A. v1.7.8_
+_E.L.L.A. v1.7.9_
 
 _Further documentation: [FAQ](faq.md) – [Network connections](network.md) – [User manual](bedienungsanleitung.md)_

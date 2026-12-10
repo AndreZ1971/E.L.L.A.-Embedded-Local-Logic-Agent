@@ -4,6 +4,26 @@ All notable changes to E.L.L.A. are documented here.
 
 ---
 
+## [1.7.9] — December 2026
+
+### Before updating
+
+Coming from 1.7.3: quit E.L.L.A., copy `%APPDATA%\ELLA` and run `ELLA-Setup-1.7.9.exe` by hand. Everything that applied to updating from 1.7.3 with 1.7.8 (database upgrade, retention periods) applies here too.
+
+### What's new
+
+- **Three cloud providers to choose from** — besides OpenAI now Claude (Anthropic) and Hetzner AI Inference, each with your own key. Only one provider is active at a time.
+- **Consent per provider** — nothing is sent without your consent. An OpenAI key stored before 1.7.9 counts as consent for OpenAI.
+- **Speech recognition and OpenAI web search** run only through OpenAI; with Claude or Hetzner speech recognition stays local and web search uses DuckDuckGo.
+- **Offline mode and homework mode** block all providers; further gaps in offline mode are closed.
+- **Fixes** — PDF reading repaired, umlauts in tool inputs, times and titles are no longer made up, improvements to the installer and the database backup.
+
+**Limits:** The models of the new providers are provisional. We make no promises about server locations, retention or training; each provider's terms apply. Cloud providers charge their own fees.
+
+All changes in detail: [Full changelog (German)](docs/changelog.md)
+
+---
+
 ## [1.7.8] — December 2026
 
 First release since 1.7.3; it also contains 1.7.4 to 1.7.7.
@@ -61,121 +81,6 @@ All changes in detail: [Full changelog (German)](docs/changelog.md)
 - Network paths only below configured places
 - Stronger homework mode: quitting only with PIN, growing lockouts
 - Stricter Google sign-in and web page fetching
-
----
-
-## [1.7.8] — December 2026
-
-First release since 1.7.3; it also contains 1.7.4 to 1.7.7. Reason: the database's vector search should work in the download too, shutdown and photos should not happen without your yes, and errors in memory, document search, microphone and display should be fixed.
-
-### Read before updating
-
-- Quit E.L.L.A. and copy `%APPDATA%\ELLA` (at least the subfolder `mariadb-data`). Coming from 1.7.3, run `ELLA-Setup-1.7.8.exe` by hand.
-- The database moves from MariaDB 11.4.5 to 11.8.10. The first start backs up the data folder to `%APPDATA%\ELLA\mariadb-backup` and converts it; this needs 1.1 times the data folder plus 512 MiB of free space. If the conversion is not possible, a lock screen names the cause. Going back to 1.7.3 is only possible by hand and loses everything saved after the backup. Store version: uninstalling also deletes the backup.
-- At the first idle phase E.L.L.A. deletes, for all profiles, tool logs and system events older than 90 days, chat messages older than 180 days and empty sessions, and removes duplicate memories.
-- Offline mode now also blocks Gmail and Google Calendar (including connecting an account) and opening `http://` or `https://` addresses through "open file".
-- Shutdown, restart and sleep only after a confirmation card, by click or keyboard; the card expires after 10 minutes. Webcam photos only after confirmation.
-- Homework mode: nothing is sent to OpenAI. Quitting from the notification area needs the PIN.
-- With OpenAI, tools that change something are only offered when the message is about them. Put your request in one sentence.
-- Network paths are only read and listed below configured places. Training the personal model is blocked in the installed app.
-
-### New
-
-- The database's vector search works in the download (exact comparison, no vector index).
-- The database backup is visible and deletable under "About E.L.L.A." and removed after 14 days; while the conversion is unfinished, the first and the latest backup stay.
-- "Colour memories": a display in the memory list estimating how a message sounded. Off by default, deletable, not sent to OpenAI, not in the backup.
-- A short yes, time or number in reply to E.L.L.A.'s question keeps the tools of the original request.
-
-### Changed
-
-- The installer checks free disk space before removing the old version, reports missing program files, and shows a visible window when started by the update button of 1.7.3. Later in-app updates need about 4 GB on the program drive and about 5 GB in the temp folder.
-- Microphone: in deaf mode no wake word, no hands-free, no manual recording (dictation stays possible, with indicator). With the window closed or minimised hands-free pauses. A red dot marks the open microphone.
-- With "Auto", memorising stays local first; a sentence goes to OpenAI only if OpenAI is the provider or the answer came from there, and then redacted.
-- Duplicate memories and document hits are judged more strictly. Deleted and moved files leave the document index.
-- Due dates: "today", "tomorrow" and "the day after tomorrow" become a date; "due by tomorrow" includes the whole day.
-
-### Fixed
-
-- Converting existing embeddings could loop endlessly on faulty rows.
-- Words containing the German word for "search" no longer trigger a web search.
-- The microphone no longer stays open after switching the voice input mode.
-- Display fixes in the HUD chat and in Aura.
-
-### Known limits
-
-- Not verified with a real installer run on real 1.7.3 data (update through the button). Antivirus software may remove the old version without the new one being complete; run the setup again by hand, data under `%APPDATA%` stays.
-- The installer is not code-signed.
-- MariaDB runs without a root password on `127.0.0.1:3306`.
-- `run_command` (off by default) is not blocked in offline mode. Read from the source, not reproduced: some other tools that are off by default, internet streams in music playlists, local files that load content and links you click can also reach the internet.
-- `llama3.1:8b` sometimes invents a time or title for alarms and appointments; requests over two messages succeeded in 0 of 18 runs, and "remind me" may only store a memory while reporting success. It sometimes misspells umlauts in tool arguments.
-- Injected text from files reappeared in 12 of 60 answers of `llama3.1:8b`; no changing action was attempted in those conversations.
-- With OpenAI (`gpt-6-luna`) requests over two messages succeeded in 0 of 18 runs; in 3 of 60 plain statements it fetched the weather unasked.
-- Mood recognition catches about 36 to 37 percent; wake word and stress detection are not calibrated on real voices.
-- Aura: pale secondary text is below a contrast of 4.5:1 (calculated); no navigation below 760 px width.
-
----
-
-## [1.7.7] — never released on its own, ships with 1.7.8
-
-### New
-
-- Switch "Growth" (off by default): a weekly report and milestones, from counted values, without a language model. It describes E.L.L.A., never you.
-- A "Self-image" page with condition, areas, classification of answers, weekly report, milestones, reflection and values compass, plus a matching panel for HUD and Aura.
-
-### Changed
-
-- The local model uses one context size for chat and helper tasks, so it is reloaded less (measured only with `llama3.1:8b` on a 12 GB card).
-- Training the personal model is blocked in the installed app; multi-agent pipelines no longer receive the reflection report.
-
-### Fixed
-
-- The curiosity card pushed the input field out of the window in Aura and HUD; a doubled word in the values compass.
-
----
-
-## [1.7.6] — never released on its own, ships with 1.7.8
-
-### New
-
-- Reflection from measured values (off by default), shown word for word, with a values compass.
-- Idle maintenance (reflection, deduplication, cleanup) and a curiosity card with at most one question a day (off by default).
-
-### Changed
-
-- The free weekly reflection is gone; two instructions to the model were removed, among them to ask why when someone is tired.
-- Example paths in tool descriptions are neutralised; they contained a personal detail that was sent along when OpenAI was used (since at least 1.6.9).
-
-### Fixed
-
-- Personal model training and writing the model check file could fail on Windows.
-
----
-
-## [1.7.5] — never released on its own, ships with 1.7.8
-
-### New
-
-- Mood in the text and stress in the voice produce at most one hint about the form of the answer (short and calm, or relaxed), shown under the answer. The voice counts only at level "high".
-- Improved rule-based mood recognition (German and English).
-
-### Known limits
-
-- With `llama3.1:8b` no effect of the hint was shown in measurements; with the measured OpenAI model the effect was clear, but with more comforting phrases.
-
----
-
-## [1.7.4] — never released on its own, ships with 1.7.8
-
-Reason: a silent update on a laptop with antivirus software removed the old version without writing the new one.
-
-### Changed
-
-- The installer runs visibly and disk space is checked first. The HUD only queries what is shown.
-- Security: network paths only below configured places; stricter Google sign-in and web page fetching; confirmations are bound to exactly the prompt shown; homework mode quits only with the PIN, with growing lockouts.
-
-### Fixed
-
-- A reminder around midnight got the UTC date instead of local time.
 
 ---
 

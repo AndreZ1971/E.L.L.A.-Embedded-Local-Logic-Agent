@@ -1,6 +1,6 @@
 # E.L.L.A. – Hardware-Leitfaden
 
-Version 1.7.8
+Version 1.7.9
 
 Verbindlich sind die Angaben auf [ella-agent.de](https://ella-agent.de). Dieser Leitfaden erklärt sie.
 
@@ -28,12 +28,12 @@ Mit der Minimal-Ausstattung läuft E.L.L.A., antwortet aber langsamer. Mit der e
 
 Beim ersten Start prüft E.L.L.A. deine Hardware und schlägt ein passendes Sprachmodell vor. Der Vorschlag ist vorausgewählt; du bestätigst ihn oder wählst anders. Geladen wird erst danach.
 
-| Erkannt                                                   | Vorschlag                                         |
-| --------------------------------------------------------- | ------------------------------------------------- |
-| NVIDIA-Grafikkarte ab 6 GB VRAM                           | `llama3.1:8b`                                     |
-| NVIDIA-Grafikkarte mit 4 bis 6 GB VRAM                    | `llama3.2:3b`                                     |
-| keine oder kleinere NVIDIA-Karte, ab 8 GB Arbeitsspeicher | `llama3.2:3b` – langsam, OpenAI ist schneller     |
-| keine oder kleinere NVIDIA-Karte, weniger Arbeitsspeicher | kein lokales Modell, OpenAI mit eigenem Schlüssel |
+| Erkannt                                                   | Vorschlag                                                 |
+| --------------------------------------------------------- | --------------------------------------------------------- |
+| NVIDIA-Grafikkarte ab 6 GB VRAM                           | `llama3.1:8b`                                             |
+| NVIDIA-Grafikkarte mit 4 bis 6 GB VRAM                    | `llama3.2:3b`                                             |
+| keine oder kleinere NVIDIA-Karte, ab 8 GB Arbeitsspeicher | `llama3.2:3b` – langsam; Alternative: ein Cloud-Anbieter |
+| keine oder kleinere NVIDIA-Karte, weniger Arbeitsspeicher | kein lokales Modell, Cloud-Anbieter mit eigenem Schlüssel |
 
 Jede andere Wahl bleibt möglich, auch „Kein lokales Modell“.
 
@@ -59,13 +59,13 @@ Das Standardmodell ist `llama3.1:8b`. Auf einer Karte mit 12 GB VRAM passt es vo
 
 Ohne passende Grafikkarte berechnet der Prozessor die Antworten. Das funktioniert, dauert aber spürbar länger.
 
-**Tipp:** Mit einem eigenen **OpenAI-Key** kann E.L.L.A. die Antworten von OpenAI berechnen lassen. Dann ist die eigene Hardware weniger wichtig. Dafür gehen deine Nachrichten an OpenAI, und OpenAI rechnet die Nutzung mit dir ab.
+**Tipp:** Mit einem eigenen **Cloud-Key** (OpenAI, Claude oder Hetzner AI Inference) kann E.L.L.A. die Antworten von dort berechnen lassen. Dann ist die eigene Hardware weniger wichtig. Dafür gehen deine Nachrichten an den gewählten Anbieter, und der Anbieter rechnet die Nutzung mit dir ab. Das setzt deine ausdrückliche Zustimmung für diesen Anbieter voraus.
 
-| Einstellung    | Geschwindigkeit                             | Daten                      |
-| -------------- | ------------------------------------------- | -------------------------- |
-| Ollama (lokal) | mit Grafikkarte schnell, sonst langsamer    | bleiben auf deinem Rechner |
-| OpenAI         | gleichmäßig schnell                         | gehen an OpenAI            |
-| Auto           | zuerst lokal, OpenAI nur als Ausweichlösung | je nach Anfrage            |
+| Betriebsart (Einstellungen → LLM) | Geschwindigkeit                            | Daten                                 |
+| --------------------------------- | ------------------------------------------ | ------------------------------------- |
+| Lokal (Ollama)                    | mit Grafikkarte schnell, sonst langsamer   | bleiben auf deinem Rechner            |
+| Cloud (intern: Cloud zuerst)      | unabhängig von der eigenen Grafikkarte     | gehen an den gewählten Cloud-Anbieter |
+| Auto                              | zuerst lokal, Cloud nur als Ausweichlösung | je nach Anfrage                       |
 
 ---
 
@@ -73,11 +73,11 @@ Ohne passende Grafikkarte berechnet der Prozessor die Antworten. Das funktionier
 
 Ja, ab 8 GB Arbeitsspeicher (16 GB empfohlen). Wie schnell sie antwortet, hängt von der Grafikkarte ab:
 
-| Laptop                         | Erfahrung                                             |
-| ------------------------------ | ----------------------------------------------------- |
-| mit starker NVIDIA-Grafikkarte | wie ein Desktop-Rechner                               |
-| mit kleiner NVIDIA-Grafikkarte | funktioniert, antwortet langsamer                     |
-| ohne eigene Grafikkarte        | funktioniert, ist aber langsam – OpenAI-Key empfohlen |
+| Laptop                         | Erfahrung                                            |
+| ------------------------------ | ---------------------------------------------------- |
+| mit starker NVIDIA-Grafikkarte | wie ein Desktop-Rechner                              |
+| mit kleiner NVIDIA-Grafikkarte | funktioniert, antwortet langsamer                    |
+| ohne eigene Grafikkarte        | funktioniert, ist aber langsam – Cloud-Key empfohlen |
 
 **Akku:** Das Sprachmodell braucht viel Energie. Am Laptop empfiehlt sich der Netzbetrieb.
 
@@ -116,7 +116,7 @@ Den größten Teil belegt das Sprachmodell. Sein Download zeigt Fortschritt, Ges
 
 ### Kann ich ein kleineres Sprachmodell wählen?
 
-Ja. Unter **Einstellungen → LLM** wählst du ein anderes Hardware-Profil oder trägst den Namen eines eigenen Ollama-Modells ein. Kleinere Modelle brauchen weniger Grafikspeicher und antworten schneller, verstehen aber schwierige Anfragen schlechter. Nicht jedes Modell kann Werkzeuge benutzen – mit `llama3.1:8b` ist E.L.L.A. erprobt. E.L.L.A. nutzt ihr eigenes Ollama; Modelle eines anderen Ollama sind dort nicht sichtbar. Läuft das lokale Modell einmal nicht, sagt E.L.L.A. das oben im Fenster; mit OpenAI-Schlüssel antwortet sie dann über OpenAI – nicht im Hausaufgaben- oder Offline-Modus und nicht mit dem Anbieter „Ollama (lokal)“.
+Ja. Unter **Einstellungen → LLM** wählst du ein anderes Hardware-Profil oder trägst den Namen eines eigenen Ollama-Modells ein. Kleinere Modelle brauchen weniger Grafikspeicher und antworten schneller, verstehen aber schwierige Anfragen schlechter. Nicht jedes Modell kann Werkzeuge benutzen – mit `llama3.1:8b` ist E.L.L.A. erprobt. E.L.L.A. nutzt ihr eigenes Ollama; Modelle eines anderen Ollama sind dort nicht sichtbar. Läuft das lokale Modell einmal nicht, sagt E.L.L.A. das oben im Fenster; mit Schlüssel und Zustimmung für einen Cloud-Anbieter antwortet sie dann über diesen – nicht im Hausaufgaben- oder Offline-Modus und nicht mit der Betriebsart „Lokal (Ollama)“.
 
 ### Mein Rechner hat nur 8 GB Arbeitsspeicher – geht das?
 
@@ -132,6 +132,6 @@ Belegt das Sprachmodell den Grafikspeicher, bleibt für Spiele wenig übrig. Bee
 
 ---
 
-_E.L.L.A. v1.7.8_
+_E.L.L.A. v1.7.9_
 
 _Weitere Dokumentation: [FAQ](faq.md) – [Netzwerkverbindungen](netzwerk.md) – [Bedienungsanleitung](bedienungsanleitung.md)_

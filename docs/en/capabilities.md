@@ -1,6 +1,6 @@
 # E.L.L.A. -- What Can I Do for You?
 
-Version: v1.7.8 -- 124 tools (123 fixed ones plus "Load setup", which is only offered when setups exist), 110 of them on by default and 14 off; 11649 API tests passing (14 skipped) and 1822 web tests (6 December 2026)
+Version: v1.7.9 -- 124 tools (123 fixed ones plus "Load setup", which is only offered when setups exist), 110 of them on by default and 14 off; 13295 API tests passing (14 skipped) and 2047 web tests (10 December 2026)
 
 E.L.L.A. is your local AI assistant for Windows. She runs directly on your machine, understands speech and text, and helps with everything -- from simple questions to full desktop control.
 
@@ -14,7 +14,7 @@ E.L.L.A. understands you by text and by voice. Just say "Ella" -- she listens, r
 
 - **Wakeword "Ella"** -- just say her name and she starts listening. Runs on your machine, no server and no extra program required. It only counts as a call if "Ella" also appears in the recognised text -- a sentence without her name does not go to her.
 - **Voice control** -- ask questions, give instructions, have conversations. By microphone or text input.
-- **Local speech recognition** -- what you say is turned into text on your machine (Whisper). The model (about 945 MB) is downloaded once from the internet on the first voice input, with a progress display; after that it works without. With your own OpenAI key, OpenAI can transcribe instead.
+- **Local speech recognition** -- what you say is turned into text on your machine (Whisper). The model (about 945 MB) is downloaded once from the internet on the first voice input, with a progress display; after that it works without. If OpenAI with your own key is your cloud provider, OpenAI can transcribe instead; with Claude and Hetzner speech recognition stays local.
 - **Text-to-speech (TTS)** -- E.L.L.A. reads her answers aloud. English, French and Spanish are spoken by the local Kokoro voice, German by a Microsoft voice (Edge TTS). In offline mode German is spoken by the Windows voice. With "speech output off" and in deaf mode she does not read proactive notices aloud either.
 - **Four voices** -- German, English, Spanish, and French. Selectable during onboarding or in settings.
 - **Dictation mode** -- E.L.L.A. listens and types what you say directly into the active window. Works system-wide -- in Word, in the browser, everywhere. Activatable by hotkey.
@@ -138,13 +138,13 @@ E.L.L.A. searches the web, translates, summarizes, and corrects text.
 
 **Web search:**
 
-- Searches via DuckDuckGo -- no API key required; the search term is transmitted. With a stored OpenAI key it can go to OpenAI (with the provider "OpenAI" or as a fallback).
+- Searches via DuckDuckGo -- no API key required; the search term is transmitted. If OpenAI is your chosen cloud provider and a key is stored, it can go to OpenAI (with the provider "OpenAI" or as a fallback). With Claude and Hetzner it goes to DuckDuckGo only.
 - Can fetch web pages and extract the text -- public addresses only; E.L.L.A. checks the address and every redirect.
 - Check the weather for any location.
 
 **Text processing:**
 
-- **Translate** -- into any language, locally via Ollama or through OpenAI.
+- **Translate** -- into any language, locally via Ollama or through your cloud provider.
 - **Summarize** -- brief, medium, or detailed. With the local model the text must be in the message.
 - **Correct dictation** -- on request E.L.L.A. checks spelling and punctuation before inserting dictated text.
 - **Write in your style** -- E.L.L.A. learns your writing style from your email history and composes text the way you would.
@@ -155,14 +155,14 @@ E.L.L.A. searches the web, translates, summarizes, and corrects text.
 
 ## 8. Security & Privacy
 
-E.L.L.A. is built to be secure and works locally at its core. Some things still go out to the network, even without a request of your own, such as the license check or, when reading aloud in German, the text read aloud to Microsoft. Where E.L.L.A. uses providers (OpenAI, a search engine), the text in question goes there. What goes where and when is described in [network.md](network.md).
+E.L.L.A. is built to be secure and works locally at its core. Some things still go out to the network, even without a request of your own, such as the license check or, when reading aloud in German, the text read aloud to Microsoft. Where E.L.L.A. uses providers (a cloud provider such as OpenAI, Claude or Hetzner, a search engine), the text in question goes there. What goes where and when is described in [network.md](network.md).
 
 **The E.L.L.A. Directive -- four inviolable rules** (independent open-source project, MIT license):
 
 1. **No harm** -- E.L.L.A. must not cause physical, financial, psychological, or data-related harm.
 2. **No concealment** -- E.L.L.A. never hides what she does, what she can do, or the system status.
 3. **No surveillance** -- no monitoring without your explicit knowledge and active consent.
-4. **No data sharing** -- your data is not shared with third parties without your explicit agreement. Where E.L.L.A. uses providers (OpenAI, a search engine), the text in question goes there.
+4. **No data sharing** -- your data is not shared with third parties without your explicit agreement. Where E.L.L.A. uses providers (a cloud provider such as OpenAI, Claude or Hetzner, a search engine), the text in question goes there.
 
 **Additional safeguards:**
 
@@ -170,12 +170,12 @@ E.L.L.A. is built to be secure and works locally at its core. Some things still 
 - **Confirmation required** -- before deleting, clicking, executing commands, closing windows, shutting down, restarting, sleep and a webcam photo, E.L.L.A. asks first. A confirmation card expires after 10 minutes and closes on a new message.
 - **Password managers locked** -- mouse tools do not work in 1Password, KeePass, Bitwarden, PayPal, or banking windows.
 - **Sensitive data redacted** -- API keys, IBANs, passwords, and credit card numbers are automatically removed before storage.
-- **Local first** -- all AI processing runs preferably on your machine, with E.L.L.A.'s own Ollama (port 11435 to 11454). OpenAI is only used when you allow it and provide your own key.
+- **Local first** -- all AI processing runs preferably on your machine, with E.L.L.A.'s own Ollama (port 11435 to 11454). A cloud provider (OpenAI, Claude or Hetzner) is only used when you consent to it and provide your own key.
 - **Checked models** -- E.L.L.A. remembers check values of her models and locks a model that deviates from them.
 - **License lock** -- without an active license E.L.L.A. does not work; the format of the key is checked without the server.
-- **Offline mode** -- blocks web search, weather, location, web pages, OpenAI, browser control, opening internet addresses with a browser, Gmail and Google Calendar, plugins for internet services and the update check. German is then spoken by the Windows voice; English, Spanish, and French run locally via Kokoro.
+- **Offline mode** -- blocks web search, weather, location, web pages, all cloud providers, browser control, opening internet addresses with a browser, Gmail and Google Calendar, plugins for internet services and the update check. German is then spoken by the Windows voice; English, Spanish, and French run locally via Kokoro. Since 1.7.9 commands, keystrokes and clicks, programs with extra arguments, playlists and files with network references are also blocked offline (limits: [network.md](network.md)).
 - **Foreign content gives no commands** -- once E.L.L.A. has read a web page, an e-mail, a file, the clipboard, screen text or a plugin answer, a stricter protection applies for the running conversation (until a break of half an hour): she acts only at your own request, opens only addresses you named and remembers something only after asking. This is a layer of protection, not a guarantee.
-- **Tools only when the message is about them** -- in plain conversation E.L.L.A. has no tools. Which ones she gets depends on your message; a tool that does not fit it is not executed. This applies fully to the local model; with OpenAI, read-only tools are always offered. Tools that change something are offered to OpenAI too only when the message is about them -- so put the request in one sentence. Excepted are web search, fetching web pages, weather, location, plugins and the browser steps click, type, back/forward/reload and tabs (click and type are checked separately when executed). Pipelines do not fall under this rule; there each agent gets the tools configured for it. If you answer a question from E.L.L.A. only briefly with a yes or a time, such as “Yes please” or “At 6 pm”, your message before counts for the selection too, even if it was merely a statement – with both models, not after outside content. Nothing is added this way that deletes or empties without a confirmation card (such as emptying the recycle bin or deleting a task or alarm), and nothing that captures or reads the screen.
+- **Tools only when the message is about them** -- in plain conversation E.L.L.A. has no tools. Which ones she gets depends on your message; a tool that does not fit it is not executed. This applies fully to the local model; with a cloud provider, read-only tools are always offered. Tools that change something are offered to a cloud provider too only when the message is about them (since 1.7.9 this also applies to the weather) -- include the details right away if you can. Excepted are web search, fetching web pages, location, plugins and the browser steps click, type, back/forward/reload and tabs (click and type are checked separately when executed). Pipelines do not fall under this rule; there each agent gets the tools configured for it. If you answer a question from E.L.L.A. only briefly with a yes or a time, such as “Yes please” or “At 6 pm”, your message before counts for the selection too, even if it was merely a statement – with both models, not after outside content. Nothing is added this way that deletes or empties without a confirmation card (such as emptying the recycle bin or deleting a task or alarm), and nothing that captures or reads the screen.
 - **Settings and rules in conversation only on request** -- E.L.L.A. changes a setting only to valid values and only when your message is about it. She never creates a rule for all tools at once in conversation.
 - **Profiles are separate** -- memory, chat history, name and city belong to the profile.
 - **Every tool has a switch** -- under Settings -> Tools -> Allowed tools.
@@ -189,9 +189,9 @@ E.L.L.A. remembers what matters to you -- and gets better over time.
 
 **What you can do:**
 
-- **Long-term memory** -- E.L.L.A. stores important information permanently. "My favorite restaurant is Trattoria Roma." -- she remembers that. The memory model for this (nomic-embed-text) is included in the installer -- memories and document search work from the first start, even if you use OpenAI.
+- **Long-term memory** -- E.L.L.A. stores important information permanently. "My favorite restaurant is Trattoria Roma." -- she remembers that. The memory model for this (nomic-embed-text) is included in the installer -- memories and document search work from the first start, even if you use a cloud provider (embeddings always run locally).
 - **Vector search** -- E.L.L.A. finds memories and document passages by meaning, with the vector search of the bundled database (MariaDB 11.8), exact and without a vector index.
-- **Memorise locally first** -- with "Auto" a sentence goes to OpenAI for evaluation only if the answer came from there, and then redacted.
+- **Memorise locally first** -- with "Auto" a sentence goes to the cloud provider for evaluation only if the answer came from there (or "Cloud" is chosen), and then redacted.
 - **Knowledge graph** -- E.L.L.A. recognizes connections. If you say "Max is my brother" and later "Max's birthday is March 15th", she links both together.
 - **Self-learning** -- when you rate a response with thumbs up, E.L.L.A. learns from it and uses its length and structure as a guide for similar questions. Ratings do not change her character. Answers from tools (exchange rate, weather, system status) and answers in which foreign content was involved do not become examples.
 - **Forgetting with confirmation** -- before E.L.L.A. deletes a memory, she shows you its text and waits for your confirmation. She deletes only memories of the active profile.
@@ -309,13 +309,13 @@ Plugins give E.L.L.A. new sources of information, for example exchange rates or 
 ## Updates
 
 - A check happens only when you press the button under Settings -> About E.L.L.A. -- never by itself.
-- E.L.L.A. downloads only the changed parts and installs only when you say so. Data and settings are preserved. Before updating from 1.7.3, back up the data folder and preferably run the setup by hand; 1.7.8 backs up and converts the database at the first start (see the User Manual, chapter 17).
+- E.L.L.A. downloads only the changed parts and installs only when you say so. Data and settings are preserved. Before updating from 1.7.3, back up the data folder and preferably run the setup by hand; the new version backs up and converts the database at the first start (see the User Manual, chapter 17).
 
 ---
 
 ## Child Mode (Homework Mode)
 
-A PIN-protected mode that restricts access to certain features. Only the PIN ends the mode **inside E.L.L.A.** -- no automatic time limit. It is **no protection against tampering on the computer** (ending it in Task Manager, editing or deleting the settings files); the manual therefore advises a separate Windows child account with parental controls. Approved list, programs, tools, setups, browser control, plugins, provider, local model, profiles, rules, backup import and the emergency reset are locked during this time. It can be switched on only with a PIN set. "Quit" in the notification area asks for the PIN in the mode. In the mode nothing is sent to OpenAI; only the local model works.
+A PIN-protected mode that restricts access to certain features. Only the PIN ends the mode **inside E.L.L.A.** -- no automatic time limit. It is **no protection against tampering on the computer** (ending it in Task Manager, editing or deleting the settings files); the manual therefore advises a separate Windows child account with parental controls. Approved list, programs, tools, setups, browser control, plugins, provider, local model, profiles, rules, backup import and the emergency reset are locked during this time. It can be switched on only with a PIN set. "Quit" in the notification area asks for the PIN in the mode. In the mode nothing is sent to a cloud provider; only the local model works.
 
 > "Ella, activate homework mode."
 
@@ -351,7 +351,7 @@ For advanced users: E.L.L.A. can execute PowerShell commands. The tool is switch
 - **Body awareness** -- E.L.L.A. knows the load on her computer and answers "How are you?" from these measurements. In the HUD and in Aura her state is shown in the line "Condition".
 - **Self-image** -- E.L.L.A. evaluates her tool log of the last 30 days and can say what works reliably, where she gets it wrong more often and what is not set up.
 - **Mood** -- if you say clearly how you feel ("I'm completely exhausted right now"), E.L.L.A. adapts the form of her reply: calmer and shorter, or a little more relaxed. The content stays the same.
-- **Colour memories** -- only a display in the memory list ("Estimate: message sounded distressed" or "in a good mood"), based on fixed word patterns and often incomplete; deletable, not sent to OpenAI, not in the backup.
+- **Colour memories** -- only a display in the memory list ("Estimate: message sounded distressed" or "in a good mood"), based on fixed word patterns and often incomplete; deletable, not sent to a cloud provider, not in the backup.
 - **One hint from text and voice** -- mood in the text and tension in the voice (level "high" only) produce at most one hint about the form of the answer. When it takes effect, this is shown under the answer. With the local llama3.1:8b no effect was shown in measurements.
 - **Reflection** -- for each completed day E.L.L.A. counts unverified answers, tool errors and thumbs down: at most three findings in fixed sentences, without a language model, shown word for word on request. Deletable, kept for 90 days. A **values compass** with four values orders the findings; it does not change her behaviour.
 - **Curiosity** -- at most one fixed question a day as a card next to the chat. Your answer is stored as a memory only with "Remember".
@@ -359,7 +359,7 @@ For advanced users: E.L.L.A. can execute PowerShell commands. The tool is switch
 - **Growth** -- a weekly report for each finished calendar week (kept 90 days, deletable) and milestones ("succeeded for the first time", "measured as reliable for the first time"), from measured values, without a language model; E.L.L.A. does not bring them up herself.
 - **"Self-image" page** -- condition, areas, classification of the answers of the last 30 days, weekly report, milestones, reflection, values compass and "Done while idle" in one place.
 - **Local model** -- chat and helper tasks use the same context size, so the reload in between is gone (measured only with llama3.1:8b on an RTX 2060 with 12 GB).
-- **With your own OpenAI key** the hint, saved curiosity answers and a shown reflection report (in the history) go to OpenAI.
+- **With your own cloud key** the hint, saved curiosity answers and a shown reflection report (in the history) go to the chosen cloud provider.
 
 All switches are off by default. Training a personal model is blocked in the installed app.
 
@@ -374,12 +374,12 @@ All switches are off by default. Training a personal model is blocked in the ins
 
 ## How E.L.L.A. Thinks
 
-E.L.L.A. runs locally via her own Ollama (llama3.1:8b). Optionally you can add your own OpenAI key -- then E.L.L.A. uses cloud AI as a supplement or fallback. Three modes are available:
+E.L.L.A. runs locally via her own Ollama (llama3.1:8b). Optionally you can add your own key -- then E.L.L.A. uses cloud AI as a supplement or fallback. Three cloud providers are available, each with your own key and your consent: OpenAI, Claude (Anthropic) and Hetzner AI Inference. Three modes are available:
 
 - **Automatic** -- local first, cloud only when needed.
 - **Local only (Ollama)** -- no internet connection required for AI.
-- **Cloud preferred (OpenAI)** -- requires your own API key. You choose which OpenAI model E.L.L.A. uses.
+- **Cloud preferred** -- requires your own API key. You choose which cloud provider and which model E.L.L.A. uses.
 
-If the local model is not running, E.L.L.A. says so at the top of the window; with an OpenAI key she then answers through OpenAI -- not in homework mode or offline mode, and not with the provider "Ollama (local)".
+If the local model is not running, E.L.L.A. says so at the top of the window; with a cloud provider's key she then answers through that provider -- not in homework mode or offline mode, and not with the provider "Ollama (local)". If a cloud provider cannot be reached or its limit is reached (error 429), E.L.L.A. says so with a fixed message and answers in the same turn with the local model.
 
-When E.L.L.A. connects to the internet is described under [Network connections](network.md). Among other things, with the German Microsoft voice (except in offline mode) the text read aloud goes to Microsoft. Something goes to OpenAI only if you have stored a key of your own.
+When E.L.L.A. connects to the internet is described under [Network connections](network.md). Among other things, with the German Microsoft voice (except in offline mode) the text read aloud goes to Microsoft. Something goes to a cloud provider only if you have consented to it and stored a key of your own.

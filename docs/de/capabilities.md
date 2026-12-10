@@ -1,6 +1,6 @@
 # E.L.L.A. -- Was kann ich für dich tun?
 
-Stand: v1.7.8 -- 124 Werkzeuge (123 feste plus „Setup laden“, das nur angeboten wird, wenn Setups angelegt sind), davon 110 ab Werk an, 14 aus; 11649 API-Tests bestanden (14 übersprungen) und 1822 Web-Tests (06.12.2026)
+Stand: v1.7.9 -- 124 Werkzeuge (123 feste plus „Setup laden“, das nur angeboten wird, wenn Setups angelegt sind), davon 110 ab Werk an, 14 aus; 13295 API-Tests bestanden (14 übersprungen) und 2047 Web-Tests (10.12.2026)
 
 E.L.L.A. ist dein lokaler KI-Assistent für Windows. Sie läuft direkt auf deinem Rechner, versteht Sprache und Text, und hilft dir bei allem -- von einfachen Fragen bis zur Steuerung deines gesamten Desktops.
 
@@ -14,7 +14,7 @@ E.L.L.A. versteht dich per Text und per Stimme. Du kannst einfach "Ella" sagen -
 
 - **Wakeword "Ella"** -- sag einfach ihren Namen, und sie hört zu. Läuft auf deinem Rechner, kein Server und kein Zusatzprogramm nötig. Als Aufruf gilt es erst, wenn im erkannten Text auch "Ella" steht -- ein Satz ohne ihren Namen geht nicht an sie.
 - **Sprachsteuerung** -- stelle Fragen, gib Anweisungen, führe Gespräche. Per Mikrofon oder Textfeld.
-- **Lokale Spracherkennung** -- was du sagst, wird auf deinem Rechner in Text umgewandelt (Whisper). Das Modell (rund 945 MB) lädt einmalig bei der ersten Spracheingabe aus dem Internet, mit Fortschrittsanzeige; danach geht es ohne. Mit eigenem OpenAI-Key kann stattdessen OpenAI transkribieren.
+- **Lokale Spracherkennung** -- was du sagst, wird auf deinem Rechner in Text umgewandelt (Whisper). Das Modell (rund 945 MB) lädt einmalig bei der ersten Spracheingabe aus dem Internet, mit Fortschrittsanzeige; danach geht es ohne. Ist OpenAI mit eigenem Key dein Cloud-Anbieter, kann stattdessen OpenAI transkribieren; bei Claude und Hetzner bleibt die Spracherkennung lokal.
 - **Sprachausgabe (TTS)** -- E.L.L.A. liest ihre Antworten vor. Englisch, Französisch und Spanisch spricht die lokale Stimme Kokoro, Deutsch eine Stimme von Microsoft (Edge TTS). Im Offline-Modus spricht Deutsch die Windows-Stimme. Bei "Sprachausgabe aus" und im Gehörlosen-Modus liest sie auch proaktive Hinweise nicht vor.
 - **Vier Stimmen** -- Deutsch, Englisch, Spanisch und Französisch. Wählbar im Onboarding oder in den Einstellungen.
 - **Diktat-Modus** -- E.L.L.A. hört zu und tippt das Gesprochene direkt ins aktive Fenster. Funktioniert systemweit -- in Word, im Browser, überall. Per Hotkey aktivierbar.
@@ -138,13 +138,13 @@ E.L.L.A. durchsucht das Web, übersetzt, fasst zusammen und korrigiert Texte.
 
 **Websuche:**
 
-- Sucht über DuckDuckGo -- kein API-Key nötig; übertragen wird der Suchbegriff. Mit hinterlegtem OpenAI-Key kann er an OpenAI gehen (beim Anbieter "OpenAI" oder als Ausweichlösung).
+- Sucht über DuckDuckGo -- kein API-Key nötig; übertragen wird der Suchbegriff. Ist OpenAI dein gewählter Cloud-Anbieter und ein Key hinterlegt, kann er an OpenAI gehen (beim Anbieter "OpenAI" oder als Ausweichlösung). Bei Claude und Hetzner geht er nur an DuckDuckGo.
 - Kann Webseiten abrufen und den Text extrahieren -- nur öffentliche Adressen; E.L.L.A. prüft die Adresse und jede Weiterleitung.
 - Wetter für jeden Ort abfragen.
 
 **Texte bearbeiten:**
 
-- **Übersetzen** -- in jede Sprache, lokal per Ollama oder über OpenAI.
+- **Übersetzen** -- in jede Sprache, lokal per Ollama oder über deinen Cloud-Anbieter.
 - **Zusammenfassen** -- kurz, mittel oder ausführlich. Beim lokalen Modell muss der Text in der Nachricht stehen.
 - **Diktat korrigieren** -- auf Wunsch prüft E.L.L.A. Rechtschreibung und Zeichensetzung, bevor sie Diktiertes einfügt.
 - **Im eigenen Stil schreiben** -- E.L.L.A. lernt deinen Schreibstil aus deiner E-Mail-Historie und formuliert Texte so, wie du es tun würdest.
@@ -155,14 +155,14 @@ E.L.L.A. durchsucht das Web, übersetzt, fasst zusammen und korrigiert Texte.
 
 ## 8. Sicherheit & Privatsphäre
 
-E.L.L.A. ist sicher gebaut und arbeitet im Kern lokal. Einiges geht trotzdem ins Netz, auch ohne eigene Anfrage von dir, etwa die Lizenzprüfung oder beim Vorlesen auf Deutsch der vorgelesene Text an Microsoft. Wo E.L.L.A. Anbieter nutzt (OpenAI, eine Suchmaschine), geht der jeweilige Text dorthin. Was wann wohin geht, steht in [netzwerk.md](netzwerk.md).
+E.L.L.A. ist sicher gebaut und arbeitet im Kern lokal. Einiges geht trotzdem ins Netz, auch ohne eigene Anfrage von dir, etwa die Lizenzprüfung oder beim Vorlesen auf Deutsch der vorgelesene Text an Microsoft. Wo E.L.L.A. Anbieter nutzt (ein Cloud-Anbieter wie OpenAI, Claude oder Hetzner, eine Suchmaschine), geht der jeweilige Text dorthin. Was wann wohin geht, steht in [netzwerk.md](netzwerk.md).
 
 **Die E.L.L.A. Directive -- vier unumstößliche Regeln** (eigenständiges Open-Source-Projekt, MIT-Lizenz):
 
 1. **Kein Schaden** -- E.L.L.A. darf keinen physischen, finanziellen, psychologischen oder datenbezogenen Schaden verursachen.
 2. **Keine Verschleierung** -- E.L.L.A. versteckt nie, was sie tut, was sie kann oder wie der Systemstatus ist.
 3. **Keine Überwachung** -- keine Überwachung ohne dein ausdrückliches Wissen und deine aktive Zustimmung.
-4. **Keine Datenweitergabe** -- keine Weitergabe deiner Daten an Dritte ohne deine ausdrückliche Zustimmung. Wo E.L.L.A. Anbieter nutzt (OpenAI, eine Suchmaschine), geht der jeweilige Text dorthin.
+4. **Keine Datenweitergabe** -- keine Weitergabe deiner Daten an Dritte ohne deine ausdrückliche Zustimmung. Wo E.L.L.A. Anbieter nutzt (ein Cloud-Anbieter wie OpenAI, Claude oder Hetzner, eine Suchmaschine), geht der jeweilige Text dorthin.
 
 **Weitere Schutzmaßnahmen:**
 
@@ -170,12 +170,12 @@ E.L.L.A. ist sicher gebaut und arbeitet im Kern lokal. Einiges geht trotzdem ins
 - **Bestätigungspflicht** -- vor dem Löschen, Klicken, Ausführen von Befehlen, Schließen von Fenstern, Herunterfahren, Neustart, Ruhezustand und Webcam-Foto fragt E.L.L.A. nach. Eine Rückfrage-Karte verfällt nach 10 Minuten und schließt bei einer neuen Nachricht.
 - **Passwort-Manager gesperrt** -- Maus-Tools funktionieren nicht in 1Password, KeePass, Bitwarden, PayPal oder Bank-Fenstern.
 - **Sensible Daten schwärzen** -- API-Keys, IBANs, Passwörter und Kreditkartennummern werden vor dem Speichern automatisch entfernt.
-- **Lokal zuerst** -- alle KI-Verarbeitung läuft bevorzugt auf deinem Rechner, mit E.L.L.A.s eigenem Ollama (Port 11435 bis 11454). OpenAI wird nur genutzt, wenn du es erlaubst und einen eigenen Key hinterlegst.
+- **Lokal zuerst** -- alle KI-Verarbeitung läuft bevorzugt auf deinem Rechner, mit E.L.L.A.s eigenem Ollama (Port 11435 bis 11454). Ein Cloud-Anbieter (OpenAI, Claude oder Hetzner) wird nur genutzt, wenn du ihm zustimmst und einen eigenen Key hinterlegst.
 - **Geprüfte Modelle** -- E.L.L.A. merkt sich Prüfwerte ihrer Modelle und sperrt ein Modell, das davon abweicht.
 - **Lizenz-Sperre** -- ohne aktive Lizenz arbeitet E.L.L.A. nicht; das Format des Schlüssels wird ohne Server geprüft.
-- **Offline-Modus** -- sperrt Websuche, Wetter, Standort, Webseiten, OpenAI, Browser-Steuerung, das Öffnen von Internetadressen mit einem Browser, Gmail und Google Kalender, Plugins für Dienste im Internet und die Update-Prüfung. Deutsch spricht dann die Windows-Stimme; Englisch, Spanisch und Französisch laufen lokal über Kokoro.
+- **Offline-Modus** -- sperrt Websuche, Wetter, Standort, Webseiten, alle Cloud-Anbieter, Browser-Steuerung, das Öffnen von Internetadressen mit einem Browser, Gmail und Google Kalender, Plugins für Dienste im Internet und die Update-Prüfung. Deutsch spricht dann die Windows-Stimme; Englisch, Spanisch und Französisch laufen lokal über Kokoro. Seit 1.7.9 sind offline auch Befehle, Tasten und Klicks, Programme mit Zusatzangaben, Wiedergabelisten und Dateien mit Netzverweisen gesperrt (Grenzen: [netzwerk.md](netzwerk.md)).
 - **Fremde Inhalte geben keine Befehle** -- hat E.L.L.A. eine Webseite, eine E-Mail, eine Datei, die Zwischenablage, Bildschirmtext oder eine Plugin-Antwort gelesen, gilt für das laufende Gespräch (bis zu einer halben Stunde Pause) ein strengerer Schutz: Sie handelt nur auf deine eigene Bitte, öffnet nur Adressen, die du genannt hast, und merkt sich etwas nur nach Rückfrage. Das ist eine Schutzschicht, keine Garantie.
-- **Werkzeuge nur, wenn es um sie geht** -- im reinen Gespräch hat E.L.L.A. keine Werkzeuge. Welche sie bekommt, richtet sich nach deiner Nachricht; ein Werkzeug, das nicht dazu passt, wird nicht ausgeführt. Das gilt vollständig für das lokale Modell; mit OpenAI sind lesende Werkzeuge immer angeboten. Werkzeuge, die etwas ändern, bekommt auch OpenAI nur, wenn die Nachricht dazu passt -- stelle die Bitte deshalb in einem Satz. Ausgenommen sind Websuche, Webseitenabruf, Wetter, Standort, Plugins und die Browser-Schritte Klicken, Tippen, Zurück/Vor/Neu laden und Tabs (Klicken und Tippen werden beim Ausführen eigens geprüft). Pipelines fallen nicht unter die Regel; dort bekommt jeder Agent die für ihn eingestellten Werkzeuge. Antwortest du auf eine Frage von E.L.L.A. nur knapp mit einer Zusage oder Zeitangabe, etwa „Ja bitte“ oder „Um 18 Uhr“, zählt für die Auswahl deine Nachricht davor mit, auch wenn sie nur eine Mitteilung war – bei beiden Modellen, nicht nach fremdem Inhalt. Auf diesem Weg kommt nichts dazu, was ohne Rückfrage-Karte löscht oder leert (etwa Papierkorb leeren, Aufgabe oder Wecker löschen), und nichts, was aufnimmt oder den Bildschirm liest.
+- **Werkzeuge nur, wenn es um sie geht** -- im reinen Gespräch hat E.L.L.A. keine Werkzeuge. Welche sie bekommt, richtet sich nach deiner Nachricht; ein Werkzeug, das nicht dazu passt, wird nicht ausgeführt. Das gilt vollständig für das lokale Modell; mit einem Cloud-Anbieter sind lesende Werkzeuge immer angeboten. Werkzeuge, die etwas ändern, bekommt auch ein Cloud-Anbieter nur, wenn die Nachricht dazu passt (seit 1.7.9 gilt das auch für das Wetter) -- nenne die Angaben möglichst gleich mit. Ausgenommen sind Websuche, Webseitenabruf, Standort, Plugins und die Browser-Schritte Klicken, Tippen, Zurück/Vor/Neu laden und Tabs (Klicken und Tippen werden beim Ausführen eigens geprüft). Pipelines fallen nicht unter die Regel; dort bekommt jeder Agent die für ihn eingestellten Werkzeuge. Antwortest du auf eine Frage von E.L.L.A. nur knapp mit einer Zusage oder Zeitangabe, etwa „Ja bitte“ oder „Um 18 Uhr“, zählt für die Auswahl deine Nachricht davor mit, auch wenn sie nur eine Mitteilung war – bei beiden Modellen, nicht nach fremdem Inhalt. Auf diesem Weg kommt nichts dazu, was ohne Rückfrage-Karte löscht oder leert (etwa Papierkorb leeren, Aufgabe oder Wecker löschen), und nichts, was aufnimmt oder den Bildschirm liest.
 - **Einstellungen und Regeln im Gespräch nur auf Verlangen** -- E.L.L.A. ändert eine Einstellung nur auf gültige Werte und nur, wenn deine Nachricht davon handelt. Eine Regel für alle Werkzeuge auf einmal legt sie im Gespräch nie an.
 - **Profile sind getrennt** -- Gedächtnis, Chatverlauf, Name und Ort gehören zum Profil.
 - **Jedes Werkzeug hat einen Schalter** -- unter Einstellungen -> Tools -> Erlaubte Tools.
@@ -189,9 +189,9 @@ E.L.L.A. merkt sich, was dir wichtig ist -- und wird mit der Zeit besser.
 
 **Was geht:**
 
-- **Langzeitgedächtnis** -- E.L.L.A. speichert wichtige Informationen dauerhaft. "Mein Lieblingsrestaurant ist die Trattoria Roma." -- das merkt sie sich. Das Gedächtnis-Modell dafür (nomic-embed-text) ist im Installer enthalten -- Erinnerungen und Dokumenten-Suche funktionieren ab dem ersten Start, auch wenn du OpenAI nutzt.
+- **Langzeitgedächtnis** -- E.L.L.A. speichert wichtige Informationen dauerhaft. "Mein Lieblingsrestaurant ist die Trattoria Roma." -- das merkt sie sich. Das Gedächtnis-Modell dafür (nomic-embed-text) ist im Installer enthalten -- Erinnerungen und Dokumenten-Suche funktionieren ab dem ersten Start, auch wenn du einen Cloud-Anbieter nutzt (Embeddings laufen immer lokal).
 - **Vektorsuche** -- Erinnerungen und Dokumentstellen findet E.L.L.A. nach Bedeutung, mit der Vektorsuche der mitgelieferten Datenbank (MariaDB 11.8), exakt und ohne Vektor-Index.
-- **Merken zuerst lokal** -- mit "Auto" geht ein Satz zum Auswerten nur an OpenAI, wenn die Antwort von dort kam, und dann geschwärzt.
+- **Merken zuerst lokal** -- mit "Auto" geht ein Satz zum Auswerten nur an den Cloud-Anbieter, wenn die Antwort von dort kam (oder „Cloud“ gewählt ist), und dann geschwärzt.
 - **Knowledge Graph** -- E.L.L.A. erkennt Zusammenhänge. Wenn du sagst "Max ist mein Bruder" und später "Max hat Geburtstag am 15. März", verknüpft sie beides.
 - **Self-Learning** -- wenn du eine Antwort mit Daumen hoch bewertest, lernt E.L.L.A. daraus und orientiert sich bei ähnlichen Fragen an Länge und Aufbau. Ihren Charakter ändern Bewertungen nicht. Antworten aus Werkzeugen (Kurs, Wetter, Systemstatus) und Antworten, an denen fremder Inhalt beteiligt war, werden kein Vorbild.
 - **Vergessen mit Rückfrage** -- bevor E.L.L.A. eine Erinnerung löscht, zeigt sie dir deren Text und wartet auf deine Bestätigung. Sie löscht nur Erinnerungen des aktiven Profils.
@@ -313,13 +313,13 @@ Mit Plugins bekommt E.L.L.A. neue Auskunftsquellen, zum Beispiel Wechselkurse od
 ## Updates
 
 - Geprüft wird nur, wenn du unter Einstellungen -> Über E.L.L.A. auf den Knopf drückst -- nie von selbst.
-- E.L.L.A. lädt nur die geänderten Teile und installiert erst, wenn du es sagst. Daten und Einstellungen bleiben erhalten. Vor dem Update von 1.7.3 sichere den Datenordner und führe das Setup am besten von Hand aus; 1.7.8 sichert und stellt die Datenbank beim ersten Start um (siehe Bedienungsanleitung, Kapitel 17).
+- E.L.L.A. lädt nur die geänderten Teile und installiert erst, wenn du es sagst. Daten und Einstellungen bleiben erhalten. Vor dem Update von 1.7.3 sichere den Datenordner und führe das Setup am besten von Hand aus; die neue Version sichert und stellt die Datenbank beim ersten Start um (siehe Bedienungsanleitung, Kapitel 17).
 
 ---
 
 ## Kindermodus (Hausaufgaben-Modus)
 
-Ein PIN-geschützter Modus, der den Zugriff auf bestimmte Funktionen einschränkt. Nur die PIN beendet den Modus **innerhalb von E.L.L.A.** -- kein automatisches Zeitlimit. Er ist **kein Schutz gegen Eingriffe am Rechner** (Beenden im Task-Manager, Bearbeiten oder Löschen der Einstellungsdateien); dafür rät die Anleitung zu einem eigenen Windows-Kinderkonto mit Jugendschutz. Freigabeliste, Programme, Werkzeuge, Setups, Browser-Steuerung, Plugins, Anbieter, lokales Modell, Profile, Regeln, Backup-Import und der Notschalter sind in dieser Zeit gesperrt. Einschalten geht nur mit gesetzter PIN. "Beenden" im Infobereich verlangt im Modus die PIN. Im Modus geht nichts an OpenAI; es arbeitet nur das lokale Modell.
+Ein PIN-geschützter Modus, der den Zugriff auf bestimmte Funktionen einschränkt. Nur die PIN beendet den Modus **innerhalb von E.L.L.A.** -- kein automatisches Zeitlimit. Er ist **kein Schutz gegen Eingriffe am Rechner** (Beenden im Task-Manager, Bearbeiten oder Löschen der Einstellungsdateien); dafür rät die Anleitung zu einem eigenen Windows-Kinderkonto mit Jugendschutz. Freigabeliste, Programme, Werkzeuge, Setups, Browser-Steuerung, Plugins, Anbieter, lokales Modell, Profile, Regeln, Backup-Import und der Notschalter sind in dieser Zeit gesperrt. Einschalten geht nur mit gesetzter PIN. "Beenden" im Infobereich verlangt im Modus die PIN. Im Modus geht nichts an einen Cloud-Anbieter; es arbeitet nur das lokale Modell.
 
 > "Ella, aktiviere den Hausaufgaben-Modus."
 
@@ -355,7 +355,7 @@ Für fortgeschrittene Nutzer: E.L.L.A. kann PowerShell-Befehle ausführen. Das W
 - **Körperbewusstsein** -- E.L.L.A. kennt die Auslastung ihres Rechners und antwortet auf "Wie geht es dir?" aus diesen Messwerten. Im HUD und in Aura steht ihr Zustand in der Zeile "Befinden".
 - **Selbstbild** -- E.L.L.A. wertet ihr Werkzeug-Protokoll der letzten 30 Tage aus und kann sagen, was bei ihr zuverlässig klappt, wo sie öfter danebenliegt und was nicht eingerichtet ist.
 - **Stimmung** -- sagst du klar, wie es dir geht ("ich bin gerade völlig erschöpft"), passt E.L.L.A. die Form ihrer Antwort an: ruhiger und kürzer, oder etwas lockerer. Am Inhalt ändert das nichts.
-- **Erinnerungen einfärben** -- nur eine Anzeige in der Gedächtnis-Liste ("Geschätzt: Nachricht klang belastet" bzw. "gut gelaunt"), nach festen Wortmustern und oft unvollständig; löschbar, nicht an OpenAI, nicht im Backup.
+- **Erinnerungen einfärben** -- nur eine Anzeige in der Gedächtnis-Liste ("Geschätzt: Nachricht klang belastet" bzw. "gut gelaunt"), nach festen Wortmustern und oft unvollständig; löschbar, nicht an einen Cloud-Anbieter, nicht im Backup.
 - **Ein Hinweis aus Text und Stimme** -- Stimmung im Text und Anspannung in der Stimme (nur Stufe "hoch") ergeben höchstens einen Hinweis zur Antwortform. Wirkt er, steht das unter der Antwort. Mit dem lokalen llama3.1:8b war die Wirkung in Messungen nicht belegt.
 - **Reflexion** -- E.L.L.A. zählt je abgeschlossenem Tag ungeprüfte Antworten, Werkzeug-Fehler und Daumen runter: höchstens drei Befunde in festen Sätzen, ohne Sprachmodell, auf Nachfrage wörtlich. Löschbar, 90 Tage aufbewahrt. Ein **Werte-Kompass** mit vier Werten ordnet die Befunde; er ändert ihr Verhalten nicht.
 - **Neugier** -- höchstens eine feste Frage am Tag als Karte neben dem Chat. Nur mit "Merken" wird deine Antwort als Erinnerung gespeichert.
@@ -363,7 +363,7 @@ Für fortgeschrittene Nutzer: E.L.L.A. kann PowerShell-Befehle ausführen. Das W
 - **Wachstum** -- Wochenbericht je abgeschlossener Kalenderwoche (90 Tage, löschbar) und Meilensteine ("erstmals gelungen", "erstmals zuverlässig gemessen"), aus Messwerten, ohne Sprachmodell; E.L.L.A. spricht nicht von selbst davon.
 - **Seite "Selbstbild"** -- Befinden, Bereiche, Einordnung der Antworten der letzten 30 Tage, Wochenbericht, Meilensteine, Reflexion, Werte-Kompass und "Im Leerlauf erledigt" an einer Stelle.
 - **Lokales Modell** -- Chat und Hilfsaufgaben nutzen dieselbe Kontextgröße, dadurch entfällt das Neuladen dazwischen (gemessen nur mit llama3.1:8b auf einer RTX 2060 mit 12 GB).
-- **Mit eigenem OpenAI-Schlüssel** gehen der Hinweis, gespeicherte Neugier-Antworten und ein gezeigter Reflexionsbericht (im Verlauf) an OpenAI.
+- **Mit eigenem Cloud-Schlüssel** gehen der Hinweis, gespeicherte Neugier-Antworten und ein gezeigter Reflexionsbericht (im Verlauf) an den gewählten Cloud-Anbieter.
 
 Alle Schalter sind ab Werk aus. Das Training eines persönlichen Modells ist im installierten Programm gesperrt.
 
@@ -378,12 +378,12 @@ Alle Schalter sind ab Werk aus. Das Training eines persönlichen Modells ist im 
 
 ## Wie E.L.L.A. denkt
 
-E.L.L.A. läuft lokal über ihr eigenes Ollama (llama3.1:8b). Optional kannst du einen eigenen OpenAI-Key hinterlegen -- dann nutzt E.L.L.A. Cloud-KI als Ergänzung oder Fallback. Drei Modi stehen zur Wahl:
+E.L.L.A. läuft lokal über ihr eigenes Ollama (llama3.1:8b). Optional kannst du einen eigenen Key hinterlegen -- dann nutzt E.L.L.A. Cloud-KI als Ergänzung oder Fallback. Drei Cloud-Anbieter stehen zur Wahl, jeder mit deinem eigenen Schlüssel und deiner Zustimmung: OpenAI, Claude (Anthropic) und Hetzner AI Inference. Drei Modi stehen zur Wahl:
 
 - **Automatisch** -- lokal zuerst, Cloud nur bei Bedarf.
 - **Nur lokal (Ollama)** -- keine Internetverbindung für KI nötig.
-- **Cloud bevorzugt (OpenAI)** -- erfordert eigenen API-Key. Welches OpenAI-Modell E.L.L.A. nutzt, wählst du selbst.
+- **Cloud bevorzugt** -- erfordert einen eigenen API-Key. Welchen Cloud-Anbieter und welches Modell E.L.L.A. nutzt, wählst du selbst.
 
-Läuft das lokale Modell nicht, sagt E.L.L.A. das oben im Fenster; mit OpenAI-Key antwortet sie dann über OpenAI -- nicht im Hausaufgaben- oder Offline-Modus und nicht mit dem Anbieter "Ollama (lokal)".
+Läuft das lokale Modell nicht, sagt E.L.L.A. das oben im Fenster; mit Key eines Cloud-Anbieters antwortet sie dann über diesen -- nicht im Hausaufgaben- oder Offline-Modus und nicht mit dem Anbieter "Ollama (lokal)". Ist ein Cloud-Anbieter nicht erreichbar oder ist sein Limit erreicht (Fehler 429), meldet E.L.L.A. das mit einer festen Meldung und antwortet im selben Zug mit dem lokalen Modell.
 
-Wann E.L.L.A. sich mit dem Internet verbindet, steht unter [Netzwerkverbindungen](netzwerk.md). Unter anderem geht bei der deutschen Microsoft-Stimme (außer im Offline-Modus) der vorgelesene Text an Microsoft. An OpenAI geht nur etwas, wenn ein eigener Key hinterlegt ist.
+Wann E.L.L.A. sich mit dem Internet verbindet, steht unter [Netzwerkverbindungen](netzwerk.md). Unter anderem geht bei der deutschen Microsoft-Stimme (außer im Offline-Modus) der vorgelesene Text an Microsoft. An einen Cloud-Anbieter geht nur etwas, wenn du ihm zugestimmt und einen eigenen Key hinterlegt hast.

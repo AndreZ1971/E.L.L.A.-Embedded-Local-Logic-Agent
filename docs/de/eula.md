@@ -38,7 +38,7 @@ Die Lizenz gilt für dich persönlich und ist nicht übertragbar.
 
 ## 4. Deine Daten
 
-E.L.L.A. läuft lokal auf deinem Gerät. Deine Gespräche, dein Gedächtnis und deine Dateien werden **nicht an externe Server übertragen** — es sei denn, du aktivierst ausdrücklich optionale Online-Funktionen wie OpenAI oder Google.
+E.L.L.A. läuft lokal auf deinem Gerät. Deine Gespräche, dein Gedächtnis und deine Dateien werden **nicht an externe Server übertragen** — es sei denn, du aktivierst ausdrücklich optionale Online-Funktionen wie den von dir gewählten Cloud-Anbieter (OpenAI, Claude/Anthropic oder Hetzner) oder Google.
 
 Was du E.L.L.A. erzählst, bleibt auf deinem Rechner.
 

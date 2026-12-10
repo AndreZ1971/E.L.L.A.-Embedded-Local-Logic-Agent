@@ -4,6 +4,26 @@ Alle nennenswerten Änderungen je Release. Neueste Version zuerst.
 
 ---
 
+## v1.7.9 — Cloud-Anbieter Claude und Hetzner, Fehlersuche
+
+**Stand:** 10. Dezember 2026. Das vorige veröffentlichte Release ist 1.7.8.
+
+### Vor dem Update
+
+- Wer von 1.7.3 kommt: `%APPDATA%\ELLA` sichern und `ELLA-Setup-1.7.9.exe` von Hand ausführen. Alles, was zu 1.7.8 zum Update von 1.7.3 galt (Datenbank-Umstellung, Löschfristen), gilt auch hier.
+
+### Was ist neu
+
+- **Drei Cloud-Anbieter zur Wahl** — neben OpenAI jetzt Claude (Anthropic) und Hetzner AI Inference, jeweils mit eigenem Schlüssel. Es ist immer nur ein Anbieter aktiv.
+- **Zustimmung je Anbieter** — ohne Zustimmung geht nichts hin. Ein vor 1.7.9 hinterlegter OpenAI-Schlüssel gilt als Zustimmung für OpenAI.
+- **Spracherkennung und OpenAI-Websuche** laufen nur über OpenAI; mit Claude oder Hetzner bleibt die Spracherkennung lokal und die Websuche läuft über DuckDuckGo.
+- **Offline- und Hausaufgaben-Modus** sperren alle Anbieter; weitere Lücken im Offline-Modus sind geschlossen.
+- **Fehlerbehebungen** — PDF-Lesen repariert, Umlaute in Werkzeug-Angaben, Uhrzeit und Titel werden nicht mehr erfunden, Verbesserungen an Installer und Datenbank-Sicherung.
+
+**Grenzen:** Die Modelle der neuen Anbieter sind vorläufig. Zu Serverstandorten, Aufbewahrung und Training machen wir keine Zusagen; es gelten die Bedingungen des jeweiligen Anbieters. Bei Cloud-Anbietern fallen deren Kosten an.
+
+---
+
 ## v1.7.8 — Neue Datenbank mit Vektorsuche, Rückfrage vor Herunterfahren und Foto
 
 **Stand:** 6. Dezember 2026. Erstes Release seit 1.7.3; enthält auch 1.7.4 bis 1.7.7.

@@ -1,6 +1,6 @@
 # Wann verbindet sich E.L.L.A. mit dem Internet?
 
-Version 1.7.8
+Version 1.7.9 (10.12.2026).
 
 **Keine Telemetrie. Kein Tracking. Kein Cloud-Zwang.**
 E.L.L.A. sendet keine Nutzungsdaten, keine Fehlerberichte und keine Auswertungen an uns oder Dritte.
@@ -64,34 +64,52 @@ Ein Plugin fragt genau die Adresse ab, der du auf der Zustimmungsseite zugestimm
 
 E.L.L.A. prüft nie von selbst. Im Offline-Modus wird weder geprüft noch geladen. Die Fassung aus dem Microsoft Store wird über den Store aktualisiert.
 
-### OpenAI (nur mit eigenem Key)
+### Cloud-Anbieter (nur mit eigenem Key und deiner Zustimmung)
 
-| Wann                                                                         | Was wird gesendet                                                                                                                          |
-| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Chat (Einstellung „OpenAI“ oder Ausweichlösung bei „Auto“)                   | deine Nachricht samt Verlauf und dem, was E.L.L.A. dafür heranzieht: passende Erinnerungen, gelesene Dokumente, im Browser gelesene Seiten |
-| Bildanalyse                                                                  | das Bild oder Bildschirmfoto                                                                                                               |
-| Spracherkennung (nur bei Einstellung „OpenAI“ oder wenn die lokale ausfällt) | die Tonaufnahme                                                                                                                            |
-| Websuche als Ausweichlösung                                                  | der Suchbegriff                                                                                                                            |
-| Seite „Multi-Agenten“                                                        | die Anfragen der Agenten (läuft nur über OpenAI)                                                                                           |
-| Modell-Liste laden, Modell prüfen                                            | eine Abfrage mit deinem Key                                                                                                                |
+Seit 1.7.9 kann E.L.L.A. drei Cloud-Anbieter ansprechen, jeweils mit deinem eigenen Key. Lokal (Ollama) bleibt die Vorgabe; die Cloud ist deine bewusste Entscheidung. Du wählst unter **Einstellungen → LLM** den Anbieter und das Modell je Anbieter.
 
-Jede Anfrage an OpenAI wird gezählt und im Dashboard sowie im Feld „Cloud-Anfragen“ angezeigt. Die Einstellung unter **Einstellungen → LLM** bestimmt, wann OpenAI genutzt wird:
+| Anbieter             | Ziel                    | Hinweis                                                     |
+| -------------------- | ----------------------- | ----------------------------------------------------------- |
+| OpenAI               | `api.openai.com`        |                                                             |
+| Claude (Anthropic)   | `api.anthropic.com`     | eigene Schnittstelle des Anbieters, Key im Kopf `x-api-key` |
+| Hetzner AI Inference | `inference.hetzner.com` | OpenAI-kompatible Schnittstelle                             |
 
-- **Auto** (Vorgabe): zuerst lokal, OpenAI nur als Ausweichlösung – und nur, wenn ein Key hinterlegt ist
-- **OpenAI**: Antworten kommen von OpenAI
-- **Ollama (lokal)**: nur lokal, OpenAI wird nie benutzt
+Die Betriebsart unter **Einstellungen → LLM** bestimmt, wann ein Cloud-Anbieter genutzt wird. Die Wahl von Betriebsart und Anbieter gilt sofort, ohne Speichern; Schlüsselfelder werden mit „Speichern“ gesichert.
 
-Ohne hinterlegten Key gibt es keine Verbindung zu OpenAI.
+- **Auto (lokal zuerst — Cloud nur, wenn Ollama nicht läuft)** (Vorgabe): zuerst lokal, die Cloud nur als Ausweichlösung – und nur, wenn für den gewählten Anbieter ein Key hinterlegt ist und du zugestimmt hast
+- **Cloud** (intern: Cloud zuerst): Antworten kommen vom gewählten Cloud-Anbieter, unabhängig davon, welcher es ist
+- **Lokal (Ollama)**: nur lokal, ein Cloud-Anbieter wird nie benutzt
 
-**Übersetzen und Zusammenfassen:** Mit der Einstellung **OpenAI** geht der Text direkt an OpenAI. Mit **Auto** rechnet zuerst das lokale Modell; scheitert das und ist ein Key hinterlegt, geht der Text an OpenAI. Mit **Ollama (lokal)** nie. Ist das lokale Modell wegen einer Modell-Abweichung gesperrt, gibt es keinen Ausweg über OpenAI.
+Was wohin geht:
 
-**Hausaufgaben-Modus:** Es gibt bei keinem Anbieter eine Verbindung zu OpenAI – kein Chat, keine Gedächtnis-Auswertung, keine Bildanalyse, keine Websuche über OpenAI, keine Textdienste, kein Schach, keine Multi-Agenten, keine Modellliste, keine Spracherkennung über OpenAI. Steht der Anbieter auf **OpenAI**, kann dann erstmals das lokale Spracherkennungsmodell von Hugging Face geladen werden (nicht im Offline-Modus). Nach dem Ende des Modus können Verlauf und Erinnerungen daraus mit späteren Anfragen an OpenAI gehen.
+| Wann                                                                        | Was wird gesendet                                                                                                                          | Ziel                                                                                                                           |
+| --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| Chat (Betriebsart „Cloud“, oder Ausweichlösung bei „Auto“)                  | deine Nachricht samt Verlauf und dem, was E.L.L.A. dafür heranzieht: passende Erinnerungen, gelesene Dokumente, im Browser gelesene Seiten | der gewählte Anbieter                                                                                                          |
+| Bildanalyse                                                                 | das Bild oder Bildschirmfoto                                                                                                               | der gewählte Anbieter                                                                                                          |
+| Spracherkennung (nur bei Betriebsart „Cloud“ oder wenn die lokale ausfällt) | die Tonaufnahme                                                                                                                            | **nur OpenAI**, und nur wenn OpenAI der gewählte Anbieter ist; bei Claude und Hetzner erkennt E.L.L.A. die Sprache lokal       |
+| Websuche über OpenAI                                                        | der Suchbegriff                                                                                                                            | **nur OpenAI**, und nur wenn OpenAI der gewählte Anbieter ist; bei Claude und Hetzner nur DuckDuckGo (auch als Ausweichlösung) |
+| Seite „Multi-Agenten“                                                       | die Anfragen der Agenten (läuft über den gewählten Cloud-Anbieter)                                                                         | der gewählte Anbieter                                                                                                          |
+| Modell-Liste laden, Modell prüfen                                           | eine Abfrage mit deinem Key                                                                                                                | der gewählte Anbieter                                                                                                          |
 
-**Merken:** Auch beim Merken bleibt **Auto** zuerst lokal. Zum Auswerten geht dein Satz nur an OpenAI, wenn OpenAI als Anbieter gewählt ist oder die Antwort selbst von OpenAI kam. Dabei werden erkannte Passwörter, Zugangsschlüssel, Konto- und Kartennummern und E-Mail-Adressen vorher geschwärzt (Mustererkennung, keine Garantie). Der Chat selbst wird dadurch nicht geschwärzt.
+**Nie in die Cloud:** Die Einbettungen für Gedächtnis und Dokumente (Embeddings) rechnet immer das lokale Modell `nomic-embed-text`, bei jedem Anbieter.
 
-**Mit Verlauf bzw. Erinnerungen** können außerdem an OpenAI gehen: der Hinweis zur Antwortform aus Text und Stimme, gespeicherte Neugier-Antworten und ein im Gespräch gezeigter Reflexionsbericht. Nicht an OpenAI gehen die Stimmungsvermerke („Erinnerungen einfärben“). Wochenbericht und Meilensteine entstehen ohne Sprachmodell; die Seite „Multi-Agenten“ erhält den Reflexionsbericht nicht.
+Ohne hinterlegten Key und ohne deine ausdrückliche Zustimmung geht nichts an einen Anbieter. Die Zustimmung gilt je Anbieter. Wer schon vor 1.7.9 einen OpenAI-Key hinterlegt hatte, gilt für OpenAI einmalig als zugestimmt. Der Notschalter lässt Zustimmungen und Keys stehen. Keys werden in den Einstellungen verdeckt angezeigt und stehen nie im Protokoll.
 
-**Webcam:** Soll ein Foto beschrieben werden, kann es je nach Einstellung an OpenAI gehen; die Rückfrage-Karte vor der Aufnahme sagt das.
+Jede Anfrage an einen Cloud-Anbieter wird gezählt und im Dashboard sowie im Feld „Cloud-Anfragen“ angezeigt, aufgeschlüsselt nach Anbieter; ältere Zählungen gelten als OpenAI. Die Zustimmung erteilst du in einer Kachel im Reiter LLM. Fehlt sie bei Betriebsart „Cloud“, antwortet E.L.L.A. lokal und zeigt im Chat einen festen Hinweis.
+
+**Bei Fehlern:** Meldet ein Anbieter einen Fehler (z. B. zu viele Anfragen, ein erreichtes Verbrauchslimit oder einen Ausfall), zeigt E.L.L.A. eine feste Meldung und antwortet im selben Zug mit dem lokalen Modell. Danach pausiert der Anbieter kurz. Die Antworttexte des Anbieters zeigt E.L.L.A. nicht an.
+
+**Übersetzen und Zusammenfassen:** Mit der Betriebsart **Cloud** geht der Text direkt an den gewählten Cloud-Anbieter. Mit **Auto** rechnet zuerst das lokale Modell; scheitert das und ist ein Key hinterlegt (und zugestimmt), geht der Text an den Cloud-Anbieter. Mit **Lokal (Ollama)** nie. Ist das lokale Modell wegen einer Modell-Abweichung gesperrt, gibt es keinen Ausweg über die Cloud.
+
+**Hausaufgaben-Modus:** Es gibt zu keinem Cloud-Anbieter eine Verbindung – kein Chat, keine Gedächtnis-Auswertung, keine Bildanalyse, keine Websuche über OpenAI, keine Textdienste, kein Schach, keine Multi-Agenten, keine Modellliste, keine Spracherkennung über OpenAI. Steht die Betriebsart auf **Cloud**, kann dann erstmals das lokale Spracherkennungsmodell von Hugging Face geladen werden (nicht im Offline-Modus). Nach dem Ende des Modus können Verlauf und Erinnerungen daraus mit späteren Anfragen an den Cloud-Anbieter gehen.
+
+**Merken:** Auch beim Merken bleibt **Auto** zuerst lokal. Zum Auswerten geht dein Satz nur an einen Cloud-Anbieter, wenn „Cloud“ gewählt ist oder die Antwort selbst aus der Cloud kam. Dabei werden erkannte Passwörter, Zugangsschlüssel, Konto- und Kartennummern und E-Mail-Adressen vorher geschwärzt (Mustererkennung, keine Garantie). Der Chat selbst wird dadurch nicht geschwärzt.
+
+**Mit Verlauf bzw. Erinnerungen** können außerdem an den Cloud-Anbieter gehen: der Hinweis zur Antwortform aus Text und Stimme, gespeicherte Neugier-Antworten und ein im Gespräch gezeigter Reflexionsbericht. Nicht an einen Cloud-Anbieter gehen die Stimmungsvermerke („Erinnerungen einfärben“). Wochenbericht und Meilensteine entstehen ohne Sprachmodell; die Seite „Multi-Agenten“ erhält den Reflexionsbericht nicht.
+
+**Webcam:** Soll ein Foto beschrieben werden, kann es je nach Einstellung an den gewählten Cloud-Anbieter gehen; die Rückfrage-Karte vor der Aufnahme sagt das.
+
+Alle Schutzprüfungen von E.L.L.A. (Werkzeug nicht angeboten, Überwachung, Automation, Fremdinhalt, Herkunft, Directive) laufen vor dem Versand und gelten für jeden Anbieter gleich.
 
 ---
 
@@ -100,9 +118,9 @@ Ohne hinterlegten Key gibt es keine Verbindung zu OpenAI.
 Der Schalter unter **Einstellungen → Tools → Offline-Modus** sperrt:
 
 - Websuche, Wetter, Standort und das Abrufen von Webseiten
-- alle Anfragen an OpenAI
+- alle Anfragen an Cloud-Anbieter (OpenAI, Claude, Hetzner)
 - die Browser-Steuerung
-- das Öffnen einer Internetadresse (`http://`, `https://`) mit einem Browser über „Datei öffnen“ – lokale Dateien öffnet E.L.L.A. weiterhin, auch mit Programm
+- das Öffnen einer Internetadresse (`http://`, `https://`) mit einem Browser über „Datei öffnen“ – lokale Dateien öffnet E.L.L.A. weiterhin; ab 1.7.9 mit einem Programm nur noch übliche Dokument-, Bild-, Audio- und Videodateien, deren Inhalt nicht wie eine Liste oder ein Netzverweis aussieht
 - Gmail und Google Kalender (auch das Verbinden eines Google-Kontos)
 - Plugins für Dienste im Internet
 - die Update-Prüfung und den Update-Download
@@ -111,7 +129,28 @@ Der Schalter unter **Einstellungen → Tools → Offline-Modus** sperrt:
 
 Weiter verfügbar bleiben die Funktionen im eigenen Netz (Geräte im Netzwerk, Verbindungen) und Plugins für Geräte im Heimnetz.
 
-**Nicht gesperrt** sind Befehle über das Werkzeug `run_command` (ab Werk aus). Aus dem Quelltext gelesen, nicht nachgestellt: Auch Programme mit frei gewählten Angaben sowie Tasten und Klicks (alle ab Werk aus), Musik-Wiedergabelisten mit Internet-Streams, lokale Dateien, die selbst etwas nachladen, und angeklickte Links können eine Internetadresse erreichen.
+**Ab 1.7.9 außerdem gesperrt:**
+
+- Befehle (`run_command`)
+- Tasten und Klicks (`send_keys`, `click_at`, `click_element`, `drag_drop`)
+- Programme mit Zusatzangaben starten (`launch_app` mit Argumenten)
+- „Datei öffnen“ bei Dateiarten, die ins Netz verweisen
+- Wiedergabelisten und Mediendateien mit Netzverweisen (der Inhalt wird vor der Übergabe an den Abspieler geprüft)
+
+In 1.7.8 waren diese Wege nicht gesperrt.
+
+**Google trennen:** Im Offline-Modus gibt es dabei keinen Netzaufruf, der Zugriff wird also nicht bei Google widerrufen. Die Oberfläche weist darauf hin.
+
+**Grenzen (Stand 1.7.9):**
+
+- Outlook gleicht weiter über den eigenen Server ab.
+- Programme lassen sich ohne Zusatzangaben starten; ein Browser lädt dann seine Startseite.
+- Office-, PDF- und Mediendateien können selbst Verweise ins Netz enthalten. „Datei öffnen“ ohne Programm prüft Dokumente und Bilder nicht.
+- Eine Datei kann zwischen Prüfung und Start ausgetauscht werden.
+- Eine Mediendatei, in der Listentext erst nach den Mediendaten steht, gilt als Medium.
+- Die Prüfung liest auch OneDrive-Platzhalter und Netzlaufwerke unter den Musik-Orten.
+- Eine ganze Bibliothek mit mehr als 2000 Dateien, mehr als vier Ordnerebenen oder mehr als 2 Sekunden Prüfzeit ist gesperrt; Album oder Titel gehen.
+- Die in Ordnern übersprungenen Dateiarten setzen die VLC-Voreinstellung `ignore-filetypes` voraus.
 
 ---
 
@@ -123,6 +162,6 @@ E.L.L.A. arbeitet im Kern lokal. Verbindungen nach außen gibt es nur für:
 2. die deutsche Sprachausgabe (Microsoft), außer im Offline-Modus
 3. Online-Funktionen, die du nutzt (Websuche, Wetter, Standort, Webseiten, Browser, E-Mail)
 4. Plugins, denen du zugestimmt hast
-5. OpenAI mit deinem eigenen Key
+5. Cloud-Anbieter (OpenAI, Claude, Hetzner) mit deinem eigenen Key und deiner Zustimmung
 6. Updates auf Knopfdruck
 7. einmalige Downloads der Modelle

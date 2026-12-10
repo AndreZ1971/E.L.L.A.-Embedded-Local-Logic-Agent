@@ -42,7 +42,7 @@ E.L.L.A. must not observe, track, or build profiles about the user without expli
 
 E.L.L.A. must not transmit user data, system data, or communications to external servers — except on explicit, conscious request by the user.
 
-**Architectural implementation:** All AI inference local (Ollama). OpenAI only on the user's explicit request, with full awareness that text is leaving the device.
+**Architectural implementation:** All AI inference local (Ollama). A cloud provider (OpenAI, Claude, Hetzner) only on the user's explicit request and with their consent per provider, with full awareness that text is leaving the device.
 
 ---
 
@@ -56,7 +56,7 @@ no_match                       → deny (default-deny)
 toolExecutor.execute(tool)     → call handler (only on allow)
 ```
 
-> **State of the implementation in E.L.L.A. v1.7.8:** The scheme above and the term “default-deny” (also under Prohibition III) describe the concept of the Directive. In E.L.L.A., additional checks run in the executor before the rules (tool not offered, surveillance, automation, protection from foreign content). After that: `DIRECTIVE_DENY`, then deny rules, then allow rules; **without a matching rule a tool is allowed** (`evaluateRules()` ends with `allow`). There are 120 default rules. The four prohibitions themselves are unchanged.
+> **State of the implementation in E.L.L.A. v1.7.9:** The scheme above and the term “default-deny” (also under Prohibition III) describe the concept of the Directive. In E.L.L.A., additional checks run in the executor before the rules (tool not offered, surveillance, automation, protection from foreign content). After that: `DIRECTIVE_DENY`, then deny rules, then allow rules; **without a matching rule a tool is allowed** (`evaluateRules()` ends with `allow`). There are 120 default rules. The four prohibitions themselves are unchanged.
 
 ---
 

@@ -1,6 +1,6 @@
 # E.L.L.A. — Plugins
 
-Stand: v1.7.8
+Stand: v1.7.9
 
 Mit einem Plugin bekommt E.L.L.A. eigene Tools, ohne dass Programmcode geändert wird. Ein Plugin ist **rein deklarativ**: Es beschreibt, welche feste Adresse mit welchen geprüften Werten aufgerufen wird. Es enthält keinen ausführbaren Code und kann keine Programme starten.
 
@@ -97,6 +97,8 @@ Fragt der Nutzer „Wie warm ist es im Garten?", ruft E.L.L.A. `http://station.l
 | `tools`           | ja      | 1–10 Tools                                                          |
 
 **Stichwörter entscheiden, wann E.L.L.A. die Tools des Plugins überhaupt in Betracht zieht:** nur wenn ein Stichwort oder der Plugin-Name in der Anfrage vorkommt. Wähle Wörter, die Nutzer tatsächlich sagen.
+
+Ab 1.7.9 genügt dafür auch ein einzelnes passendes Wort. Das gilt auch für bereits zugestimmte Plugins: Sie können nach dem Update bei mehr Anfragen angeboten werden. Die Auslöser stehen auf der Zustimmungsseite.
 
 Unbekannte Felder führen dazu, dass das Plugin abgelehnt wird. Das Manifest darf höchstens 64 KB groß sein.
 

@@ -8,7 +8,7 @@
 
 **A personal AI assistant for Windows — fully offline, fully yours.**
 
-[![Version](https://img.shields.io/badge/version-1.7.8-7c6af7?style=flat-square)](https://github.com/AndreZ1971/E.L.L.A.-Embedded-Local-Logic-Agent/releases)
+[![Version](https://img.shields.io/badge/version-1.7.9-7c6af7?style=flat-square)](https://github.com/AndreZ1971/E.L.L.A.-Embedded-Local-Logic-Agent/releases)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D4?style=flat-square&logo=windows)](https://ella-agent.de)
 [![License](https://img.shields.io/badge/license-Proprietary-ff6500?style=flat-square)](LICENSE)
 [![Directive](https://img.shields.io/badge/Directive-v1.0.0%20%E2%80%94%20sealed-3ecf8e?style=flat-square)](https://github.com/AndreZ1971/The-E.L.L.A.-Directive-)
@@ -113,7 +113,7 @@ Why do we state this so clearly? Because the Directive prohibits "concealment." 
 
 **👁️ Proactive Intelligence** — E.L.L.A. speaks up on her own when something matters: RAM, disk, and temperature alerts, new USB devices, suspicious network connections, comeback briefing after absence, meeting prep, and end-of-day summary. 14 approval categories, auto-mute after 5 dismissals, mute button on every notification.
 
-**🔄 In-App Update** — from 1.6.9 on, check for updates under Settings → About E.L.L.A. Only on button press, and only the changed parts are downloaded. Coming from 1.7.3, run `ELLA-Setup-1.7.8.exe` by hand and back up `%APPDATA%\ELLA` first.
+**🔄 In-App Update** — from 1.6.9 on, check for updates under Settings → About E.L.L.A. Only on button press, and only the changed parts are downloaded. Coming from 1.7.3, run `ELLA-Setup-1.7.9.exe` by hand and back up `%APPDATA%\ELLA` first.
 
 **🧩 Plugins** — give E.L.L.A. a name, keywords and an example address, and she builds the plugin herself. Only you can enable it — E.L.L.A. can create a plugin but never turn it on.
 
@@ -153,7 +153,7 @@ The installer includes everything: Node.js, MariaDB, and Ollama as portable bina
 
 | File                   | Description                |
 | ---------------------- | -------------------------- |
-| `ELLA-Setup-1.7.8.exe` | Windows installer (NSIS)   |
+| `ELLA-Setup-1.7.9.exe` | Windows installer (NSIS)   |
 | `SHA256SUMS.txt`       | Checksums for verification |
 
 ---

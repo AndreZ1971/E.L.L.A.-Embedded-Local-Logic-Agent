@@ -1,6 +1,6 @@
 # E.L.L.A. — Plugins
 
-As of v1.7.8
+As of v1.7.9
 
 A plugin gives E.L.L.A. tools of your own without changing any program code. A plugin is **purely declarative**: it describes which fixed address is called with which validated values. It contains no executable code and cannot start programs.
 
@@ -97,6 +97,8 @@ When the user asks "How warm is it in the garden?", E.L.L.A. calls `http://stati
 | `tools`           | yes      | 1–10 tools                                                          |
 
 **Keywords decide when E.L.L.A. considers the plugin's tools at all:** only when a keyword or the plugin name occurs in the request. Pick words users actually say.
+
+From 1.7.9 a single matching word is enough as well. This also applies to plugins you have already approved: after the update they may be offered for more requests. The triggers are shown on the approval page.
 
 Unknown fields cause the plugin to be rejected. The manifest may be 64 KB at most.
 

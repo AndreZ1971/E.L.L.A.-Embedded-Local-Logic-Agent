@@ -38,7 +38,7 @@ The license is personal and non-transferable.
 
 ## 4. Your data
 
-E.L.L.A. runs locally on your device. Your conversations, memory, and files are **not transmitted to external servers** — unless you explicitly enable optional online features such as OpenAI or Google.
+E.L.L.A. runs locally on your device. Your conversations, memory, and files are **not transmitted to external servers** — unless you explicitly enable optional online features such as the cloud provider you choose (OpenAI, Claude/Anthropic or Hetzner) or Google.
 
 What you tell E.L.L.A. stays on your computer.
 
