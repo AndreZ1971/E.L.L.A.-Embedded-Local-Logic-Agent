@@ -1,8 +1,8 @@
 # E.L.L.A. – Häufig gestellte Fragen (FAQ)
 
-Version 1.7.9 – Stand: 10.12.2026
+Version 1.8.0 – Stand: 17.12.2026
 
-1.7.9 bringt unter anderem Claude und Hetzner als weitere Cloud-Anbieter.
+1.8.0 bringt den Desktop-Modus (frühes Stadium, ab Werk aus); 1.7.9 hatte Claude und Hetzner als weitere Cloud-Anbieter gebracht.
 
 Jede Antwort steht für sich. Du kannst diese Datei zusammen mit der [Bedienungsanleitung](bedienungsanleitung.md) E.L.L.A. zu lesen geben – dann beantwortet sie diese Fragen direkt im Chat (siehe „Kann E.L.L.A. Fragen zu sich selbst beantworten?“).
 
@@ -668,7 +668,7 @@ Im Chat erscheint ein roter Hinweis mit der Begründung. Eine Ablehnung durch di
 
 ### E.L.L.A. sagt „Diese Funktion ist deaktiviert“. Was tun?
 
-Das Werkzeug dafür ist ausgeschaltet. Unter **Einstellungen → Tools → Erlaubte Tools** hat jedes der 124 Werkzeuge (123 feste plus „Setup laden“, das nur angeboten wird, wenn Setups angelegt sind; 110 ab Werk an, 14 aus) einen Schalter. Schalte das Werkzeug ein und klicke auf **Speichern**.
+Das Werkzeug dafür ist ausgeschaltet. Unter **Einstellungen → Tools → Erlaubte Tools** hat jedes der 125 Werkzeuge (124 feste plus „Setup laden“, das nur angeboten wird, wenn Setups angelegt sind; 110 ab Werk an, 15 aus) einen Schalter. Schalte das Werkzeug ein und klicke auf **Speichern**.
 
 ### Welche Werkzeuge sind ab Werk ausgeschaltet?
 
@@ -731,11 +731,15 @@ Unter **Einstellungen → Modus → Barrierefreiheit**:
 
 ### Wie aktualisiere ich E.L.L.A.?
 
-Öffne **Einstellungen → Über E.L.L.A.** und klicke auf **Jetzt prüfen**. Gibt es eine neue Version, klicke auf **Herunterladen** und danach auf **Neu starten und installieren**. Deine Daten und Einstellungen bleiben erhalten. Von 1.7.8 auf 1.7.9 geht auch der Installer von Hand. Kommst du von 1.7.3, lies vorher die nächste Frage.
+Öffne **Einstellungen → Über E.L.L.A.** und klicke auf **Jetzt prüfen**. Gibt es eine neue Version, klicke auf **Herunterladen** und danach auf **Neu starten und installieren**. Deine Daten und Einstellungen bleiben erhalten. Von 1.7.8 oder 1.7.9 auf 1.8.0 geht auch der Installer von Hand (`ELLA-Setup-1.8.0.exe`); der Weg von 1.7.9 ist noch nicht erprobt. Kommst du von 1.7.3, lies vorher die nächste Frage.
+
+### Was ist der Desktop-Modus?
+
+Ab 1.8.0 kann E.L.L.A. Widgets und einen lebenden Hintergrund auf deinem Windows-Desktop zeigen und du kannst eigene Gestaltungen verwenden. Er ist in einem frühen Stadium und ab Werk aus. Einschalten: **Einstellungen → Aussehen → Desktop-Modus**. Die Widgets sind nicht per Tastatur oder Bildschirmleser bedienbar. Einzelheiten stehen in der Bedienungsanleitung, Kapitel 7.
 
 ### Was muss ich beim Update von 1.7.3 beachten?
 
-Sichere vorher den Ordner `%APPDATA%\ELLA` (E.L.L.A. beendet) und führe `ELLA-Setup-1.7.9.exe` am besten **von Hand** aus. Nutzt du den Update-Knopf in 1.7.3, zeigt sich beim Update ein sichtbares Installer-Fenster (E.L.L.A. startet danach über den Haken auf der Abschlussseite), und vor dem Entfernen der alten Version wird der freie Platz geprüft. Nach einem Abbruch startest du E.L.L.A. selbst neu. Fehlt danach das Programm, führe das Setup von Hand erneut aus; deine Daten in `%APPDATA%\ELLA` bleiben. Grenze: Greift ein Virenschutz nach dem Entfernen ein, kann die alte Version trotzdem weg sein. Für den Installer von 1.7.9 ist kein Testlauf dieses Sprungs dokumentiert. Einzelheiten: Bedienungsanleitung, Kapitel 17.
+Sichere vorher den Ordner `%APPDATA%\ELLA` (E.L.L.A. beendet) und führe `ELLA-Setup-1.8.0.exe` am besten **von Hand** aus. Nutzt du den Update-Knopf in 1.7.3, zeigt sich beim Update ein sichtbares Installer-Fenster (E.L.L.A. startet danach über den Haken auf der Abschlussseite), und vor dem Entfernen der alten Version wird der freie Platz geprüft. Nach einem Abbruch startest du E.L.L.A. selbst neu. Fehlt danach das Programm, führe das Setup von Hand erneut aus; deine Daten in `%APPDATA%\ELLA` bleiben. Grenze: Greift ein Virenschutz nach dem Entfernen ein, kann die alte Version trotzdem weg sein. Für den Installer von 1.8.0 ist kein Testlauf dieses Sprungs dokumentiert. Einzelheiten: Bedienungsanleitung, Kapitel 17.
 
 ### Was passiert mit meiner Datenbank?
 
@@ -833,6 +837,6 @@ Unter **Einstellungen → Über E.L.L.A.** kopierst du die wichtigsten Angaben z
 
 ---
 
-_E.L.L.A. v1.7.9_
+_E.L.L.A. v1.8.0_
 
 _Weitere Dokumentation: [Bedienungsanleitung](bedienungsanleitung.md) – [Hardware](hardware.md) – [Netzwerkverbindungen](netzwerk.md) – [Plugins](plugins.md)_

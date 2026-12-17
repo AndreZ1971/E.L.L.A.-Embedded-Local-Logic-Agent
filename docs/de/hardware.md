@@ -1,6 +1,6 @@
 # E.L.L.A. – Hardware-Leitfaden
 
-Version 1.7.9
+Version 1.8.0
 
 Verbindlich sind die Angaben auf [ella-agent.de](https://ella-agent.de). Dieser Leitfaden erklärt sie.
 
@@ -32,7 +32,7 @@ Beim ersten Start prüft E.L.L.A. deine Hardware und schlägt ein passendes Spra
 | --------------------------------------------------------- | --------------------------------------------------------- |
 | NVIDIA-Grafikkarte ab 6 GB VRAM                           | `llama3.1:8b`                                             |
 | NVIDIA-Grafikkarte mit 4 bis 6 GB VRAM                    | `llama3.2:3b`                                             |
-| keine oder kleinere NVIDIA-Karte, ab 8 GB Arbeitsspeicher | `llama3.2:3b` – langsam; Alternative: ein Cloud-Anbieter |
+| keine oder kleinere NVIDIA-Karte, ab 8 GB Arbeitsspeicher | `llama3.2:3b` – langsam; Alternative: ein Cloud-Anbieter  |
 | keine oder kleinere NVIDIA-Karte, weniger Arbeitsspeicher | kein lokales Modell, Cloud-Anbieter mit eigenem Schlüssel |
 
 Jede andere Wahl bleibt möglich, auch „Kein lokales Modell“.
@@ -132,6 +132,6 @@ Belegt das Sprachmodell den Grafikspeicher, bleibt für Spiele wenig übrig. Bee
 
 ---
 
-_E.L.L.A. v1.7.9_
+_E.L.L.A. v1.8.0_
 
 _Weitere Dokumentation: [FAQ](faq.md) – [Netzwerkverbindungen](netzwerk.md) – [Bedienungsanleitung](bedienungsanleitung.md)_

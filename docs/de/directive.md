@@ -56,7 +56,7 @@ no_match                       → deny (Default-Deny)
 toolExecutor.execute(tool)     → Handler aufrufen (nur bei allow)
 ```
 
-> **Stand der Umsetzung in E.L.L.A. v1.7.9:** Das Schema oben und der Begriff „Default-Deny“ (auch bei Verbot III) beschreiben das Konzept der Directive. In E.L.L.A. laufen vor den Regeln zusätzliche Prüfungen im Executor (Werkzeug nicht angeboten, Überwachung, Automation, Schutz vor fremden Inhalten). Danach gilt: `DIRECTIVE_DENY`, dann Deny-Regeln, dann Allow-Regeln; **ohne passende Regel ist ein Werkzeug erlaubt** (`evaluateRules()` endet mit `allow`). Es gibt 120 Standard-Regeln. Die vier Verbote selbst sind unverändert.
+> **Stand der Umsetzung in E.L.L.A. v1.8.0:** Das Schema oben und der Begriff „Default-Deny“ (auch bei Verbot III) beschreiben das Konzept der Directive. In E.L.L.A. laufen vor den Regeln zusätzliche Prüfungen im Executor (Werkzeug nicht angeboten, Überwachung, Automation, Schutz vor fremden Inhalten). Danach gilt: `DIRECTIVE_DENY`, dann Deny-Regeln, dann Allow-Regeln; **ohne passende Regel ist ein Werkzeug erlaubt** (`evaluateRules()` endet mit `allow`). Es gibt 121 Standard-Regeln. Die vier Verbote selbst sind unverändert.
 
 ---
 

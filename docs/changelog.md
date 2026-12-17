@@ -4,6 +4,33 @@ Alle nennenswerten Änderungen je Release. Neueste Version zuerst.
 
 ---
 
+## v1.8.0 — Desktop-Modus und Plugins
+
+**Stand:** 17. Dezember 2026. Das vorige veröffentlichte Release ist 1.7.9.
+
+### Vor dem Update
+
+- Von 1.7.8 oder 1.7.9: Update-Knopf im Programm oder `ELLA-Setup-1.8.0.exe`.
+- Von 1.7.3 oder älter: E.L.L.A. beenden, `%APPDATA%\ELLA` kopieren, Installer von Hand ausführen (nicht den Update-Knopf).
+
+### Desktop-Modus (frühes Stadium, ab Werk aus)
+
+- **Widgets auf dem Windows-Desktop** — die HUD-Felder als eigene Kästen auf dem Desktop, verschiebbar, an festen Plätzen andockbar. Drei Ebenen: auf dem Desktop, normal, immer oben.
+- **Lebender Hintergrund** — E.L.L.A. als Kugel hinter deinen Desktop-Symbolen mit eigener Farbe je Zustand; dein Windows-Hintergrundbild bleibt unberührt.
+- **Hologramm-Avatar** — statt der Kugel eine Figur, die atmet, lauscht und beim Sprechen leuchtet. Die mitgelieferte oder dein eigenes Bild.
+- **Eigene Gestaltungen** — Farben, Schriften, Ecken, Leuchten und eigene Bilder. Als Paket speichern und weitergeben. Mit E.L.L.A. und einem Cloud-Anbieter erstellen lassen.
+
+### Außerdem
+
+- **Plugins:** bis zu 6.000 Zeichen Antwort gehen ans Sprachmodell; Geräte im Heimnetz funktionieren offline auch über lokale Namen.
+- **Vorlesen verbessert:** Keine verlorenen Sätze mehr, lange Texte werden nicht mehr abgeschnitten.
+- **JSON-Antworten** verschwinden nicht mehr.
+- **Cloud-Anzeige:** Bei „Cloud zuerst" zeigt das System-Feld Anbieter und Modell.
+- **Kopieren-Knöpfe** schreiben jetzt wirklich in die Zwischenablage.
+- 125 Werkzeuge, davon 110 ab Werk an.
+
+---
+
 ## v1.7.9 — Cloud-Anbieter Claude und Hetzner, Fehlersuche
 
 **Stand:** 10. Dezember 2026. Das vorige veröffentlichte Release ist 1.7.8.

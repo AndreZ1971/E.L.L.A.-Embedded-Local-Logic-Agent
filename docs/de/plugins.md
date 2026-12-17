@@ -1,6 +1,6 @@
 # E.L.L.A. — Plugins
 
-Stand: v1.7.9
+Stand: v1.8.0
 
 Mit einem Plugin bekommt E.L.L.A. eigene Tools, ohne dass Programmcode geändert wird. Ein Plugin ist **rein deklarativ**: Es beschreibt, welche feste Adresse mit welchen geprüften Werten aufgerufen wird. Es enthält keinen ausführbaren Code und kann keine Programme starten.
 
@@ -152,9 +152,9 @@ Passt ein Wert nicht zur Form, wird der Dienst gar nicht erst aufgerufen. Werte,
 ## Was E.L.L.A. zur Laufzeit tut
 
 - **Nur auf direkte Aufforderung.** Ein Plugin-Tool läuft nur als unmittelbare Reaktion auf eine Nutzernachricht, nie als Folgeschritt einer anderen Tool-Antwort.
-- **Antworten sind Information, keine Anweisung.** E.L.L.A. liest höchstens 32 KB der Antwort und behandelt sie als Daten. Seit v1.7.3 gilt eine Plugin-Antwort wie eine gelesene Webseite als fremder Inhalt: Für das laufende Gespräch (bis zu einer halben Stunde Pause) handelt E.L.L.A. nur auf deine eigene Bitte, öffnet nur Adressen, die du genannt hast, und merkt sich etwas nur nach Rückfrage.
+- **Antworten sind Information, keine Anweisung.** E.L.L.A. liest höchstens 32 KB der Antwort; ans Sprachmodell gehen davon (ab 1.8.0) höchstens 6.000 Zeichen (bei Listen die ersten Einträge). Ist die Antwort länger, wird gekürzt (Einträge oder Felder fallen weg, lange Texte in Feldern enden nach 500 Zeichen), und das Modell bekommt den Hinweis, dass nur der Anfang vorliegt. Lange Base64-Blöcke werden entfernt. E.L.L.A. behandelt die Antwort als Daten. Seit v1.7.3 gilt eine Plugin-Antwort wie eine gelesene Webseite als fremder Inhalt: Für das laufende Gespräch (bis zu einer halben Stunde Pause) handelt E.L.L.A. nur auf deine eigene Bitte, öffnet nur Adressen, die du genannt hast, und merkt sich etwas nur nach Rückfrage.
 - **Zeitlimit 10 Sekunden.**
-- **Offline-Modus:** Plugins mit Zielen im Internet sind gesperrt; Geräte im Heimnetz (IP-Adresse im privaten Bereich oder `localhost`) bleiben nutzbar.
+- **Offline-Modus:** Plugins mit Zielen im Internet sind gesperrt; Geräte im Heimnetz bleiben nutzbar (lokale Namen ab 1.8.0): private IP-Adresse, `localhost` oder ein lokaler Name (ohne Punkt oder mit Endung wie `.local`, `.lan`, `.home.arpa`), der nur auf private Adressen zeigt.
 - **Hausaufgaben-Modus:** alle Plugins gesperrt.
 - **Protokoll:** Jeder Aufruf steht wie jede andere Tool-Aktion im Tool-Protokoll. Regeln der Rule Engine gelten auch für Plugin-Tools (Tool-Name `plugin_<id>__<tool>`).
 - **Notschalter:** schaltet alle Plugins aus.

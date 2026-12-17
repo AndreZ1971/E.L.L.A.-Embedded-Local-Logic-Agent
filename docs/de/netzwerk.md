@@ -1,6 +1,6 @@
 # Wann verbindet sich E.L.L.A. mit dem Internet?
 
-Version 1.7.9 (10.12.2026).
+Version 1.8.0 (17.12.2026).
 
 **Keine Telemetrie. Kein Tracking. Kein Cloud-Zwang.**
 E.L.L.A. sendet keine Nutzungsdaten, keine Fehlerberichte und keine Auswertungen an uns oder Dritte.

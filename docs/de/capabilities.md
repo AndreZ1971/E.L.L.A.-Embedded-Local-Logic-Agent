@@ -1,6 +1,6 @@
 # E.L.L.A. -- Was kann ich für dich tun?
 
-Stand: v1.7.9 -- 124 Werkzeuge (123 feste plus „Setup laden“, das nur angeboten wird, wenn Setups angelegt sind), davon 110 ab Werk an, 14 aus; 13295 API-Tests bestanden (14 übersprungen) und 2047 Web-Tests (10.12.2026)
+Stand: v1.8.0 -- 125 Werkzeuge (124 feste plus „Setup laden“, das nur angeboten wird, wenn Setups angelegt sind), davon 110 ab Werk an, 15 aus; 14983 API-Tests bestanden (19 übersprungen) und 2478 Web-Tests (17.12.2026)
 
 E.L.L.A. ist dein lokaler KI-Assistent für Windows. Sie läuft direkt auf deinem Rechner, versteht Sprache und Text, und hilft dir bei allem -- von einfachen Fragen bis zur Steuerung deines gesamten Desktops.
 
@@ -281,6 +281,14 @@ Vier visuelle Stile -- von dezent bis technisch.
 - Alle Stile respektieren "Reduzierte Bewegung" aus den Windows-Einstellungen.
 
 > Einstellbar unter Einstellungen -> Aussehen.
+
+**Desktop-Modus (ab 1.8.0, frühes Stadium, ab Werk aus):**
+
+- Widgets aus dem HUD auf dem Windows-Desktop und ein lebender Hintergrund (Kugel oder Hologramm einer Figur).
+- Eigene Gestaltungen: Farben, Schriften, Bilder; als Paket weitergeben, per Zuruf ändern oder von einem Cloud-Anbieter entwerfen lassen.
+- Private Inhalte wie Aufgaben und E-Mails werden ab Werk zurückgehalten. Die Widgets sind nicht per Tastatur oder Bildschirmleser bedienbar. Im installierten Programm noch nicht erprobt.
+
+> Einstellbar unter Einstellungen -> Aussehen -> Desktop-Modus.
 
 ---
 

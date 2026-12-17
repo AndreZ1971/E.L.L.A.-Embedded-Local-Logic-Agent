@@ -1,8 +1,8 @@
 # E.L.L.A. – Bedienungsanleitung
 
-Version 1.7.9 – Stand: 10.12.2026
+Version 1.8.0 – Stand: 17.12.2026
 
-1.7.9 bringt unter anderem Claude und Hetzner als weitere Cloud-Anbieter. Wenn du von 1.7.3 oder älter kommst, lies vor dem Update Kapitel 17.
+1.8.0 bringt den Desktop-Modus (frühes Stadium, ab Werk aus); 1.7.9 hatte Claude und Hetzner als weitere Cloud-Anbieter gebracht. Wenn du von 1.7.3 oder älter kommst, lies vor dem Update Kapitel 17.
 
 Diese Anleitung erklärt, wie du E.L.L.A. einrichtest und benutzt. Jeder Abschnitt steht für sich – du kannst an jeder Stelle einsteigen.
 
@@ -371,7 +371,348 @@ In Aura hängen dieselben Felder als Zettel an einer Pinnwand. Zusätzlich gibt 
 
 Beides schaltest du unter **Einstellungen → Aussehen** ein und aus.
 
+### Desktop-Modus (ab 1.8.0)
+
+Der Desktop-Modus ist in einem frühen Stadium und kann sich noch ändern. Im installierten Programm, in der Store-Fassung und nach dem Update von 1.7.9 ist er noch nicht erprobt.
+
+Der Desktop-Modus zeigt Widgets aus dem HUD direkt auf deinem Windows-Desktop, unabhängig davon, welches Erscheinungsbild du in E.L.L.A. gewählt hast. Er ist ab Werk aus. Neben den Widgets gehen Klicks hindurch auf das, was darunter liegt. Ohne aktive Lizenz, ohne abgeschlossene Einrichtung oder ohne Datenbank erscheinen keine Widgets, auch keine Meldung dazu.
+
+_[Screenshot folgt: Windows-Desktop mit Widgets im Desktop-Modus]_
+
+**Einschalten.** Öffne **Einstellungen → Aussehen**, Abschnitt **Desktop-Modus**, und wähle **An**. Änderungen wirken nach wenigen Sekunden. Mit **Aus** schaltest du wieder ab.
+
+**Ausführung.** Die Desktop-Widgets erscheinen in der Ausführung **HUD**; **Aura** folgt und lässt sich noch nicht wählen.
+
+**Widgets wählen.** Unter **Widget anzeigen** klickst du jedes Widget an, das du sehen willst; ein zweiter Klick wählt es ab. Zur Wahl stehen die HUD-Felder außer **Fine-Tuning**. Ab Werk gewählt sind **Uhr & Zeit**, **System**, **Routinen** und **Directive**. Ohne ausgewähltes Widget zeigt der Desktop-Modus nichts, außer du hast den lebenden Hintergrund eingeschaltet (siehe unten).
+
+Jedes gewählte Widget fragt seine Daten laufend ab, auch mit **Nur Anzahl**; für das E-Mail-Widget wird dabei Outlook bzw. Thunderbird gelesen. Sind die Widgets ausgeblendet, werden keine Daten abgefragt.
+
+**Ebenen.** Für jedes ausgewählte Widget steht darunter eine Zeile, in der du die Ebene wählst:
+
+| Ebene               | Verhalten                                                                                                               |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| **Auf dem Desktop** | Liegt hinter allen Fenstern. Das ist die Vorgabe.                                                                       |
+| **Normal**          | Verhält sich wie ein Fenster: Andere Programme können es verdecken. Fasst du es am oberen Griff an, kommt es nach vorn. |
+| **Immer oben**      | Bleibt über den anderen Fenstern.                                                                                       |
+
+**Vollbild-Pause.** Meldet Windows Vollbild, ein Spiel oder eine Präsentation, weichen die Widgets auf **Immer oben** auf allen Monitoren. Sonst weichen sie nur auf dem Monitor, den das gerade aktive Fenster ganz abdeckt. Wechselst du in ein anderes Fenster, können sie wieder erscheinen. Ein normal maximiertes Fenster zählt nicht.
+
+**Private Inhalte.** Ab Werk hält E.L.L.A. private Inhalte zurück. In der Zeile dieser Widgets ist dafür eine Schaltfläche aktiv:
+
+| Schaltfläche           | Widgets                                           | Zurückgehalten wird                       |
+| ---------------------- | ------------------------------------------------- | ----------------------------------------- |
+| **Nur Anzahl**         | Aufgaben, E-Mails, Gedächtnis, Netzwerk, Hinweise | die Einträge selbst; du siehst nur Zahlen |
+| **Ohne Programmnamen** | Monitore                                          | Programmnamen und Monitornamen            |
+| **Ohne Texte**         | Uhr & Zeit                                        | Texte von Weckern und Erinnerungen        |
+| **Ohne Titel**         | Musik                                             | Titel, Interpret und Album                |
+
+Willst du die Inhalte sehen, schalte die Schaltfläche mit einem Klick aus. Die übrigen Widgets haben keine solche Schaltfläche. Nicht zurückgehalten werden die Namen deiner Routinen, die Weck- und Erinnerungszeiten und die Angaben im **Selbstbild**.
+
+**Achtung:** Sichtbare Widgets sind auf jeder Ebene in Bildschirmfreigaben und Screenshots zu sehen. Sie können auch in Screenshots enthalten sein, die E.L.L.A. selbst für dich macht und gegebenenfalls an den Cloud-Anbieter schickt. Freigegebene private Inhalte auf **Immer oben** liegen dabei über allem anderen. Eine Bildschirmfreigabe ohne Vollbild erkennt E.L.L.A. nicht. Blende die Widgets vorher mit `Strg+Alt+H` aus.
+
+**Bedienen.** Auf den Widgets kannst du:
+
+- eine Routine starten. Das braucht zwei Klicks: Der erste zeigt **Starten?** (4 Sekunden lang), der zweite startet. Ein Doppelklick reicht nicht. Eine laufende Routine brichst du mit einem Klick ab. Tragen zwei Setups denselben Namen, lässt sich keines davon vom Desktop starten.
+- die Musik steuern und die Lautstärke ändern, auch mit **Ohne Titel**.
+- Aufgaben abhaken und Hinweise stummschalten, aber nur, wenn du bei diesen Widgets **Nur Anzahl** abgewählt hast.
+
+**Verschieben und Andocken.** Ziehe ein Widget am Griff an seinem oberen Rand, auch auf einen anderen Monitor. Mit **Widgets an festen Plätzen andocken** (ab Werk an) rastet es in der Nähe eines festen Platzes ein; es gibt drei links und drei rechts. Hältst du beim Loslassen die Umschalttaste, bleibt es genau dort, wo du es ablegst. Die Positionen merkt sich E.L.L.A. je Monitor-Anordnung. **Positionen zurücksetzen** verwirft sie nach Rückfrage; Auswahl und Ebenen bleiben. Widgets an festen Plätzen stapeln sich nach ihrer tatsächlichen Höhe; passt eine Spalte unten nicht mehr, rücken die oberen nach oben. Ziehst du ein Widget auf den Platz eines ausgeschalteten, wird dessen gemerkter Platz verworfen.
+
+**Ausblenden.** `Strg+Alt+H` blendet alle Widgets aus und wieder ein. Dasselbe geht im Menü des E.L.L.A.-Symbols im Infobereich mit **Desktop-Widgets ausblenden**. Nach einem Neustart sind die Widgets wieder sichtbar. Ist das Kürzel schon belegt, sagt E.L.L.A. es dir und belegt kein anderes. Gib es frei und schalte den Desktop-Modus aus und wieder ein.
+
+**Mikrofon-Zeichen.** Solange das Mikrofon offen ist, zeigen die Widget-Fenster das Zeichen **Mikrofon an**, auch bei ausgeblendeten Widgets. Ohne gewählte Widgets gibt es kein Zeichen auf dem Desktop, und der lebende Hintergrund zeigt keines. Andere Fenster oder ein Vollbild können das Zeichen verdecken. Verlässlich ist der rote Punkt am Symbol im Infobereich (Kapitel 6).
+
+**Ruhige Darstellung.** Im Hausaufgaben-Modus, im Blind-Modus und mit der Windows-Einstellung „Bewegung reduzieren“ werden die Widgets ohne Bewegung dargestellt.
+
+**Hausaufgaben-Modus.** Private Inhalte bleiben zurückgehalten und lassen sich nicht freigeben. Alles andere in diesem Abschnitt lässt sich weiter einstellen.
+
+**Notschalter.** Er (nur außerhalb des Hausaufgaben-Modus) schaltet den Desktop-Modus aus und setzt seine Einstellungen zurück. Gespeicherte Positionen bleiben.
+
+**Wenn etwas nicht geht.** Steht auf dem Desktop **Keine Verbindung zu E.L.L.A.**, antwortet E.L.L.A. im Hintergrund gerade nicht. Fallen die Widgets mehrfach aus, bleiben sie zu; schalte den Desktop-Modus dann aus und wieder ein.
+
+**Grenzen:**
+
+- Die Widgets sind für das installierte E.L.L.A.-Programm gedacht. Installierte Fassung und Store-Fassung sind noch nicht geprüft.
+- Die Widgets auf dem Desktop lassen sich nicht mit Tastatur oder Bildschirmleser bedienen.
+- Jede zusätzlich benutzte Ebene (**Normal**, **Immer oben**) braucht mehr Arbeitsspeicher: gemessen bei zwei Monitoren rund 110 MB privater Speicher je Ebene.
+- Eine Bildschirmfreigabe ohne Vollbild wird nicht erkannt.
+
+#### Lebender Hintergrund
+
+Der lebende Hintergrund zeigt E.L.L.A. als Kugel hinter deinen Desktop-Symbolen. Er läuft auch ohne Widgets und lässt dein Windows-Hintergrundbild unberührt. Du schaltest ihn unter **Einstellungen → Aussehen → Desktop-Modus** im Abschnitt **Lebender Hintergrund** ein.
+
+_[Screenshot folgt: Kugel als lebender Hintergrund hinter den Desktop-Symbolen]_
+
+**Zustände.** Die Kugel zeigt, ob E.L.L.A. bereit ist, zuhört, nachdenkt oder spricht; jeder Zustand hat eine eigene Farbe. Im Zustand bereit zeichnet sie 15 Bilder pro Sekunde, sonst 30.
+
+**Monitor.** Wähle **Hauptmonitor** (Vorgabe), **Alle Monitore** oder einen einzelnen Monitor. Ob dort die Kugel oder der **Holo-Avatar** zu sehen ist, wählst du unter **Gestaltung** (siehe unten).
+
+**Wann der Hintergrund ruht.** Zeichnen kostet Strom und Rechenzeit, die du gerade nicht brauchst. Deshalb steht der Hintergrund still (kein Zeichnen), solange
+
+- auf diesem Monitor ein Vollbild- oder maximiertes Fenster liegt (andere Monitore laufen weiter),
+- der Bildschirm gesperrt ist,
+- der Rechner im Ruhezustand ist,
+- der Bildschirm ausgeschaltet ist,
+- der Akku unter 20 % liegt und kein Netz angeschlossen ist, oder der Energiesparmodus an ist. Dann zeigt er ein Standbild; ab 25 % oder am Netz läuft er wieder.
+
+Den aktuellen Grund zeigt dir derselbe Abschnitt als Text. Kann E.L.L.A. einen Grund auf deinem Rechner nicht erkennen, steht auch das dort; der Hintergrund ruht dann in diesem Fall nicht.
+
+**Wenn etwas nicht geht.** Lässt sich der Hintergrund nicht einhängen, meldet das der Abschnitt; die Widgets laufen weiter. Startet Windows den Explorer neu, hängt sich der Hintergrund neu ein. Gelingt das mehrfach nicht, beendet er sich; schalte ihn dann aus und wieder ein.
+
+**Lively und ähnliche Programme.** Läuft schon ein Hintergrund-Programm wie Lively, kann die Kugel über dessen Hintergrund liegen und ihn teilweise verdecken. Wie sich beide ordnen, ist nicht geprüft. Schalte im Zweifel eines der beiden aus.
+
+**Arbeitsspeicher.** Gemessen auf einem Rechner (ein Lauf, zwei Monitore): ein Hintergrund-Fenster braucht rund 100 MB privaten Speicher, ein zweites weitere rund 125 MB.
+
+#### Desktop-Aussehen
+
+Das Desktop-Aussehen legt fest, wie die Kugel und die Widgets auf dem Desktop aussehen. Es gilt nur für den Desktop-Modus; das Aussehen im Programmfenster bleibt, wie es ist. Das mitgelieferte **HUD** ist fest eingebaut und lässt sich nicht ändern. Eigene Gestaltungen sind Kopien davon.
+
+**Ändern.** Öffne **Einstellungen → Aussehen → Desktop-Modus**, Abschnitt **Gestaltung**. Klicke auf **Anpassen (legt eine Kopie an)** und ändere Akzentfarbe, **Lage der Kugel**, Zustandstext, flüssige Darstellung oder Darstellung (Kugel oder Holo-Avatar). Jede Änderung läuft sofort als Vorschau auf dem Desktop und endet nach 60 Sekunden von selbst. Gespeichert wird erst mit **Übernehmen**; **Änderungen verwerfen** nimmt sie zurück. **Zurück zu HUD** wählt wieder das mitgelieferte Aussehen. **Gestaltung löschen** entfernt die Kopie, danach gilt das HUD. Liegen in ihrem Ordner noch andere Dateien, bleibt der Ordner, und E.L.L.A. sagt es. Alle übrigen Werte (Farben, Schriften, Ecken, eigene Schriftdateien, Plätze) änderst du in der Datei oder, teilweise, per Zuruf.
+
+**Umbenennen.** Unter jeder eigenen Gestaltung steht **Umbenennen** (nie beim HUD). Es ändert nur den angezeigten Namen; Ordner, Bilder, Auswahl und ungespeicherte Änderungen bleiben. Erlaubt sind 1 bis 40 Zeichen: Buchstaben (auch Ä, Ö, Ü und ß, keine anderen Akzente), Ziffern, einzelne Leerzeichen, `-` und `_`. Ordnernamen bleiben ohne Umlaute. Im Hausaufgaben-Modus ist der Knopf gesperrt. Eine Kopie einer selbst benannten Gestaltung heißt nach diesem Namen mit dem Zusatz „Kopie“, zum Beispiel „Mein Büro Kopie“.
+
+**Ablageort.** Jede Gestaltung ist ein Ordner mit einer Datei `design.json` unter `%APPDATA%\ELLA\desktop-designs\<Name>\design.json`. In der Store-Fassung liegt der Datenordner woanders (meist unter `%LOCALAPPDATA%\Packages\<Paket>\LocalCache\Roaming\ELLA`); **Ordner öffnen** im Abschnitt Gestaltung öffnet immer den richtigen. Der Ordnername besteht aus Kleinbuchstaben a–z, Ziffern, `-`, `_` und Leerzeichen innen, höchstens 32 Zeichen. `hud` und von Windows reservierte Namen wie `nul` oder `com1` zählen nicht. Nach einer Änderung von Hand klickst du auf **Neu laden**. Liegt `%APPDATA%` auf einem Netzlaufwerk (UNC-Pfad), liest E.L.L.A. keine Gestaltungen; es gilt dann das HUD.
+
+**Aufbau der Datei.** `design.json` ist ein einfaches JSON-Objekt in UTF-8, höchstens 8 KB, ohne verschachtelte Objekte, Listen oder Kommentare. Pflicht ist nur `name`; was fehlt, kommt aus dem HUD. `null` ist nirgends erlaubt: Lass das Feld weg. Zahlen sind ganze Zahlen ohne Anführungszeichen. Ein unbekanntes oder doppeltes Feld, ein falscher Typ oder ein nicht erlaubter Wert lehnt die ganze Datei ab.
+
+| Feld                  | Bedeutung                                   | Erlaubte Werte                                                                                    | Ohne das Feld         |
+| --------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------- | --------------------- |
+| `name`                | Anzeigename                                 | a–z, A–Z, ÄÖÜäöüß (keine anderen Akzente), Ziffern, einzelne Leerzeichen, `-`, `_`; höchstens 40 Zeichen | (Pflicht)             |
+| `basis`               | worauf die Gestaltung aufbaut               | `"hud"`                                                                                           | `"hud"`               |
+| `darstellung`         | Kugel oder Avatar                           | `"kugel"` oder `"holo"`                                                                           | `"kugel"`             |
+| `akzent`              | Ruhefarbe der Kugel                         | `#rrggbb`                                                                                         | aus den Einstellungen |
+| `position`            | Lage der Kugel                              | `"links"`, `"mitte"`, `"rechts"`                                                                  | `"mitte"`             |
+| `zustandstext`        | Text Bereit, Denkt, Spricht unter der Kugel | `true` oder `false`                                                                               | `true`                |
+| `fluessig`            | mehr Bilder pro Sekunde                     | `true` oder `false`                                                                               | `false`               |
+| `farbe_flaeche`       | Fläche der Widgets                          | `#rrggbb`, dunkel                                                                                 | HUD                   |
+| `farbe_rahmen`        | Rahmen der Widgets                          | `#rrggbb`                                                                                         | HUD                   |
+| `farbe_text`          | Schrift der Widgets                         | `#rrggbb`                                                                                         | HUD                   |
+| `farbe_text_leise`    | Nebentexte der Widgets                      | `#rrggbb`                                                                                         | HUD                   |
+| `farbe_hintergrund`   | Grundfarbe des lebenden Hintergrunds        | `#rrggbb`, dunkel                                                                                 | HUD                   |
+| `schrift_titel`       | Titelschrift                                | siehe **Schriften**                                                                               | HUD                   |
+| `schrift_text`        | Textschrift                                 | siehe **Schriften**                                                                               | HUD                   |
+| `ecken`               | Form der Widget-Ecken                       | `"schraeg"`, `"eckig"`, `"rund"`                                                                  | HUD                   |
+| `rahmen_staerke`      | Dicke des Rahmens                           | 1 bis 4                                                                                           | HUD                   |
+| `leuchten`            | Stärke des Leuchtens, 0 ist aus             | 0 bis 20                                                                                          | HUD                   |
+| `schrift_titel_datei` | eigene Titelschrift                         | Dateiname `.woff2`                                                                                | keine                 |
+| `schrift_text_datei`  | eigene Textschrift                          | Dateiname `.woff2`                                                                                | keine                 |
+| `bild_hintergrund`    | eigenes Bild für den lebenden Hintergrund   | Dateiname `.png` oder `.webp`                                                                     | keines                |
+| `bild_vordergrund`    | eigenes Bild vor der Kugel oder Figur       | Dateiname `.png` oder `.webp`                                                                     | keines                |
+| `bild_figur`          | eigene Figur des Holo-Avatars               | Dateiname `.png` oder `.webp`                                                                     | keine                 |
+| `rahmen_bild`         | eigenes Bild als Widget-Rahmen              | Dateiname `.png` oder `.webp`                                                                     | keines                |
+| `rahmen_schnitt`      | Breite des Randstreifens im Rahmenbild      | 1 bis 128 (Bildpixel)                                                                             | 32                    |
+| `rahmen_breite`       | Breite des Bildrahmens am Widget            | 4 bis 32 (Pixel)                                                                                  | 12                    |
+| `widget_form`         | Form der Widget-Fläche (`"weich"`: ohne Rahmen und Schräge, der Rand läuft aus, die Fläche deckt unter dem Text zu 85 %, ein Rahmenbild wird nicht gezeigt) | `"kasten"`, `"weich"` | `"kasten"` |
+| `schleier`            | Stärke der Abdunklung über dem Hintergrundbild; unter 66 liegt ein fester dunkler Kreis hinter Kugel und Figur | ganze Zahl 30 bis 66 (Prozent) | 66 |
+| `platz_l0`            | Platz links oben                            | Widget-Kennung                                                                                    | keine Vorgabe         |
+| `platz_l1`            | Platz links Mitte                           | Widget-Kennung                                                                                    | keine Vorgabe         |
+| `platz_l2`            | Platz links unten                           | Widget-Kennung                                                                                    | keine Vorgabe         |
+| `platz_r0`            | Platz rechts oben                           | Widget-Kennung                                                                                    | keine Vorgabe         |
+| `platz_r1`            | Platz rechts Mitte                          | Widget-Kennung                                                                                    | keine Vorgabe         |
+| `platz_r2`            | Platz rechts unten                          | Widget-Kennung                                                                                    | keine Vorgabe         |
+
+**Schriften.** `schrift_titel` und `schrift_text` nehmen: `"system"` (Systemschrift), `"chakra"` (Chakra Petch, technisch), `"jetbrains"` (JetBrains Mono, gleich breite Zeichen), `"fraunces"` (Fraunces, mit Serifen), `"hanken"` (Hanken Grotesk, schlicht), `"caveat"` (Caveat, Handschrift), `"nunito"` (Nunito, rundlich). Eine eigene Schriftdatei geht vor.
+
+**Widget-Kennungen** für die Plätze, jede höchstens einmal je Datei:
+
+| Kennung     | Widget     | Kennung     | Widget         |
+| ----------- | ---------- | ----------- | -------------- |
+| `system`    | System     | `music`     | Musik          |
+| `monitors`  | Monitore   | `memory`    | Gedächtnis     |
+| `routines`  | Routinen   | `cloud`     | Cloud-Anfragen |
+| `directive` | Directive  | `network`   | Netzwerk       |
+| `clock`     | Uhr & Zeit | `proactive` | Hinweise       |
+| `tasks`     | Aufgaben   | `selfview`  | Selbstbild     |
+| `mails`     | E-Mails    |             |                |
+
+**Hintergrund und Rahmen wählen.** Im Abschnitt **Gestaltung** wählst du mit **Hintergrund wählen**, **Vordergrund wählen** und **Rahmen der Kästen wählen** ein Bild (PNG oder WebP) von deinem Rechner; **Entfernen** nimmt es wieder heraus. E.L.L.A. legt eine Kopie in den Ordner der Gestaltung, deine Datei bleibt unberührt. Der Rahmen liegt um jeden einzelnen Kasten, nicht um den Bildschirm; über dem Hintergrundbild liegt eine Abdunklung. Der Vordergrund (PNG oder WebP mit durchsichtigen Stellen, gedacht für 16:9) wird auf die ganze Fläche gestreckt, liegt über Hintergrund und Abdunklung und hinter der Figur und der Zustandsanzeige; Bild und Vordergrund siehst du nur beim lebenden Hintergrund. Beim mitgelieferten HUD entsteht zuerst eine Kopie, die gleich ausgewählt wird. Ein ersetztes oder entferntes Bild löscht E.L.L.A. aus dem Ordner der Gestaltung, auch eines, das du dort von Hand eingetragen hast, sofern kein anderes Feld es noch nennt. Ein neuer Rahmen beginnt mit den Vorgaben für `rahmen_schnitt` und `rahmen_breite`. Mit ungespeicherten Änderungen und im Hausaufgaben-Modus sind die Knöpfe gesperrt. Die Grenzen stehen in der Tabelle unten; alle Dateien einer Gestaltung zusammen dürfen höchstens 16 MB groß sein. **Zu große Bilder werden beim Auswählen verkleinert** (bei Hintergrund, Vordergrund, Rahmen und beim Bild der Figur). Passt das Bild schon, bleibt es unverändert. Sonst macht E.L.L.A. es nur so klein wie nötig und legt das Ergebnis als WebP ab; durchsichtige Stellen bleiben erhalten, sonst wird abgelehnt. Nach der Auswahl steht ein Satz mit den Zahlen, etwa „Bild war zu groß und wurde verkleinert (6,9 MB, 2048 px → 31 KB, 512 px). Die Originaldatei ist unverändert.“ Deine ausgewählte Datei wird nie verändert. Die Quelle darf höchstens 40 MB, 8192 Pixel je Seite und 50 Megapixel haben; sonst erscheint „Die Datei ist zu groß, um sie zu verkleinern“. Das gilt nur für die Auswahl, nicht für Dateien, die du von Hand in den Ordner der Gestaltung kopierst: dort gelten die Grenzen der Tabelle unten. Dauert das Verkleinern länger als 10 Sekunden, wird es abgebrochen und nichts geändert. Beim Hintergrundbild ist auch JPEG erlaubt (`.jpg`, `.jpeg`): Es wird beim Auswählen in WebP umgewandelt, gespeichert wird nie ein JPEG; Vordergrund, Rahmen und Figur nehmen kein JPEG an, ebenso keine von Hand kopierten JPEG-Dateien. Eine in den Bilddaten gespeicherte Drehung wird nicht beachtet. Diese Knöpfe sind am Entwicklungsrechner am Bildschirm geprüft, im installierten Programm noch nicht; die JPEG-Annahme ist am Entwicklungsrechner geprüft.
+
+**Form der Widgets und Schleier.** Unter den Bildern im Abschnitt **Gestaltung** stellst du **Kasten** oder **Weich** ein und regelst den **Schleier** (30 bis 66 Prozent; 66 ist der Wert des HUD). Der Regler schreibt erst, wenn du ihn loslässt (oder die Taste loslässt). Der Schleier wirkt nur mit einem Hintergrundbild; bei **Weich** wird ein Rahmenbild nicht gezeigt. Beim mitgelieferten HUD entsteht zuerst eine Kopie, die gleich ausgewählt wird. Reicht bei **Weich** der Kontrast mit den Farben der Gestaltung nicht, bleibt alles wie es war. Mit ungespeicherten Änderungen und im Hausaufgaben-Modus sind die Bedienelemente gesperrt. Am Entwicklungsrechner am Bildschirm geprüft (Form „Weich“ mit Schleier 45), im installierten Programm noch nicht.
+
+**Eigene Dateien.** Bilder und Schriften liegen direkt im Ordner der Gestaltung, ohne Unterordner. Die Datei nennt nur den Namen, nie einen Pfad: Kleinbuchstaben a–z, Ziffern, `-`, `_`, Leerzeichen innen, höchstens 32 Zeichen, dann die Endung in Kleinbuchstaben (`rahmen.png`, nicht `Rahmen.PNG`). Geprüft wird der Inhalt, nicht nur die Endung.
+
+| Datei           | Format                        | Grenzen                                   |
+| --------------- | ----------------------------- | ----------------------------------------- |
+| Hintergrundbild | PNG oder WebP, ohne Animation | höchstens 6 MB, 4096 Pixel je Seite       |
+| Vordergrundbild | PNG oder WebP, ohne Animation | höchstens 2,5 MB, 4096 Pixel je Seite     |
+| Rahmenbild      | PNG oder WebP, ohne Animation | höchstens 512 KB, 1024 Pixel je Seite     |
+| Figur           | PNG oder WebP, ohne Animation | höchstens 6 MB, 4096 Pixel (12 Millionen), ab 256 hoch   |
+| Schrift         | WOFF2                         | höchstens 512 KB (entpackt 8 MB) je Datei |
+
+Fehlt eine genannte Datei oder besteht sie die Prüfung nicht, gilt für die ganze Gestaltung das HUD. Vom Rahmenbild wird nur der Rand gezeigt: `rahmen_schnitt` sagt, wie viele Bildpixel an jeder Seite der Rand sind, die Mitte bleibt die Widget-Fläche. Das Hintergrundbild füllt den lebenden Hintergrund und wird fest abgedunkelt, damit die Zustandsschrift lesbar bleibt. `bild_vordergrund` (gestreckt, hinter Figur und Zustandsanzeige) fällt weg, wenn jemand per Zuruf die Hintergrundfarbe ändert, wie `bild_hintergrund`. `bild_hintergrund`, `bild_vordergrund` und `farbe_hintergrund` siehst du nur mit eingeschaltetem lebendem Hintergrund.
+
+**Eigene Figur je Gestaltung.** Ist eine eigene Gestaltung gewählt, legst du unter **Figur dieser Gestaltung** mit **Figur für diese Gestaltung wählen** eine Figur für den Holo-Avatar fest; **Eigene Figur entfernen** nimmt sie wieder heraus (in der Datei: `bild_figur`). Ohne eigene Figur gilt wie beim HUD das gemeinsame **Bild der Figur** oder die Standardfigur. **Anpassen** und Kopien nehmen die eigene Figur mit.
+
+**Gestaltung als Paket weitergeben.** Unter jeder eigenen Gestaltung steht **Als Paket speichern**. Das ergibt eine ZIP-Datei mit `paket.json` (Versionsnummer des Pakets), `design.json` und genau den Dateien, die darin genannt sind; anderes aus dem Ordner kommt nicht mit. Nutzt die Gestaltung den Holo-Avatar mit deinem gemeinsamen Bild, fragt E.L.L.A., ob es mit ins Paket soll (ohne Haken: nein). Gib nur Bilder weiter, die von dir stammen oder die du weitergeben darfst. Bilddateien können Angaben enthalten, zum Beispiel den Aufnahmeort; E.L.L.A. entfernt sie nicht.
+
+**Paket laden** öffnet einen Dateidialog. Es entsteht immer eine neue Gestaltung (höchstens 20), nichts wird überschrieben; angewendet wird sie erst, wenn du sie auswählst. Vor dem Schreiben wird das ganze Paket geprüft: höchstens 20 MB, keine Unterordner, keine Verschlüsselung, keine fremden oder doppelten Dateien, und dieselben Prüfungen wie für den Ordner einer Gestaltung. Bei einem Verstoß wird nichts angelegt. Willst du ein Paket ändern, lade es mit **Paket laden**, ändere die Dateien im Ordner der Gestaltung und speichere es neu mit **Als Paket speichern**. Packst du selbst: ZIP-Dateien aus dem Explorer oder aus `Compress-Archive` werden angenommen, wenn du die Dateien selbst markierst; ein gepackter ganzer Ordner wird abgelehnt, ebenso ZIP-Dateien von 7-Zip oder `tar`. Ein Paket aus einer neueren Version von E.L.L.A. nennt das als Grund. Im Hausaufgaben-Modus sind Speichern und Laden gesperrt; per Chat geht beides nicht.
+
+**Farben und Kontrast.** Damit alles lesbar bleibt, lehnt E.L.L.A. zu schwache Farben ab. Der Kontrast ist die übliche Zahl von 1:1 (gleich) bis 21:1 (Schwarz auf Weiß).
+
+- `akzent` muss sich vom dunklen Grund der Kugel mit mindestens 3:1 abheben. `#101820` ist zum Beispiel zu dunkel.
+- `farbe_flaeche` und `farbe_hintergrund` müssen dunkel sein. Ein Grau bis etwa `#595959` geht, helleres nicht.
+- Schrift und Nebentexte brauchen auf der Widget-Fläche mindestens 4,5:1. Die Fläche ist leicht durchsichtig; gerechnet wird mit dem ungünstigsten Fall, einem weißen Desktop dahinter.
+- Akzentfarbe und, bei eigener Fläche, die festen Warnfarben (Rot, Bernstein, Grün, Violett) brauchen auf der Fläche mindestens 3:1. Bei eigenem Hintergrund gilt 3:1 dort für den Akzent und die Farben der Zustände.
+- Ohne `akzent` werden die drei Akzentfarben der Einstellungen geprüft.
+- Geprüft wird zusammen mit den HUD-Werten, die du nicht änderst. `farbe_rahmen` darf jede Farbe sein.
+
+Ein kurzes Beispiel für `design.json`, etwa im Ordner `violett-links`:
+
+```json
+{
+  "name": "Violett links",
+  "basis": "hud",
+  "darstellung": "kugel",
+  "akzent": "#a78bfa",
+  "position": "links",
+  "zustandstext": true,
+  "fluessig": false
+}
+```
+
+Ein Beispiel mit Farben, Schriften, Form und Anordnung. Es braucht keine weiteren Dateien:
+
+```json
+{
+  "name": "Altes Messing",
+  "basis": "hud",
+  "darstellung": "kugel",
+  "akzent": "#f59e0b",
+  "position": "mitte",
+  "zustandstext": true,
+  "fluessig": false,
+  "farbe_flaeche": "#1e140d",
+  "farbe_rahmen": "#b0793f",
+  "farbe_text": "#f6e7cf",
+  "farbe_text_leise": "#cfb695",
+  "farbe_hintergrund": "#120c08",
+  "schrift_titel": "fraunces",
+  "schrift_text": "hanken",
+  "ecken": "eckig",
+  "rahmen_staerke": 2,
+  "leuchten": 8,
+  "platz_l0": "clock",
+  "platz_l1": "system",
+  "platz_l2": "tasks",
+  "platz_r0": "music",
+  "platz_r1": "routines",
+  "platz_r2": "directive"
+}
+```
+
+Ein Beispiel mit eigenen Dateien. **Die sechs Dateien sind nicht dabei:** Lege sie selbst unter genau diesen Namen in den Ordner der Gestaltung, sonst gilt das HUD.
+
+```json
+{
+  "name": "Mit eigenen Dateien",
+  "bild_hintergrund": "hintergrund.png",
+  "bild_vordergrund": "vordergrund.png",
+  "bild_figur": "figur.png",
+  "rahmen_bild": "rahmen.png",
+  "rahmen_schnitt": 32,
+  "rahmen_breite": 12,
+  "schrift_titel_datei": "titel.woff2",
+  "schrift_text_datei": "text.woff2"
+}
+```
+
+**Was fest bleibt.** Die Farben der Zustände (zuhören, nachdenken, sprechen) sind fest; nur die Ruhefarbe folgt dem Akzent. Schaltest du **Zustandstext** aus, verschwinden Bereit, Denkt und Spricht, aber „Hört zu“ bleibt immer sichtbar. Pausen des Hintergrunds (zum Beispiel bei Vollbild oder Akkusparen) gehen vor **Flüssig**.
+
+**Holo-Avatar.** Statt der Kugel zeigt der lebende Hintergrund eine Figur als Hologramm; Standard bleibt die Kugel. Wähle im Abschnitt **Gestaltung** die Karte **Holo-Avatar**; die Vorschau läuft sofort. Klicke dann auf **Übernehmen** (beim mitgelieferten HUD legst du zuerst eine Kopie an). Zu sehen ist er nur mit eingeschaltetem lebendem Hintergrund. Bereit atmet die Figur leicht, beim Zuhören läuft eine Welle am Sockel, beim Nachdenken eine Abtastlinie von unten nach oben, beim Sprechen pulsiert das Licht mit Ringen. Das Pulsieren ist nicht im Takt zur Stimme, der Mund bewegt sich nicht. Akzentfarbe, Lage, Zustandstext und die Pausen des Hintergrunds gelten wie bei der Kugel. Das Werkzeug **Desktop-Aussehen** kann ihn auch auf Zuruf vorschlagen („Zeig dich als Hologramm“).
+
+_[Screenshot folgt: Holo-Avatar auf dem Desktop]_
+
+_[Screenshot folgt: Einstellungen, Abschnitt Gestaltung mit der Karte Holo-Avatar]_
+
+**Wann er wählbar ist.** E.L.L.A. misst den Grafikspeicher neben dem geladenen Sprachmodell und zeigt das Ergebnis unter der Karte:
+
+| Befund                                             | Wählbar                                   |
+| -------------------------------------------------- | ----------------------------------------- |
+| Mindestens 1 GB Grafikspeicher frei                | ja                                        |
+| Gerade kein Sprachmodell geladen                   | ja („noch nicht prüfbar“)                 |
+| Keine NVIDIA-Grafikkarte                           | ja („Leistung nicht prüfbar“)             |
+| Modell passt nicht vollständig auf die Grafikkarte | nein (ein kleineres Modell schafft Platz) |
+| Weniger als 1 GB frei                              | nein                                      |
+| Grafikspeicher gerade nicht messbar                | nein                                      |
+
+**Rückfall.** Wird der Platz knapp, während das Hologramm läuft (zum Beispiel durch ein Spiel oder ein größeres Modell), zeigt der Hintergrund nach rund 30 bis 60 Sekunden wieder die Kugel und meldet das im Infobereich. Ist wieder genug frei (ab rund 1,5 GB), kehrt das Hologramm nach einigen Minuten zurück. Bleibt es trotzdem bei der Kugel, schalte den lebenden Hintergrund aus und wieder ein; dann wird neu geprüft. Zeichnet die Grafikkarte das Hologramm nicht (Fehler), bleibt es für dieses Bild bei der Kugel, ebenfalls bis zum Aus und Ein. Solange das Hologramm läuft, zeigt das **System**-Widget auf dem Desktop (nicht das HUD im Programmfenster) die Zeile **davon Avatar ca. X MB**.
+
+**Eigenes Bild.** Unter der Darstellung siehst du, welches Bild gilt. **Eigenes Bild wählen** öffnet den Dateidialog. Angenommen werden PNG und WebP ohne Animation, mindestens 256 Pixel hoch, höchstens 4096 Pixel je Seite (12 Millionen insgesamt) und 6 MB. Am besten eignet sich eine freigestellte Figur; leere durchsichtige Ränder werden abgeschnitten, damit die Figur die Höhe nutzt. Ohne Transparenz ist der Hintergrund des Bildes mit zu sehen, und E.L.L.A. sagt es. Das Bild wird in den Datenordner (`avatar`) kopiert, bleibt auf diesem Rechner; die Datei geht an kein Sprachmodell. Ein Bildschirmfoto, das E.L.L.A. für dich macht, kann aber den Desktop samt Hologramm aufnehmen und gegebenenfalls an den Cloud-Anbieter gehen. **Standardbild wiederherstellen** nimmt es zurück, **Bild-Ordner öffnen** zeigt den Ordner. Dateien über Verknüpfungen, aus Cloud-Synchronisierungen wie OneDrive oder von Netzlaufwerken werden abgelehnt; kopiere das Bild dann in einen gewöhnlichen lokalen Ordner. Ein größeres Bild verkleinert E.L.L.A. beim Auswählen selbst (Quelle bis 40 MB, 8192 Pixel je Seite, 50 Megapixel); die gewählte Datei bleibt unverändert. Das mitgelieferte Standardbild ist die E.L.L.A.-Figur in kleiner Auflösung (677 × 369 Pixel); vergrößert wirkt sie weich.
+
+**Noch nicht abgenommen.** Am Bildschirm geprüft ist das Hologramm nur mit einem eigenen Bild auf dem Entwicklungsrechner, nicht mit dem mitgelieferten Bild und nicht im installierten Programm.
+
+**Wenn etwas nicht stimmt.** Lässt sich die gewählte Gestaltung nicht anwenden (Datei fehlt, ungültig, zu groß, zu wenig Kontrast, fehlendes oder kaputtes Bild, unsicherer Ort), gilt das HUD. Der Abschnitt Gestaltung zeigt dann **Es gilt das HUD, weil die gewählte Gestaltung nicht gelten kann.** und den Grund, zum Beispiel **Die Datei enthält ein unbekanntes Feld.** Eine neue Datei mit Fehler in `design.json` erscheint gar nicht erst in der Liste, und für sie wird kein Grund genannt. Tipp: Lege mit **Anpassen** eine Kopie an und bearbeite deren Datei; dann siehst du den Grund. Gibt es mehr als 20 Ordner, bleiben die übrigen unberücksichtigt.
+
+**Anordnung übernehmen.** Die Plätze `platz_l0` bis `platz_r2` wirken nicht schon beim Wählen. Nennt die gewählte Gestaltung Plätze, gibt es den Knopf **Anordnung übernehmen**. Er setzt die genannten, eingeschalteten Widgets einmal auf dem Hauptmonitor an ihre Plätze; ausgeschaltete bleiben aus. Danach verschiebst du sie wie gewohnt. Reicht der Platz auf dem Bildschirm nicht, wird nichts verschoben. **Anordnung zurück** stellt die Stellen von davor wieder her, **auch bei Widgets, die du seither selbst verschoben hast**. Gemerkt wird je Monitor-Anordnung ein Stand, auch über einen Neustart. **Positionen zurücksetzen** verwirft ihn mit.
+
+**Per Zuruf.** Das Werkzeug **Desktop-Aussehen** (`set_desktop_look`) lässt E.L.L.A. eine Änderung vorschlagen. Es ist **ab Werk aus**: Schalte es unter **Einstellungen → Tools → Erlaubte Tools** ein und klicke auf **Speichern**; der Desktop-Modus muss ebenfalls an sein. E.L.L.A. startet dann eine Vorschau von 60 Sekunden und zeigt im Programmfenster eine Karte mit **Übernehmen** und **Zurück**; ohne Klick ändert sich nichts. Die Anordnung der Widgets zeigt die Vorschau nicht, die Karte nennt sie nur. Bittest du nur um eine Anordnung, gibt es keine Vorschau, sondern nur die Karte **E.L.L.A. schlägt vor, die Widgets neu anzuordnen**.
+
+Sätze zum Ausprobieren:
+
+- „Mach die Kugel violett und rück sie nach links.“
+- „Mach die Rahmen der Widgets rot.“
+- „Mach die Widgets eckig.“
+- „Nimm für die Widgets eine Handschrift.“
+- „Gib dem Desktop ein Farbschema in Grün.“
+- „Gestalte den Desktop im Matrix-Stil.“
+- „Ordne die Widgets links an.“ / „Verteile die Widgets auf beide Seiten.“
+- „Blende den Zustandstext der Kugel aus.“
+- „Stell den Desktop zurück auf das Standard-Aussehen.“
+- „Zeig dich als Hologramm.“
+
+Per Zuruf gehen Darstellung, Akzent, Lage, Zustandstext, flüssige Darstellung, die fünf Farben, die beiden Schriften (aus der Liste oben), Ecken, Leuchten, die Anordnung (links, rechts, beide Seiten; höchstens drei Widgets je Seite, nur eingeschaltete auf dem Hauptmonitor) und die Rückkehr zum HUD. Nicht per Zuruf gehen Rahmenstärke, eigene Bilder und Schriftdateien, Namen sowie Auswahl und Größe der Widgets. Ersetzt ein neuer Wert etwas, wofür die bisherige Gestaltung eine eigene Datei nutzt (zum Beispiel neue Ecken statt Rahmenbild), kommt diese Datei nicht in die Kopie.
+
+**Farbschemata.** Ein Schema setzt Fläche, Rahmen, Schrift, Nebentext, Hintergrund und Akzent zusammen:
+
+| Schema    | Rahmenfarbe | Stilnamen, die dazu führen können               |
+| --------- | ----------- | ----------------------------------------------- |
+| Cyan      | `#22d3ee`   | Tron                                            |
+| Bernstein | `#f59e0b`   | Sonnenuntergang (auch Orange, Gelb, Gold)       |
+| Grün      | `#22c55e`   | Matrix, Wald                                    |
+| Braun     | `#b0793f`   | altes Radio, Bronze, Steampunk (nur die Farben) |
+| Violett   | `#a78bfa`   | Cyberpunk (auch Lila)                           |
+| Rot       | `#f87171`   |                                                 |
+| Blau      | `#60a5fa`   | Ozean                                           |
+| Grau      | `#9ca3af`   |                                                 |
+
+**Grenzen des Zurufs mit dem lokalen Modell.**
+
+- Sag je Satz nur eine Bitte. Mehreres auf einmal geht leichter schief.
+- Freie Stilbilder wie „wie ein Wald bei Nacht“ werden oft nicht verstanden. Nenne lieber Farben, Formen oder ein Schema aus der Tabelle.
+- Du siehst immer zuerst die Vorschau mit Karte (bei reinem Anordnen nur die Karte). Gespeichert wird nur nach deinem Klick auf **Übernehmen**. Lies die Karte vorher.
+
+**Kopien beim Zuruf.** Übernimmst du per Zuruf eine Änderung am Aussehen, entsteht immer eine neue Kopie; das gilt auch für die Rückkehr zum Standard-Aussehen (ohne Kopie geht das mit **Zurück zu HUD**). Kommt eine Anordnung dazu, steht sie in der Kopie. Bittest du nur um eine Anordnung, entsteht keine Kopie: Die Widgets werden verschoben, die gewählte Gestaltung bleibt, und **Anordnung zurück** nimmt es zurück. Es gibt höchstens 20 eigene Gestaltungen; ist die Grenze erreicht, lösche eine. Für reines Anordnen gilt sie nicht.
+
+Im Hausaufgaben-Modus ist der Zuruf gesperrt. Es greift nur, wenn deine Nachricht einen Gegenstand (Kugel, Orb, Desktop, Hintergrund) und eine Eigenschaft des Aussehens nennt oder ausdrücklich um das Hologramm bittet (zum Beispiel „Zeig dich als Hologramm“ oder „Schalte auf den Holo-Avatar“); Verneinungen („nicht violett“), Fragen („Welche Farbe hat die Kugel?“), Zitate, Übersetzungen und Zusammenfassungen von Texten zählen nicht. Die Erkennung arbeitet mit Wortlisten und ist nicht fehlerfrei; die Messung steht im Änderungsprotokoll. E.L.L.A. übernimmt nur Werte, zu denen deine Nachricht etwas sagt: Das lokale Modell füllt gern weitere Felder mit Vorgabewerten (zum Beispiel die Lage „Mitte“); solche Felder werden verworfen, die Karte zeigt nur, was sich wirklich ändert. Nennst du eine Farbe oder Lage, gilt dein Wort, auch wenn das Modell einen anderen Wert schickt. Steht zu keinem Wert etwas in deiner Nachricht, meldet E.L.L.A. „Nichts zu ändern“. Lies die Karte trotzdem, bevor du übernimmst. Farbnamen gehen auf Deutsch und Englisch, auch ohne Umlaut (violett, lila, blau, cyan, türkis, grün, gelb, orange, bernstein, rot, pink, rosa, grau, weiß) oder als `#rrggbb`.
+
+**Mit einem Cloud-Anbieter: Stil und Stimmung.** Antwortet ein Cloud-Modell (OpenAI, Claude oder Hetzner), darf es bei einer Stil- oder Stimmungsbitte das Aussehen selbst zusammenstellen: Farbschema, Akzent, die fünf Farben, beide Schriften, Ecken und Leuchten. Du musst dann keine Farbe und keine Form nennen. Beispiele: „Mach den Desktop gemütlich für den Abend.“ oder „Mach den Desktop wie im Weltraum.“
+
+- Nenne immer den Gegenstand (Desktop, Widgets, Kugel, Hintergrund oder „dein Look“). „Mach es gemütlich“ allein reicht nicht.
+- Stimmungen erkennt E.L.L.A. an einer kurzen Wortliste und an Sätzen wie „Mach den Desktop …“ oder „Kannst du den Desktop … machen?“. Andere Formulierungen werden wie mit dem lokalen Modell behandelt.
+- Lage, Anordnung, Hologramm, Zustandstext, flüssige Darstellung und die Rückkehr zum HUD ändern sich weiterhin nur, wenn du sie nennst. Klar Verlangtes gilt: eine Farbe („in Grün“, „gemütlich und violett“, „nimm Blau“), Handschrift oder Serifenschrift, die Lage der Kugel. Eine nur erwähnte oder bemängelte Farbe („mir zu grau“) zählt nicht. Bittest du, etwas zu behalten („behalte das Farbschema“), gilt die strenge Regel.
+- Flächen und Hintergrund sind immer dunkel. Auf dem mitgelieferten HUD lässt E.L.L.A. schlecht lesbare Einzelwerte weg und behält die übrigen. Bei einer eigenen Gestaltung kann erst das Programm merken, dass etwas schlecht lesbar ist; dann lehnt es den ganzen Vorschlag ab. Die Rahmenfarbe wird nicht auf Lesbarkeit geprüft.
+- Die gewählten Werte können auch ein eigenes Bild oder eine eigene Schriftdatei deiner Gestaltung in der Kopie ersetzen. Die Vorschau zeigt das Ergebnis, das Original bleibt.
+- Vorschau, **Übernehmen** und **Zurück** bleiben gleich.
+- Hat E.L.L.A. im Gespräch vorher fremde Inhalte gelesen (zum Beispiel eine Webseite, eine Mail oder ein Dokument), oder antwortet das lokale Modell, gilt die strenge Regel. Verlangt dieselbe Nachricht auch etwas mit Dateien, Notizen oder Erinnerungen, stelle die Stimmungsbitte als eigene Nachricht.
+- Mit echten Cloud-Modellen ist diese Funktion noch nicht erprobt. Ob die Vorschläge stimmig aussehen, ist offen.
+
 ---
+
+#### Gestaltung mit E.L.L.A. erstellen
+
+Im Abschnitt **Gestaltung** (nur im Desktop-Programm) kannst du dir ein Aussehen von einer Cloud-KI entwerfen lassen:
+
+1. Klicke auf **Mit E.L.L.A. erstellen** und beschreibe die Welt (Pflichtfeld). Dazu freiwillig: Stimmung, drei Dinge, Kugel oder Hologramm-Figur, welche Bilder, weiche Fenster und ein freies Feld.
+2. Vor dem Senden stehen dort Anbieter und Modell. Die Anfrage läuft über **deinen eigenen Cloud-Schlüssel**, kostet beim Anbieter Geld und kann bis zu fünf Minuten dauern. Gesendet werden nur die Vorlage und deine Angaben, kein Chatverlauf und keine Erinnerungen. Mit **Abbrechen** oder beim Verlassen der Seite endet die Anfrage; was der Anbieter bis dahin berechnet, entscheidet er.
+3. Fragt die KI zurück, antworte darunter (höchstens zwei Runden). Lehnt E.L.L.A. die Datei ab, holt sie einmal selbst eine berichtigte Fassung.
+4. Die neue Gestaltung steht danach in der Liste. Angewendet wird sie erst, wenn du sie anklickst. Es gibt höchstens 20 Gestaltungen; überschrieben wird nie eine.
+5. Die **Bildaufträge** kopierst du mit **Kopieren** in deinen Bildgenerator und wählst die fertigen Bilder über die Knöpfe im selben Abschnitt aus. Beachte die Hinweise darunter.
+
+Gesperrt ist das im Hausaufgaben-Modus, im Offline-Modus, beim Anbieter „Lokal (Ollama)“, ohne Schlüssel oder Zustimmung und solange der Verbrauchsdeckel erreicht ist; E.L.L.A. nennt den Grund. Ein Ausweichen auf das lokale Modell gibt es nicht. Rückfragen und Bildaufträge der KI kommen auf Deutsch, auch bei englischer Oberfläche.
+
+**Eigene KI:** **Vorlage kopieren** legt Fragen und Regeln in die Zwischenablage, auch ohne Cloud-Schlüssel. Fülle die Angaben aus, gib den Text deiner KI, speichere den JSON-Block als `design.json` in einem neuen Ordner (**Ordner öffnen**) und klicke auf **Neu laden**.
+
+**Stand der Erprobung.** „Mit E.L.L.A. erstellen“ ist mit OpenAI auf dem Entwicklungsrechner ausprobiert, mit Claude und Hetzner sowie im installierten Programm noch nicht.
 
 ## 8. Programme und Setups
 
@@ -525,6 +866,8 @@ Nach demselben Muster baust du weitere Plugins:
 Danach: „Welche Feiertage gibt es 2027 in Berlin?“ oder „Welche Feiertage hat Bayern 2028?“ – Die Kürzel der Bundesländer bestehen aus zwei Buchstaben, zum Beispiel BE für Berlin, BY für Bayern, NW für Nordrhein-Westfalen.
 
 **Geräte im Heimnetz:** Hat eine Wetterstation, eine schaltbare Steckdose oder eine Heizungssteuerung eine Adresse im Heimnetz, die Messwerte liefert, funktioniert das genauso. Im Heimnetz sind auch Adressen erlaubt, die mit `http://` beginnen.
+
+**Lange Antworten (ab 1.8.0):** Von der Antwort eines Dienstes gehen bis zu 6.000 Zeichen ans Sprachmodell, mit einem Cloud-Anbieter also an diesen. Ist die Antwort länger, erfährt das Modell, dass nur der Anfang vorliegt.
 
 ### Tipps
 
@@ -987,13 +1330,13 @@ E.L.L.A. sucht **nie von selbst** nach Updates. Du stößt die Prüfung an:
 
 E.L.L.A. fragt bei GitHub nach der neuesten Version. Dabei werden keine Daten über dich oder deinen Rechner übertragen. Gibt es eine neue Version, siehst du Versionsnummer, Datum, Größe und was neu ist.
 
-### Von 1.7.8 auf 1.7.9
+### Von 1.7.8 oder 1.7.9 auf 1.8.0
 
-Das geht über den Update-Knopf (siehe „Update installieren“) oder mit `ELLA-Setup-1.7.9.exe` von Hand. Was sich im Verhalten ändert, steht im [Changelog](../changelog.md): vor allem die Cloud-Anbieter (Kapitel 16) und der strengere Offline-Modus (Kapitel 15).
+Das geht über den Update-Knopf (siehe „Update installieren“) oder mit `ELLA-Setup-1.8.0.exe` von Hand. Der Weg von 1.7.9 auf 1.8.0 ist noch nicht erprobt. Was sich im Verhalten ändert, steht im [Changelog](../changelog.md): der Desktop-Modus (ab Werk aus) und die Änderungen an Plugins und Sprachausgabe; von 1.7.8 außerdem die Cloud-Anbieter (Kapitel 16) und der strengere Offline-Modus (Kapitel 15).
 
-### Von 1.7.3 auf 1.7.9
+### Von 1.7.3 auf 1.8.0
 
-**Unser Rat:** Beende E.L.L.A., kopiere den Ordner `%APPDATA%\ELLA` an einen sicheren Ort (mindestens den Unterordner `mariadb-data`), lade `ELLA-Setup-1.7.9.exe` selbst herunter und **führe das Setup von Hand aus**. In der Store-Fassung kommt das Update über den Store; wo deren Datenordner liegt, steht unten unter „Zurück auf 1.7.3 aus der Store-Fassung“.
+**Unser Rat:** Beende E.L.L.A., kopiere den Ordner `%APPDATA%\ELLA` an einen sicheren Ort (mindestens den Unterordner `mariadb-data`), lade `ELLA-Setup-1.8.0.exe` selbst herunter und **führe das Setup von Hand aus**. In der Store-Fassung kommt das Update über den Store; wo deren Datenordner liegt, steht unten unter „Zurück auf 1.7.3 aus der Store-Fassung“.
 
 Nutzt du trotzdem den Update-Knopf in 1.7.3, gilt für diesen Sprung:
 
@@ -1115,26 +1458,27 @@ Unter **Einstellungen → Regeln** schaltest du auch einzelne Regeln aus. Eine a
 
 ### Welche Werkzeuge E.L.L.A. benutzen darf
 
-E.L.L.A. hat 124 Werkzeuge (123 feste plus „Setup laden“, das nur angeboten wird, wenn Setups angelegt sind), davon 110 ab Werk an, 14 aus. Unter **Einstellungen → Tools → Erlaubte Tools** hat jedes einen Schalter. Dort schaltest du einzelne Werkzeuge ein und aus und klickst danach auf **Speichern**. Hat es geklappt, steht auf dem Knopf „Gespeichert ✓“. Sonst erscheint „Nicht gespeichert (…)“ mit dem Grund – dann versuche es erneut.
+Ab 1.8.0 hat E.L.L.A. 125 Werkzeuge (124 feste plus „Setup laden“, das nur angeboten wird, wenn Setups angelegt sind), davon 110 ab Werk an, 15 aus. Unter **Einstellungen → Tools → Erlaubte Tools** hat jedes einen Schalter. Dort schaltest du einzelne Werkzeuge ein und aus und klickst danach auf **Speichern**. Hat es geklappt, steht auf dem Knopf „Gespeichert ✓“. Sonst erscheint „Nicht gespeichert (…)“ mit dem Grund – dann versuche es erneut.
 
 Die meisten Werkzeuge sind ab Werk eingeschaltet. **Ab Werk ausgeschaltet** sind die Werkzeuge, mit denen E.L.L.A. deinen Rechner selbst bedient oder tief ins System eingreift. Du schaltest sie nur ein, wenn du das willst:
 
-| Werkzeug                         | Was E.L.L.A. damit kann                                |
-| -------------------------------- | ------------------------------------------------------ |
-| Tasten senden                    | Tastendrücke an das aktive Fenster schicken            |
-| Maus bewegen                     | den Mauszeiger bewegen                                 |
-| An Position klicken              | an einer Stelle auf dem Bildschirm klicken             |
-| Ziehen und Ablegen               | etwas mit der Maus ziehen                              |
-| Bedienelement anklicken          | einen Knopf oder ein Feld in einem Programm anklicken  |
-| Fenster steuern                  | Fenster minimieren, maximieren, schließen, verschieben |
-| Programm direkt starten          | ein freigegebenes Programm mit Zusatzangaben starten   |
-| Bildschirm lesen (Texterkennung) | den Text auf dem Bildschirm auslesen                   |
-| Bildschirm beobachten            | auf eine Änderung auf dem Bildschirm warten            |
-| Befehl ausführen                 | einen Systembefehl ausführen                           |
-| Dienste steuern                  | Windows-Dienste starten und stoppen                    |
-| Dateien löschen                  | mehrere Dateien auf einmal löschen (siehe Kapitel 11)  |
-| Monitore auflisten               | die angeschlossenen Bildschirme nennen                 |
-| App auf Monitor öffnen           | ein Programm auf einem bestimmten Bildschirm öffnen    |
+| Werkzeug                         | Was E.L.L.A. damit kann                                                                            |
+| -------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Tasten senden                    | Tastendrücke an das aktive Fenster schicken                                                        |
+| Maus bewegen                     | den Mauszeiger bewegen                                                                             |
+| An Position klicken              | an einer Stelle auf dem Bildschirm klicken                                                         |
+| Ziehen und Ablegen               | etwas mit der Maus ziehen                                                                          |
+| Bedienelement anklicken          | einen Knopf oder ein Feld in einem Programm anklicken                                              |
+| Fenster steuern                  | Fenster minimieren, maximieren, schließen, verschieben                                             |
+| Programm direkt starten          | ein freigegebenes Programm mit Zusatzangaben starten                                               |
+| Bildschirm lesen (Texterkennung) | den Text auf dem Bildschirm auslesen                                                               |
+| Bildschirm beobachten            | auf eine Änderung auf dem Bildschirm warten                                                        |
+| Befehl ausführen                 | einen Systembefehl ausführen                                                                       |
+| Dienste steuern                  | Windows-Dienste starten und stoppen                                                                |
+| Dateien löschen                  | mehrere Dateien auf einmal löschen (siehe Kapitel 11)                                              |
+| Monitore auflisten               | die angeschlossenen Bildschirme nennen                                                             |
+| App auf Monitor öffnen           | ein Programm auf einem bestimmten Bildschirm öffnen                                                |
+| Desktop-Aussehen                 | Aussehen des Desktop-Modus als Vorschau ändern oder Widgets anordnen (wirkt erst mit „Übernehmen“) |
 
 Bittest du E.L.L.A. um etwas, dessen Werkzeug ausgeschaltet ist, antwortet sie: „Das kann ich gerade nicht – diese Funktion ist deaktiviert.“ Dann schaltest du das Werkzeug in der Liste ein.
 
@@ -1264,5 +1608,5 @@ Weitere Antworten stehen in der [FAQ](faq.md).
 
 ---
 
-_E.L.L.A. v1.7.9 – Embedded Local Logic Agent_
+_E.L.L.A. v1.8.0 – Embedded Local Logic Agent_
 _Für Windows 10 und 11 (64 Bit)_

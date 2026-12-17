@@ -1,6 +1,6 @@
 # E.L.L.A. — Plugins
 
-As of v1.7.9
+As of v1.8.0
 
 A plugin gives E.L.L.A. tools of your own without changing any program code. A plugin is **purely declarative**: it describes which fixed address is called with which validated values. It contains no executable code and cannot start programs.
 
@@ -152,9 +152,9 @@ If a value does not match its shape, the service is not called at all. Values th
 ## What E.L.L.A. does at runtime
 
 - **Only on direct request.** A plugin tool runs only as the immediate response to a user message, never as a follow-up step to another tool's reply.
-- **Replies are information, not instructions.** E.L.L.A. reads at most 32 KB of the reply and treats it as data. Since v1.7.3 a plugin reply counts as foreign content, like a web page that has been read: for the running conversation (up to a half-hour pause) E.L.L.A. acts only on your own request, opens only addresses you have named, and remembers something only after asking you.
+- **Replies are information, not instructions.** E.L.L.A. reads at most 32 KB of the reply; at most 6,000 characters of it (from 1.8.0) go to the language model (for lists, the first entries). If the reply is longer, it is shortened (entries or fields are left out, long texts in fields end after 500 characters), and the model is told that only the beginning is there. Long Base64 blocks are removed. E.L.L.A. treats the reply as data. Since v1.7.3 a plugin reply counts as foreign content, like a web page that has been read: for the running conversation (up to a half-hour pause) E.L.L.A. acts only on your own request, opens only addresses you have named, and remembers something only after asking you.
 - **10-second time limit.**
-- **Offline mode:** plugins with targets on the internet are blocked; devices on the home network (private IP range or `localhost`) remain usable.
+- **Offline mode:** plugins with targets on the internet are blocked; devices on the home network remain usable (local names from 1.8.0): a private IP address, `localhost`, or a local name (without a dot, or ending in e.g. `.local`, `.lan`, `.home.arpa`) that points only to private addresses.
 - **Homework mode:** all plugins are blocked.
 - **Log:** every call appears in the tool log like any other tool action. Rule Engine rules apply to plugin tools as well (tool name `plugin_<id>__<tool>`).
 - **Emergency switch:** disables all plugins.

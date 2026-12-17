@@ -1,8 +1,8 @@
 # E.L.L.A. – Frequently Asked Questions (FAQ)
 
-Version 1.7.9 – as of 10 December 2026
+Version 1.8.0 – as of 17 December 2026
 
-1.7.9 brings, among other things, Claude and Hetzner as additional cloud providers. If you are coming from 1.7.3 or older, read chapter 17 (“Updates”) before updating.
+1.8.0 brings desktop mode (early stage, off by default); 1.7.9 had brought Claude and Hetzner as additional cloud providers. If you are coming from 1.7.3 or older, read chapter 17 (“Updates”) before updating.
 
 Every answer stands on its own. You can give this file, together with the [user manual](bedienungsanleitung.md), to E.L.L.A. to read – she then answers these questions right in the chat (see “Can E.L.L.A. answer questions about herself?”).
 
@@ -668,7 +668,7 @@ A red notice with the reason appears in the chat. A refusal by the Directive can
 
 ### E.L.L.A. says the function is disabled. What now?
 
-The tool for it is switched off. Under **Settings → Tools → Allowed tools** each of the 124 tools (123 fixed ones plus “Load setup”, which is only offered when setups exist; 110 on by default, 14 off) has a switch. Switch the tool on and click **Save**.
+The tool for it is switched off. Under **Settings → Tools → Allowed tools** each of the 125 tools (124 fixed ones plus “Load setup”, which is only offered when setups exist; 110 on by default, 15 off) has a switch. Switch the tool on and click **Save**.
 
 ### Which tools are switched off by default?
 
@@ -731,11 +731,15 @@ Under **Settings → Mode → Accessibility**:
 
 ### How do I update E.L.L.A.?
 
-Open **Settings → About E.L.L.A.** and click **Check now**. If there is a new version, click **Download** and then **Restart and install**. Your data and settings are preserved. From 1.7.8 to 1.7.9 you can also run the installer by hand. If you are coming from 1.7.3, read the next question first.
+Open **Settings → About E.L.L.A.** and click **Check now**. If there is a new version, click **Download** and then **Restart and install**. Your data and settings are preserved. From 1.7.8 or 1.7.9 to 1.8.0 you can also run the installer by hand (`ELLA-Setup-1.8.0.exe`); the path from 1.7.9 has not been tried yet. If you are coming from 1.7.3, read the next question first.
+
+### What is desktop mode?
+
+From 1.8.0 E.L.L.A. can show widgets and a living wallpaper on your Windows desktop, and you can use your own looks. It is at an early stage and off by default. Switch it on under **Settings → Appearance → Desktop mode**. The widgets cannot be operated by keyboard or screen reader. Details are in the User Manual, chapter 7.
 
 ### What do I need to watch out for when updating from 1.7.3?
 
-Back up the folder `%APPDATA%\ELLA` first (with E.L.L.A. closed) and preferably run `ELLA-Setup-1.7.9.exe` **by hand**. If you use the update button in 1.7.3, a visible installer window appears during the update (E.L.L.A. then starts through the checkbox on the final page), and the free space is checked before the old version is removed. After an abort you restart E.L.L.A. yourself. If the program is missing afterwards, run the setup by hand again; your data in `%APPDATA%\ELLA` stays. Limit: if antivirus software interferes after the removal, the old version can be gone anyway. No test run of this jump with the 1.7.9 installer is documented. Details: User Manual, chapter 17.
+Back up the folder `%APPDATA%\ELLA` first (with E.L.L.A. closed) and preferably run `ELLA-Setup-1.8.0.exe` **by hand**. If you use the update button in 1.7.3, a visible installer window appears during the update (E.L.L.A. then starts through the checkbox on the final page), and the free space is checked before the old version is removed. After an abort you restart E.L.L.A. yourself. If the program is missing afterwards, run the setup by hand again; your data in `%APPDATA%\ELLA` stays. Limit: if antivirus software interferes after the removal, the old version can be gone anyway. No test run of this jump with the 1.8.0 installer is documented. Details: User Manual, chapter 17.
 
 ### What happens to my database?
 
@@ -833,6 +837,6 @@ Under **Settings → About E.L.L.A.** you copy the most important details about 
 
 ---
 
-_E.L.L.A. v1.7.9_
+_E.L.L.A. v1.8.0_
 
 _Further documentation: [User manual](bedienungsanleitung.md) – [Hardware](hardware.md) – [Network connections](network.md) – [Plugins](plugins.md)_

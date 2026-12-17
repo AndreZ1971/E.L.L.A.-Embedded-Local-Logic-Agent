@@ -4,6 +4,32 @@ All notable changes to E.L.L.A. are documented here.
 
 ---
 
+## [1.8.0] — December 2026
+
+### Before updating
+
+From 1.7.8 or 1.7.9: use the update button in the program or run `ELLA-Setup-1.8.0.exe`. Coming from 1.7.3 or older: quit E.L.L.A., copy `%APPDATA%\ELLA`, run the installer by hand (not the update button).
+
+### Desktop mode (early stage, off by default)
+
+- **Widgets on the Windows desktop** — the HUD panels as separate boxes on the desktop, movable and dockable. Three layers: on the desktop, normal, always on top.
+- **Living wallpaper** — E.L.L.A. as an orb behind your desktop icons with its own colour per state; your Windows wallpaper stays untouched.
+- **Hologram avatar** — instead of the orb, a figure that breathes, listens and glows while speaking. The included one or your own picture.
+- **Your own looks** — colours, fonts, corners, glow and your own images. Save and share as packages. Create with E.L.L.A. and a cloud provider.
+
+### Also new
+
+- **Plugins:** up to 6,000 characters of a response go to the language model; home network devices work offline via local names too.
+- **Reading aloud improved:** no more lost sentences, long texts are no longer cut off.
+- **JSON replies** no longer disappear.
+- **Cloud display:** with "Cloud first" the system panel shows provider and model.
+- **Copy buttons** now really write to the clipboard.
+- 125 tools, 110 of them on by default.
+
+All changes in detail: [Full changelog (German)](docs/changelog.md)
+
+---
+
 ## [1.7.9] — December 2026
 
 ### Before updating
