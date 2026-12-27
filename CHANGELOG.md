@@ -4,6 +4,38 @@ All notable changes to E.L.L.A. are documented here.
 
 ---
 
+## [1.8.1] — December 2026
+
+### Before updating
+
+From 1.8.0: use the update button in the program or run `ELLA-Setup-1.8.1.exe`. From 1.7.8 or 1.7.9: also the update button or `ELLA-Setup-1.8.1.exe`. Coming from 1.7.3 or older: quit E.L.L.A., copy `%APPDATA%\ELLA`, run the installer by hand (not the update button).
+
+### Desktop mode: design kit (early stage, off by default)
+
+- **Widget cards with preview** — one card per widget with case preview, Round/Angular switch, size, content and position; every value can be reset to "Standard."
+- **Round widgets** — the box becomes a circle; clicks in the corners outside the circle pass through to the desktop.
+- **Content larger or smaller** without changing the widget itself.
+- **Ring blocks** — Ring plain (iron), Ring with brass, Ring glass light, one click in the card of a round widget.
+- **Place by miniature** — drag the widgets to their place in the preview; places apply immediately on the desktop.
+- **Cases, attachments and ornaments** — around every widget, created and changed inside the program.
+- **Building blocks** — three ready-made case sets (iron, brass, glass) and four widget sizes, generated from our own formulas.
+- **Template download** — ZIP with manual, size table, an example and placeholder images; also without a cloud key.
+- **Guide lines** in the preview (display only).
+- **"Kit: step back"** for up to 20 steps.
+- **Figure and orb** settings: size, height, side, show or hide, saved per design.
+- **Ordered file and file view** — `design.json` is written in a tidy form; the in-program view shows it read-only with "Copy."
+
+### Also new
+
+- **Clear error messages** with field and file, up to 8 findings at once.
+- **Too-heavy packages are adjusted** — "Load package" shrinks images that are too large and lists what was adjusted; the original stays unchanged.
+- **Manual and FAQ** are split in three parts (general, desktop, plugins).
+- 125 tools, 121 default rules, no new table; the database stays unchanged.
+
+All changes in detail: [Full changelog (German)](docs/changelog.md)
+
+---
+
 ## [1.8.0] — December 2026
 
 ### Before updating

@@ -1,10 +1,12 @@
 # E.L.L.A. – Frequently Asked Questions (FAQ)
 
-Version 1.8.0 – as of 17 December 2026
+Version 1.8.1 – as of 27 December 2026
 
-1.8.0 brings desktop mode (early stage, off by default); 1.7.9 had brought Claude and Hetzner as additional cloud providers. If you are coming from 1.7.3 or older, read chapter 17 (“Updates”) before updating.
+1.8.1 brings the design kit for desktop mode; 1.8.0 had brought desktop mode itself (early stage, off by default), and 1.7.9 Claude and Hetzner as additional cloud providers. If you are coming from 1.7.3 or older, read chapter 17 (“Updates”) before updating.
 
-Every answer stands on its own. You can give this file, together with the [user manual](bedienungsanleitung.md), to E.L.L.A. to read – she then answers these questions right in the chat (see “Can E.L.L.A. answer questions about herself?”).
+> **Tip: Give this file to E.L.L.A. as a document and she will help you.** Add it under **Settings → Tools → Local RAG — Document Knowledge → Add file**. After that E.L.L.A. answers questions about it right in the chat. Which files exist and how this works is explained in the [User manual](bedienungsanleitung.md), chapter 2.
+
+The FAQ is divided into three parts: general (this file), [Desktop mode](faq-desktop.md) and [Plugins](faq-plugins.md). Every answer stands on its own.
 
 ---
 
@@ -24,7 +26,7 @@ E.L.L.A. stands for _Embedded Local Logic Agent_. She is a personal AI assistant
 
 ### Can E.L.L.A. answer questions about herself?
 
-Yes, if you give her the user manual and this FAQ as documents. Download the files `bedienungsanleitung.md` (the manual) and `faq.md` from the public E.L.L.A. project on GitHub (<https://github.com/AndreZ1971/E.L.L.A.-Embedded-Local-Logic-Agent/tree/main/docs/en>) and save them on your computer. The versions for the latest release are always there. Then open **Settings → Tools → Local RAG — Document Knowledge** and click **Add file** under **Individual Documents**. E.L.L.A. reads the files and pulls in the matching passages when you ask about how to use her.
+Yes, if you give her the user manual and this FAQ as documents. For desktop mode and for plugins there are manuals and FAQ files of their own (`bedienungsanleitung-desktop.md`, `faq-desktop.md`, `bedienungsanleitung-plugins.md`, `faq-plugins.md`); give her the ones you have questions about. Download the files `bedienungsanleitung.md` (the manual) and `faq.md` from the public E.L.L.A. project on GitHub (<https://github.com/AndreZ1971/E.L.L.A.-Embedded-Local-Logic-Agent/tree/main/docs/en>) and save them on your computer. The versions for the latest release are always there. Then open **Settings → Tools → Local RAG — Document Knowledge** and click **Add file** under **Individual Documents**. E.L.L.A. reads the files and pulls in the matching passages when you ask about how to use her.
 
 ### Which systems does E.L.L.A. run on?
 
@@ -341,41 +343,9 @@ No. E.L.L.A. clicks and types only what you asked for in your message. Once she 
 
 Name the target by its label: “Click on Imprint.” or “Open the first link in the article.” She does not carry out a request such as “click on the cheapest offer”, because she would have to judge the page content for that.
 
-### What is a plugin?
+### What are plugins?
 
-A plugin gives E.L.L.A. a new source of information, for example exchange rates or public holidays. It describes an internet address and the values that are sent there. A plugin contains no program.
-
-### How do I get a plugin?
-
-The easiest way is to let E.L.L.A. build it. Give her a name, keywords and an example address that works in the browser:
-
-> Build me a plugin for exchange rates. Keywords: exchange rate, euro, dollar, convert. The address is https://api.frankfurter.dev/v1/latest?amount=1&base=EUR&symbols=USD
-
-After that open **Settings → Plugins**, click **Rescan**, review the plugin and enable it. The tab also shows these steps as a quick guide.
-
-### E.L.L.A. says she created a plugin, but I cannot see it. What now?
-
-Click **Rescan** under **Settings → Plugins**. If it does not appear then, it was not created. Write your request again in a single message: the word “plugin”, the name and the complete address starting with `https://`.
-
-### Why do I have to enable a plugin myself?
-
-So that nobody from outside – no web page, no document, no email – can make E.L.L.A. send data to a foreign server. E.L.L.A. can create a plugin but never enable it. Before enabling you see which server receives data and which values are transmitted.
-
-### Why does E.L.L.A. not use my plugin?
-
-Check three things: Is the plugin enabled? Does one of its keywords or its name appear in your question? Do you give all the values needed (“What is 250 euros in dollars?”)? If the plugin file was changed after your approval, the plugin is switched off until you review it again.
-
-### Can I ask what the rate was yesterday?
-
-Yes, if you ticked **Remember results** when enabling the plugin (off by default). E.L.L.A. then stores every reply of the plugin with its date and time on your computer and answers “What was the rate yesterday?” from these values. For a day without a stored value she says that she does not know – she does not guess. You see and delete the values on the **Memory** page in the **Observations** section, one by one or all of a plugin.
-
-Without “Remember results” the plugin only knows the present. E.L.L.A. then says honestly that she has nothing stored and offers to look up the current value. A “Yes, look it up” queries exactly this plugin.
-
-Tip for rates: create the plugin with the amount **1**. Then every stored value is the rate itself.
-
-### Can I build a plugin for a service that needs a key?
-
-Not through the chat. Services with a key or a login are set up through the plugin file by hand. The structure is described in [Plugins](plugins.md).
+A plugin gives E.L.L.A. a new source of information, for example exchange rates or public holidays; it contains no program. E.L.L.A. can create a plugin, but you have to enable it yourself. All questions about it are in the [FAQ on plugins](faq-plugins.md), the step-by-step guide in the [plugins manual](bedienungsanleitung-plugins.md).
 
 ---
 
@@ -731,15 +701,15 @@ Under **Settings → Mode → Accessibility**:
 
 ### How do I update E.L.L.A.?
 
-Open **Settings → About E.L.L.A.** and click **Check now**. If there is a new version, click **Download** and then **Restart and install**. Your data and settings are preserved. From 1.7.8 or 1.7.9 to 1.8.0 you can also run the installer by hand (`ELLA-Setup-1.8.0.exe`); the path from 1.7.9 has not been tried yet. If you are coming from 1.7.3, read the next question first.
+Open **Settings → About E.L.L.A.** and click **Check now**. If there is a new version, click **Download** and then **Restart and install**. Your data and settings are preserved. From 1.8.0 to 1.8.1 this is the way (the update button, or the installer `ELLA-Setup-1.8.1.exe` by hand); this path has not been tried yet. From 1.7.8 or 1.7.9 to 1.8.1 you can also run the installer by hand (`ELLA-Setup-1.8.1.exe`); the path from 1.7.9 has not been tried yet. If you are coming from 1.7.3, read the next question first.
 
 ### What is desktop mode?
 
-From 1.8.0 E.L.L.A. can show widgets and a living wallpaper on your Windows desktop, and you can use your own looks. It is at an early stage and off by default. Switch it on under **Settings → Appearance → Desktop mode**. The widgets cannot be operated by keyboard or screen reader. Details are in the User Manual, chapter 7.
+From 1.8.0 E.L.L.A. can show widgets and a living wallpaper on your Windows desktop; since 1.8.1 there is a design kit to set it up inside the program. Desktop mode is at an early stage and off by default; all questions about it are in the [FAQ on desktop mode](faq-desktop.md), the details in the [desktop mode manual](bedienungsanleitung-desktop.md).
 
 ### What do I need to watch out for when updating from 1.7.3?
 
-Back up the folder `%APPDATA%\ELLA` first (with E.L.L.A. closed) and preferably run `ELLA-Setup-1.8.0.exe` **by hand**. If you use the update button in 1.7.3, a visible installer window appears during the update (E.L.L.A. then starts through the checkbox on the final page), and the free space is checked before the old version is removed. After an abort you restart E.L.L.A. yourself. If the program is missing afterwards, run the setup by hand again; your data in `%APPDATA%\ELLA` stays. Limit: if antivirus software interferes after the removal, the old version can be gone anyway. No test run of this jump with the 1.8.0 installer is documented. Details: User Manual, chapter 17.
+Back up the folder `%APPDATA%\ELLA` first (with E.L.L.A. closed) and preferably run `ELLA-Setup-1.8.1.exe` **by hand**. If you use the update button in 1.7.3, a visible installer window appears during the update (E.L.L.A. then starts through the checkbox on the final page), and the free space is checked before the old version is removed. After an abort you restart E.L.L.A. yourself. If the program is missing afterwards, run the setup by hand again; your data in `%APPDATA%\ELLA` stays. Limit: if antivirus software interferes after the removal, the old version can be gone anyway. No test run of this jump with the 1.8.1 installer is documented. Details: User Manual, chapter 17.
 
 ### What happens to my database?
 
@@ -837,6 +807,6 @@ Under **Settings → About E.L.L.A.** you copy the most important details about 
 
 ---
 
-_E.L.L.A. v1.8.0_
+_E.L.L.A. v1.8.1_
 
-_Further documentation: [User manual](bedienungsanleitung.md) – [Hardware](hardware.md) – [Network connections](network.md) – [Plugins](plugins.md)_
+_Further documentation: [User manual](bedienungsanleitung.md) – [FAQ Desktop mode](faq-desktop.md) – [FAQ Plugins](faq-plugins.md) – [Hardware](hardware.md) – [Network connections](network.md) – [Plugins](plugins.md)_

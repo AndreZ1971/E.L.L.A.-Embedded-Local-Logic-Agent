@@ -1,6 +1,6 @@
 # E.L.L.A. – Hardware Guide
 
-Version 1.8.0
+Version 1.8.1
 
 The figures on [ella-agent.de](https://ella-agent.de) are binding. This guide explains them.
 
@@ -132,6 +132,6 @@ If the language model occupies the graphics memory, little is left for games. Qu
 
 ---
 
-_E.L.L.A. v1.8.0_
+_E.L.L.A. v1.8.1_
 
 _Further documentation: [FAQ](faq.md) – [Network connections](network.md) – [User manual](bedienungsanleitung.md)_

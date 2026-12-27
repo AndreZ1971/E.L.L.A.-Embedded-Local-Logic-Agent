@@ -1,6 +1,6 @@
 # E.L.L.A. -- What Can I Do for You?
 
-Version: v1.8.0 -- 125 tools (124 fixed ones plus "Load setup", which is only offered when setups exist), 110 of them on by default and 15 off; 14983 API tests passing (19 skipped) and 2478 web tests (17 December 2026)
+Version: v1.8.1 -- 125 tools (124 fixed ones plus "Load setup", which is only offered when setups exist), 110 of them on by default and 15 off; 16521 API tests passing (19 skipped) and 3667 web tests (27 December 2026)
 
 E.L.L.A. is your local AI assistant for Windows. She runs directly on your machine, understands speech and text, and helps with everything -- from simple questions to full desktop control.
 
@@ -282,6 +282,7 @@ Four visual styles -- from subtle to technical.
 
 - HUD widgets on the Windows desktop and a living wallpaper (an orb or a hologram of a figure).
 - Your own looks: colors, fonts, images; pass them on as a package, change them by request or have a cloud provider design one.
+- **Design kit (from 1.8.1):** set figure and orb, add ornaments, cases and attachments, give each widget its own size, place and form (angular or round, with ring building blocks) -- all inside the program, without editing a file by hand. Places apply immediately on the main monitor.
 - Private content such as tasks and e-mails is held back by default. The widgets cannot be operated by keyboard or screen reader. Not tried yet in the installed program.
 
 > Configurable under Settings -> Appearance -> Desktop mode.

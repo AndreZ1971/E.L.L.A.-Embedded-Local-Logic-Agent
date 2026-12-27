@@ -1,6 +1,6 @@
 # E.L.L.A. — Plugins
 
-As of v1.8.0
+As of v1.8.1
 
 A plugin gives E.L.L.A. tools of your own without changing any program code. A plugin is **purely declarative**: it describes which fixed address is called with which validated values. It contains no executable code and cannot start programs.
 

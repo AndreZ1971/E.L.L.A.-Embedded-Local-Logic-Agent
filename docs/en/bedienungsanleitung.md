@@ -1,12 +1,14 @@
 # E.L.L.A. – User Manual
 
-Version 1.8.0 – as of 17 December 2026
+Version 1.8.1 – as of 27 December 2026
 
-1.8.0 brings desktop mode (early stage, off by default); 1.7.9 had brought Claude and Hetzner as additional cloud providers. If you are coming from 1.7.3 or older, read chapter 17 before updating.
+1.8.1 brings the design kit for desktop mode; 1.8.0 had brought desktop mode itself (early stage, off by default), and 1.7.9 Claude and Hetzner as additional cloud providers. If you are coming from 1.7.3 or older, read chapter 17 before updating.
 
 This manual explains how to set up and use E.L.L.A. Every section stands on its own – you can start reading anywhere.
 
-**Tip:** You can give this manual to E.L.L.A. herself. After that she answers questions about how to use her right in the chat. Chapter 2 explains how.
+> **Tip: Give this file to E.L.L.A. as a document and she will help you.** Add it under **Settings → Tools → Local RAG — Document Knowledge → Add file**. After that E.L.L.A. answers questions about it right in the chat. Which files exist and how this works is explained in chapter 2.
+
+This manual is split into three parts: general (this file), [desktop mode](bedienungsanleitung-desktop.md) and [plugins](bedienungsanleitung-plugins.md).
 
 ---
 
@@ -22,13 +24,21 @@ Optionally you can enter your own key for a cloud provider: OpenAI, Claude (Anth
 
 ## 2. Teaching E.L.L.A. this manual
 
-E.L.L.A. can read documents and remember what they say. If you give her this manual and the FAQ, she knows herself best and answers questions such as “How do I change the appearance?” or “How do I create a plugin?” right in the chat.
+E.L.L.A. can read documents and remember what they say. If you give her the manual and the FAQ, she knows herself best and answers questions such as “How do I change the appearance?” or “How do I create a plugin?” right in the chat.
+
+There are three manuals and three FAQs. Give E.L.L.A. only what you need: the general files always, the ones for desktop mode and for plugins only if you use those features.
+
+| Part    | Manual                           | FAQ              |
+| ------- | -------------------------------- | ---------------- |
+| General | `bedienungsanleitung.md`         | `faq.md`         |
+| Desktop | `bedienungsanleitung-desktop.md` | `faq-desktop.md` |
+| Plugins | `bedienungsanleitung-plugins.md` | `faq-plugins.md` |
 
 How to do it:
 
-1. Download the files `bedienungsanleitung.md` (the manual) and `faq.md` from the public E.L.L.A. project on GitHub: <https://github.com/AndreZ1971/E.L.L.A.-Embedded-Local-Logic-Agent/tree/main/docs/en>. Click the file there and then the download icon at the top right (“Download raw file”). Save both in a folder on your computer, for example `Documents\ELLA`.
+1. Download the files you want from the public E.L.L.A. project on GitHub: <https://github.com/AndreZ1971/E.L.L.A.-Embedded-Local-Logic-Agent/tree/main/docs/en>. Click the file there and then the download icon at the top right (“Download raw file”). Save the files in a folder on your computer, for example `Documents\ELLA`.
 2. Open **Settings → Tools** and go to the section **Local RAG — Document Knowledge**.
-3. Under **Individual Documents** click **Add file** and choose the file. Repeat this for the second file.
+3. Under **Individual Documents** click **Add file** and choose a file. Repeat this for each further file.
 4. E.L.L.A. reads the files and tells you in the chat when she is done.
 
 After that, just ask. E.L.L.A. pulls in the matching passages automatically.
@@ -224,7 +234,7 @@ If E.L.L.A. read foreign content shortly before (for example a web page or an e-
 
 The **Memory** page shows everything E.L.L.A. has stored. The entries are sorted into categories: about you, preferences, people, places, projects, system, notes and unsorted. You can add and delete entries by hand. A diagram shows how the memories relate to each other.
 
-The **Observations** section holds the results of plugins for which you switched on “Remember results” (chapter 10). You delete them one by one or all of a plugin at once.
+The **Observations** section holds the results of plugins for which you switched on “Remember results” (see the [plugins manual](bedienungsanleitung-plugins.md)). You delete them one by one or all of a plugin at once.
 
 ### The memory model
 
@@ -373,346 +383,7 @@ You switch both on and off under **Settings → Appearance**.
 
 ### Desktop mode (from 1.8.0)
 
-Desktop mode is at an early stage and may still change. It has not been tried yet in the installed program, in the Store version or after updating from 1.7.9.
-
-Desktop mode shows widgets from the HUD directly on your Windows desktop, no matter which appearance you have chosen in E.L.L.A. It is off by default. Next to the widgets, clicks pass through to whatever is underneath. Without an active license, a completed setup or the database, no widgets appear, and there is no message about it.
-
-_[Screenshot to follow: Windows desktop with widgets in desktop mode]_
-
-**Turning it on.** Open **Settings → Appearance**, section **Desktop mode**, and choose **On**. Changes take effect after a few seconds. **Off** turns it off again.
-
-**Style.** The desktop widgets appear in the **HUD** style; **Aura** will follow and cannot be selected yet.
-
-**Choosing widgets.** Under **Show widget**, click every widget you want to see; a second click removes it. All HUD panels except **Fine-Tuning** are available. **Clock & Time**, **System**, **Routines** and **Directive** are selected by default. With no widget selected, desktop mode shows nothing, unless you have turned on the living wallpaper (see below).
-
-Every selected widget keeps fetching its data, also with **Count only**; for the Emails widget this means Outlook or Thunderbird is read. While the widgets are hidden, no data is fetched.
-
-**Layers.** Each selected widget has a row below where you choose its layer:
-
-| Layer              | Behavior                                                                                                            |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------- |
-| **On the desktop** | Sits behind all windows. This is the default.                                                                       |
-| **Normal**         | Behaves like a window: other programs can cover it. If you grab it by the handle at the top, it comes to the front. |
-| **Always on top**  | Stays above the other windows.                                                                                      |
-
-**Full-screen pause.** If Windows reports full screen, a game or a presentation, the widgets on **Always on top** give way on all monitors. Otherwise they give way only on the monitor that the currently active window covers completely. If you switch to another window, they can reappear. A normally maximized window does not count.
-
-**Private content.** By default E.L.L.A. holds private content back. In the row of these widgets a button for this is active:
-
-| Button                    | Widgets                                 | Held back                                    |
-| ------------------------- | --------------------------------------- | -------------------------------------------- |
-| **Count only**            | Tasks, Emails, Memory, Network, Notices | the entries themselves; you see numbers only |
-| **Without program names** | Monitors                                | program names and monitor names              |
-| **Without texts**         | Clock & Time                            | texts of alarms and reminders                |
-| **Without titles**        | Music                                   | title, artist and album                      |
-
-To see the content, click the button to switch it off. The other widgets have no such button. The names of your routines, the alarm and reminder times and the details in **Self-image** are not held back.
-
-**Caution:** Visible widgets show up in screen sharing and screenshots on every layer. They can also be contained in screenshots that E.L.L.A. takes for you herself and may send to the cloud provider. Released private content on **Always on top** lies above everything else. E.L.L.A. does not detect screen sharing without full screen. Hide the widgets with `Ctrl+Alt+H` first.
-
-**Using the widgets.** On the widgets you can:
-
-- start a routine. This takes two clicks: the first shows **Start?** (for 4 seconds), the second starts it. A double click is not enough. One click cancels a running routine. If two setups have the same name, neither can be started from the desktop.
-- control music and change the volume, also with **Without titles**.
-- tick off tasks and mute notices, but only if you have switched **Count only** off for these widgets.
-
-**Moving and docking.** Drag a widget by the handle at its top edge, also to another monitor. With **Dock widgets to fixed places** (on by default) it snaps into place near a fixed spot; there are three on the left and three on the right. Hold Shift while releasing and it stays exactly where you drop it. E.L.L.A. remembers the positions per monitor arrangement. **Reset positions** discards them after a confirmation; your selection and layers stay. Widgets in fixed places stack according to their actual height; if a column no longer fits at the bottom, the upper ones move up. If you drag a widget onto the place of a switched-off one, that widget's remembered place is discarded.
-
-**Hiding.** `Ctrl+Alt+H` hides and shows all widgets. You can do the same with **Hide desktop widgets** in the menu of the E.L.L.A. icon in the notification area. After a restart the widgets are visible again. If the shortcut is already in use, E.L.L.A. tells you and does not register another one. Free it, then turn desktop mode off and on again.
-
-**Microphone sign.** While the microphone is open, the widget windows show the sign **Microphone on**, even when the widgets are hidden. Without any selected widgets there is no sign on the desktop, and the living wallpaper shows none. Other windows or a full-screen program can cover the sign. The reliable indicator is the red dot on the notification area icon (chapter 6).
-
-**Calm display.** In homework mode, in blind mode and with the Windows setting for reduced motion, the widgets are shown without motion.
-
-**Homework mode.** Private content stays held back and cannot be released. Everything else in this section can still be changed.
-
-**Emergency switch.** It (only outside homework mode) turns desktop mode off and resets its settings. Saved positions stay.
-
-**If something does not work.** If the desktop shows **No connection to E.L.L.A.**, E.L.L.A. is not responding in the background at the moment. If the widgets fail repeatedly, they stay closed; turn desktop mode off and on again.
-
-**Limits:**
-
-- The widgets are meant for the installed E.L.L.A. app. Neither the installed version nor the Store version has been tested yet.
-- The widgets on the desktop cannot be operated by keyboard or screen reader.
-- Each additional layer in use (**Normal**, **Always on top**) needs more memory: measured with two monitors, about 110 MB of private memory per layer.
-- Screen sharing without full screen is not detected.
-
-#### Living wallpaper
-
-The living wallpaper shows E.L.L.A. as an orb behind your desktop icons. It also runs without widgets and leaves your Windows wallpaper untouched. Turn it on under **Settings → Appearance → Desktop mode** in the section **Living wallpaper**.
-
-_[Screenshot to follow: the orb as living wallpaper behind the desktop icons]_
-
-**States.** The orb shows whether E.L.L.A. is ready, listening, thinking or speaking; each state has its own color. When ready, it draws 15 frames per second, otherwise 30.
-
-**Monitor.** Choose **Main monitor** (default), **All monitors** or a single monitor. Whether the orb or the **Holo avatar** appears there is chosen under **Look** (see below).
-
-**When the wallpaper rests.** Drawing costs power and processing time you are not using at that moment. So the wallpaper stands still (no drawing) while
-
-- a full-screen or maximized window covers this monitor (other monitors keep running),
-- the screen is locked,
-- the computer is asleep,
-- the display is off,
-- the battery is below 20 % with no mains power connected, or battery saver is on. It then shows a still image; from 25 % or on mains power it runs again.
-
-The same section shows the current reason as text. If E.L.L.A. cannot detect a reason on your computer, that is shown there too, and the wallpaper does not rest for that reason.
-
-**If something does not work.** If the wallpaper cannot be attached, the section says so; the widgets keep running. If Windows restarts the Explorer, the wallpaper attaches itself again. If that fails several times, it stops; turn it off and on again.
-
-**Lively and similar programs.** If a wallpaper program such as Lively is already running, the orb may sit over its background and partly cover it. How the two stack has not been checked. If in doubt, turn one of them off.
-
-**Memory.** Measured on one computer (one run, two monitors): one wallpaper window needs about 100 MB of private memory, a second one about 125 MB more.
-
-#### Desktop look
-
-The desktop look sets how the orb and the widgets look on the desktop. It applies to desktop mode only; the look in the program window stays as it is. The built-in **HUD** is fixed and cannot be changed. Your own looks are copies of it.
-
-**Changing it.** Open **Settings → Appearance → Desktop mode**, section **Look**. Click **Customize (creates a copy)** and change the accent color, **Position of the orb**, the state text, smooth display or the display (orb or holo avatar). Every change runs at once as a preview on the desktop and ends by itself after 60 seconds. It is only saved with **Apply**; **Discard changes** takes it back. **Back to HUD** selects the built-in look again. **Delete look** removes the copy, and the HUD applies. If its folder holds other files, the folder stays and E.L.L.A. says so. All other values (colors, fonts, corners, your own font files, places) you change in the file or, partly, by request.
-
-**Rename.** Every design of your own has a **Rename** button (never the HUD). It only changes the displayed name; folder, images, selection and unsaved changes stay. Allowed are 1 to 40 characters: letters (including Ä, Ö, Ü and ß, no other accents), digits, single spaces, `-` and `_`. Folder names stay without umlauts. The button is locked in homework mode. A copy of a design you named yourself takes that name plus “Kopie”, for example “Mein Büro Kopie”.
-
-**Where it is stored.** Each look is a folder with a file `design.json` at `%APPDATA%\ELLA\desktop-designs\<name>\design.json`. In the Store version the data folder is elsewhere (usually under `%LOCALAPPDATA%\Packages\<package>\LocalCache\Roaming\ELLA`); **Open folder** in the Look section always opens the right one. The folder name consists of lowercase letters a-z, digits, `-`, `_` and inner spaces, at most 32 characters. `hud` and names reserved by Windows such as `nul` or `com1` do not count. After editing by hand, click **Reload**. If `%APPDATA%` lies on a network drive (UNC path), E.L.L.A. reads no looks; the HUD applies then.
-
-**Layout of the file.** `design.json` is a plain JSON object in UTF-8, at most 8 KB, without nested objects, lists or comments. Only `name` is required; whatever is missing comes from the HUD. `null` is not allowed anywhere: leave the field out. Numbers are whole numbers without quotes. An unknown or duplicate field, a wrong type or a value that is not allowed rejects the whole file. Field names and values are German words and must be written exactly as shown.
-
-| Field                 | Meaning                                      | Allowed values                                                                       | Without the field |
-| --------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------ | ----------------- |
-| `name`                | display name                                 | a-z, A-Z, ÄÖÜäöüß (no other accents), digits, single spaces, `-`, `_`; at most 40 characters| (required)        |
-| `basis`               | what the look builds on                      | `"hud"`                                                                              | `"hud"`           |
-| `darstellung`         | orb or avatar                                | `"kugel"` (orb) or `"holo"`                                                          | `"kugel"`         |
-| `akzent`              | resting color of the orb                     | `#rrggbb`                                                                            | from the settings |
-| `position`            | position of the orb                          | `"links"` (left), `"mitte"` (center), `"rechts"` (right)                             | `"mitte"`         |
-| `zustandstext`        | text Ready, Thinking, Speaking under the orb | `true` or `false`                                                                    | `true`            |
-| `fluessig`            | more frames per second                       | `true` or `false`                                                                    | `false`           |
-| `farbe_flaeche`       | surface of the widgets                       | `#rrggbb`, dark                                                                      | HUD               |
-| `farbe_rahmen`        | border of the widgets                        | `#rrggbb`                                                                            | HUD               |
-| `farbe_text`          | text of the widgets                          | `#rrggbb`                                                                            | HUD               |
-| `farbe_text_leise`    | secondary text of the widgets                | `#rrggbb`                                                                            | HUD               |
-| `farbe_hintergrund`   | base color of the living wallpaper           | `#rrggbb`, dark                                                                      | HUD               |
-| `schrift_titel`       | title font                                   | see **Fonts**                                                                        | HUD               |
-| `schrift_text`        | text font                                    | see **Fonts**                                                                        | HUD               |
-| `ecken`               | shape of the widget corners                  | `"schraeg"` (slanted), `"eckig"` (square), `"rund"` (rounded)                        | HUD               |
-| `rahmen_staerke`      | thickness of the border                      | 1 to 4                                                                               | HUD               |
-| `leuchten`            | strength of the glow, 0 is off               | 0 to 20                                                                              | HUD               |
-| `schrift_titel_datei` | your own title font                          | file name `.woff2`                                                                   | none              |
-| `schrift_text_datei`  | your own text font                           | file name `.woff2`                                                                   | none              |
-| `bild_hintergrund`    | your own picture for the living wallpaper    | file name `.png` or `.webp`                                                          | none              |
-| `bild_vordergrund`    | your own picture in front of the orb or figure | file name `.png` or `.webp`                                                          | none              |
-| `bild_figur`          | your own figure for the Holo avatar          | file name `.png` or `.webp`                                                          | none              |
-| `rahmen_bild`         | your own picture as widget frame             | file name `.png` or `.webp`                                                          | none              |
-| `rahmen_schnitt`      | width of the edge strip in the frame picture | 1 to 128 (image pixels)                                                              | 32                |
-| `rahmen_breite`       | width of the picture frame on the widget     | 4 to 32 (pixels)                                                                     | 12                |
-| `widget_form`         | shape of the widget surface (`"weich"` = soft: no border and no slant, the edge fades out, the surface covers 85 % under the text, a frame picture is not shown) | `"kasten"` (box), `"weich"` | `"kasten"` |
-| `schleier`            | strength of the darkening over the background picture; below 66 a fixed dark circle lies behind sphere and figure | whole number 30 to 66 (percent) | 66 |
-| `platz_l0`            | place left top                               | widget ID                                                                            | not set           |
-| `platz_l1`            | place left middle                            | widget ID                                                                            | not set           |
-| `platz_l2`            | place left bottom                            | widget ID                                                                            | not set           |
-| `platz_r0`            | place right top                              | widget ID                                                                            | not set           |
-| `platz_r1`            | place right middle                           | widget ID                                                                            | not set           |
-| `platz_r2`            | place right bottom                           | widget ID                                                                            | not set           |
-
-**Fonts.** `schrift_titel` and `schrift_text` accept: `"system"` (system font), `"chakra"` (Chakra Petch, technical), `"jetbrains"` (JetBrains Mono, fixed width), `"fraunces"` (Fraunces, serif), `"hanken"` (Hanken Grotesk, plain), `"caveat"` (Caveat, handwriting), `"nunito"` (Nunito, rounded). A font file of your own takes precedence.
-
-**Widget IDs** for the places, each at most once per file:
-
-| ID          | Widget       | ID          | Widget         |
-| ----------- | ------------ | ----------- | -------------- |
-| `system`    | System       | `music`     | Music          |
-| `monitors`  | Monitors     | `memory`    | Memory         |
-| `routines`  | Routines     | `cloud`     | Cloud requests |
-| `directive` | Directive    | `network`   | Network        |
-| `clock`     | Clock & Time | `proactive` | Notices        |
-| `tasks`     | Tasks        | `selfview`  | Self-image     |
-| `mails`     | Emails       |             |                |
-
-**Choosing background and frame.** In the **Look** section, **Choose background**, **Choose foreground** and **Choose box frame** let you pick a picture (PNG or WebP) from your computer; **Remove** takes it out again. E.L.L.A. puts a copy into the folder of the look, your file stays untouched. The frame goes around each single box, not around the screen; a darkening lies over the background picture. The foreground (PNG or WebP with transparent areas, meant for 16:9) is stretched to the whole area, lies over the background and the darkening and behind the figure and the status text; you only see background and foreground with the living wallpaper. With the built-in HUD a copy is created first and selected right away. A replaced or removed picture is deleted from the folder of the look, also one you entered there by hand, unless another field still names it. A new frame starts with the defaults for `rahmen_schnitt` and `rahmen_breite`. With unsaved changes and in homework mode the buttons are locked. The limits are in the table below; all files of a look together may be at most 16 MB. For the background image, JPEG (`.jpg`, `.jpeg`) is also allowed: it is converted to WebP when you pick it, and a JPEG is never stored; the foreground, the frame and the figure do not accept JPEG, nor do JPEG files copied in by hand. A rotation stored in the image data is ignored. These buttons have been checked on screen on the development machine, but not yet in the installed program; the JPEG support has been checked on the development machine. **Pictures that are too large are shrunk when you pick them** (background, foreground, frame and the figure picture). If the picture already fits, it stays unchanged. Otherwise E.L.L.A. makes it only as small as needed and stores the result as WebP; transparent areas are kept, otherwise it is rejected. After picking, a sentence with the numbers appears, for example "The image was too large and has been shrunk (6.9 MB, 2048 px → 31 KB, 512 px). The original file is unchanged." The file you picked is never changed. The source may be at most 40 MB, 8192 pixels per side and 50 megapixels; otherwise you see that the file is too large to shrink. This applies only to picking, not to files you copy into the folder of the look by hand: the limits in the table below apply there. If shrinking takes longer than 10 seconds it is stopped and nothing is changed.
-
-**Widget shape and veil.** Below the pictures in the **Look** section you set **Box** or **Soft** and adjust the **Veil** (30 to 66 percent; 66 is the HUD value). The slider only writes when you let go of it (or release the key). The veil only has an effect with a background picture; with **Soft** a frame picture is not shown. With the built-in HUD a copy is created first and selected right away. If **Soft** does not reach enough contrast with the colors of the look, everything stays as it was. With unsaved changes and in homework mode the controls are locked. Checked on screen on the development computer (shape **Soft** with veil 45), not yet in the installed program.
-
-**Your own files.** Pictures and fonts lie directly in the folder of the look, without subfolders. The file names only the name, never a path: lowercase letters a-z, digits, `-`, `_`, inner spaces, at most 32 characters, then the extension in lowercase (`rahmen.png`, not `Rahmen.PNG`). The content is checked, not just the extension.
-
-| File               | Format                    | Limits                                  |
-| ------------------ | ------------------------- | --------------------------------------- |
-| Background picture | PNG or WebP, not animated | at most 6 MB, 4096 pixels per side      |
-| Foreground picture | PNG or WebP, not animated | at most 2.5 MB, 4096 pixels per side    |
-| Frame picture      | PNG or WebP, not animated | at most 512 KB, 1024 pixels per side    |
-| Figure             | PNG or WebP, not animated | at most 6 MB, 4096 px (12 million), at least 256 high |
-| Font               | WOFF2                     | at most 512 KB (8 MB unpacked) per file |
-
-If a named file is missing or fails the check, the HUD applies for the whole look. Only the edge of the frame picture is shown: `rahmen_schnitt` says how many image pixels on each side form the edge, and the middle stays the widget surface. The background picture fills the living wallpaper and is darkened by a fixed amount so that the state text stays readable. `bild_vordergrund` (stretched, behind the figure and the status text) is dropped when someone changes the background color by request, like `bild_hintergrund`. You see `bild_hintergrund`, `bild_vordergrund` and `farbe_hintergrund` only with the living wallpaper on.
-
-**Your own figure per look.** With a look of your own selected, **Choose a figure for this look** under **Figure of this look** sets a figure for the Holo avatar; **Remove own figure** takes it out again (in the file: `bild_figur`). Without an own figure, the shared **Image of the figure** or the default figure applies, as with the HUD. **Customize** and copies take the own figure along.
-
-**Passing on a look as a package.** Below every look of your own there is **Save as package**. It creates a ZIP file with `paket.json` (version number of the package), `design.json` and exactly the files named in it; nothing else from the folder is included. If the look uses the Holo avatar with your shared image, E.L.L.A. asks whether it should go into the package (unticked: no). Only pass on images that are yours or that you are allowed to share. Image files can contain details such as the location where a photo was taken; E.L.L.A. does not remove them.
-
-**Load package** opens a file dialog. A new look is always created (20 at most), nothing is overwritten; it is only applied once you select it. The whole package is checked before anything is written: at most 20 MB, no subfolders, no encryption, no extra or duplicate files, and the same checks as for the folder of a look. On any violation nothing is created. To change a package, load it with **Load package**, edit the files in the folder of the look and save it again with **Save as package**. If you pack it yourself: ZIP files from Explorer or `Compress-Archive` are accepted when you select the files themselves; a packed whole folder is rejected, as are ZIP files from 7-Zip or `tar`. A package from a newer version of E.L.L.A. says so. In homework mode saving and loading are locked; neither is possible via chat.
-
-**Colors and contrast.** So that everything stays readable, E.L.L.A. rejects colors that are too weak. Contrast is the usual number from 1:1 (identical) to 21:1 (black on white).
-
-- `akzent` must stand out from the dark background of the orb with at least 3:1. `#101820`, for example, is too dark.
-- `farbe_flaeche` and `farbe_hintergrund` must be dark. A gray up to about `#595959` works, a lighter one does not.
-- Text and secondary text need at least 4.5:1 on the widget surface. The surface is slightly transparent; the calculation uses the worst case, a white desktop behind it.
-- The accent color and, with your own surface, the fixed warning colors (red, amber, green, violet) need at least 3:1 on the surface. With your own background, 3:1 applies there to the accent and the state colors.
-- Without `akzent`, the three accent colors of the settings are checked.
-- The check includes the HUD values you do not change. `farbe_rahmen` may be any color.
-
-A short example `design.json`, for instance in the folder `violett-links`:
-
-```json
-{
-  "name": "Violet left",
-  "basis": "hud",
-  "darstellung": "kugel",
-  "akzent": "#a78bfa",
-  "position": "links",
-  "zustandstext": true,
-  "fluessig": false
-}
-```
-
-An example with colors, fonts, shape and arrangement. It needs no other files:
-
-```json
-{
-  "name": "Old brass",
-  "basis": "hud",
-  "darstellung": "kugel",
-  "akzent": "#f59e0b",
-  "position": "mitte",
-  "zustandstext": true,
-  "fluessig": false,
-  "farbe_flaeche": "#1e140d",
-  "farbe_rahmen": "#b0793f",
-  "farbe_text": "#f6e7cf",
-  "farbe_text_leise": "#cfb695",
-  "farbe_hintergrund": "#120c08",
-  "schrift_titel": "fraunces",
-  "schrift_text": "hanken",
-  "ecken": "eckig",
-  "rahmen_staerke": 2,
-  "leuchten": 8,
-  "platz_l0": "clock",
-  "platz_l1": "system",
-  "platz_l2": "tasks",
-  "platz_r0": "music",
-  "platz_r1": "routines",
-  "platz_r2": "directive"
-}
-```
-
-An example with your own files. **The six files are not included:** put them into the folder of the look yourself under exactly these names, otherwise the HUD applies.
-
-```json
-{
-  "name": "With own files",
-  "bild_hintergrund": "hintergrund.png",
-  "bild_vordergrund": "vordergrund.png",
-  "bild_figur": "figur.png",
-  "rahmen_bild": "rahmen.png",
-  "rahmen_schnitt": 32,
-  "rahmen_breite": 12,
-  "schrift_titel_datei": "titel.woff2",
-  "schrift_text_datei": "text.woff2"
-}
-```
-
-**What stays fixed.** The state colors (listening, thinking, speaking) are fixed; only the resting color follows the accent. If you turn **state text** off, Ready, Thinking and Speaking disappear, but "Listening" always stays visible. Pauses of the wallpaper (for example for full screen or battery saving) take precedence over **smooth**.
-
-**Holo avatar.** Instead of the orb, the living wallpaper shows a figure as a hologram; the orb stays the default. In the **Look** section choose the card **Holo avatar**; the preview starts at once. Then click **Apply** (with the built-in HUD you create a copy first). It only appears while the living wallpaper is on. When ready the figure breathes slightly, while listening a wave runs at the base, while thinking a scan line moves from bottom to top, while speaking the light pulses with rings. The pulsing is not in time with the voice, and the mouth does not move. Accent color, position, state text and the pauses of the wallpaper apply as for the orb. The tool **Desktop look** can also propose it by request ("Show yourself as a hologram").
-
-_[Screenshot to follow: holo avatar on the desktop]_
-
-_[Screenshot to follow: settings, section Look with the card Holo avatar]_
-
-**When it can be selected.** E.L.L.A. measures the graphics memory next to the loaded language model and shows the result below the card:
-
-| Finding                                                | Selectable                            |
-| ------------------------------------------------------ | ------------------------------------- |
-| At least 1 GB of graphics memory free                  | yes                                   |
-| No language model loaded at the moment                 | yes ("cannot be checked yet")         |
-| No NVIDIA graphics card                                | yes ("performance cannot be checked") |
-| The model does not fit completely on the graphics card | no (a smaller model makes room)       |
-| Less than 1 GB free                                    | no                                    |
-| Graphics memory cannot be measured right now           | no                                    |
-
-**Fallback.** If memory runs short while the hologram is running (for example because of a game or a larger model), the wallpaper shows the orb again after about 30 to 60 seconds and says so in the notification area. Once enough is free again (from about 1.5 GB), the hologram returns after a few minutes. If you still see the orb, turn the living wallpaper off and on again; that triggers a new check. If the graphics card cannot draw the hologram (an error), the orb stays for that image, also until you turn it off and on again. While the hologram is running, the **System** widget on the desktop (not the HUD in the program window) shows the line **of which avatar about X MB**.
-
-**Your own image.** Below the display choice you see which image applies. **Choose your own image** opens the file dialog. PNG and WebP without animation are accepted, at least 256 pixels high, at most 4096 pixels per side (12 million in total) and 6 MB. A cut-out figure works best; empty transparent margins are cut off so that the figure uses the height; without transparency the background of the image is visible, and E.L.L.A. tells you. The image is copied into the data folder (`avatar`), stays on this computer; the file is not sent to any language model. A screenshot that E.L.L.A. takes for you can, however, capture the desktop including the hologram and may be sent to the cloud provider. **Restore default image** takes it back, **Open image folder** shows the folder. Files reached through links, from cloud sync such as OneDrive or from network drives are rejected; copy the image into an ordinary local folder then. E.L.L.A. shrinks a larger image itself when you pick it (source up to 40 MB, 8192 pixels per side, 50 megapixels); the file you picked stays unchanged. The default image shipped with E.L.L.A. is the E.L.L.A. figure at a low resolution (677 × 369 pixels); enlarged it looks soft.
-
-**Not yet accepted.** The hologram has only been checked on screen with a custom image on the development computer, not with the shipped image and not in the installed program.
-
-**If something is wrong.** If the chosen look cannot be used (file missing, invalid, too large, not enough contrast, missing or damaged picture, unsafe location), the HUD applies. The Look section then shows **The HUD applies because the chosen look cannot be used.** and the reason, for example **The file contains an unknown field.** A new file with an error in `design.json` does not appear in the list at all, and no reason is given for it. Tip: create a copy with **Customize** and edit its file; then you see the reason. With more than 20 folders, the rest is ignored.
-
-**Using the arrangement.** The places `platz_l0` to `platz_r2` do not take effect merely by selecting the look. If the chosen look names places, there is a button **Use this arrangement**. It puts the named widgets that are switched on into their places once, on the main monitor; widgets that are off stay off. Afterwards you move them as usual. If the screen has not enough room, nothing is moved. **Undo arrangement** restores the earlier places, **including widgets you have moved yourself since**. One state is remembered per monitor arrangement, also across a restart. **Reset positions** discards it as well.
-
-**By request.** The tool **Desktop look** (`set_desktop_look`) lets E.L.L.A. propose a change. It is **off by default**: switch it on under **Settings → Tools → Allowed tools** and click **Save**; desktop mode must be on as well. E.L.L.A. then starts a 60-second preview and shows a card in the program window with **Apply** and **Back**; without a click nothing changes. The preview does not show the arrangement of the widgets; the card only names it. If you ask only for an arrangement, there is no preview, just a card proposing to rearrange the widgets.
-
-Sentences to try:
-
-- "Make the orb purple and move it to the left."
-- "Make the widget borders red."
-- "Give the widgets square corners."
-- "Use a handwriting font for the widgets."
-- "Give the desktop a green color scheme."
-- "Style the desktop like in Tron."
-- "Arrange the widgets on the left." / "Arrange the widgets on both sides."
-- "Hide the state text of the orb."
-- "Reset the desktop to the default look."
-- "Show yourself as a hologram."
-
-By request you can change the display, accent, position, state text, smooth display, the five colors, both fonts (from the list above), corners, glow, the arrangement (left, right, both sides; at most three widgets per side, only switched-on ones on the main monitor) and go back to the HUD. Not possible by request: border thickness, your own picture and font files, names, and the choice and size of widgets. If a new value replaces something the current look does with a file of its own (for example new corners instead of a frame picture), that file is not taken into the copy.
-
-**Color schemes.** A scheme sets surface, border, text, secondary text, background and accent together:
-
-| Scheme | Border color | Style names that can lead to it            |
-| ------ | ------------ | ------------------------------------------ |
-| Cyan   | `#22d3ee`    | Tron                                       |
-| Amber  | `#f59e0b`    | sunset (also orange, yellow, gold)         |
-| Green  | `#22c55e`    | Matrix, forest                             |
-| Brown  | `#b0793f`    | old radio, bronze, steampunk (colors only) |
-| Violet | `#a78bfa`    | cyberpunk (also purple)                    |
-| Red    | `#f87171`    |                                            |
-| Blue   | `#60a5fa`    | ocean                                      |
-| Gray   | `#9ca3af`    |                                            |
-
-**Limits of requests with the local model.**
-
-- Ask for one thing per sentence. Several at once go wrong more easily.
-- Free images of a style such as "like a forest at night" are often not understood. Better name colors, shapes or a scheme from the table.
-- You always see the preview with its card first (for arranging only, just the card). Nothing is saved until you click **Apply**. Read the card before that.
-
-**Copies from requests.** When you apply a change of the look made by request, a new copy is always created; this also applies to going back to the default look (**Back to HUD** does that without a copy). If an arrangement is part of the request, it is stored in the copy. If you ask only for an arrangement, no copy is created: the widgets are moved, the chosen look stays, and **Undo arrangement** takes it back. There can be at most 20 looks of your own; once the limit is reached, delete one. It does not apply to arranging only.
-
-Requests are blocked in homework mode. It only acts if your message names an object (orb, desktop, background) and a property of the look, or explicitly asks for the hologram (for example "Show yourself as a hologram" or "Switch to the holo avatar"); negations ("not purple"), questions ("What color is the orb?"), quotes, translations and summaries of texts do not count. The detection uses word lists and is not flawless; the measurement is in the changelog. E.L.L.A. only takes values your message says something about: the local model likes to fill further fields with default values (for example the position "center"); such fields are dropped, and the card shows only what really changes. If you name a color or position, your word wins even if the model sends another value. If your message says nothing about any value, E.L.L.A. tells you there is nothing to change. Still read the card before you apply. Color names work in German and English, with or without umlauts (purple, violet, blue, cyan, turquoise, green, yellow, orange, amber, red, pink, gray, white) or as `#rrggbb`.
-
-**With a cloud provider: style and mood.** When a cloud model (OpenAI, Claude or Hetzner) answers, it may put together the look itself if you ask for a style or a mood: color scheme, accent, the five colors, both fonts, corners and glow. You do not have to name a color or a shape. Examples: "Make my desktop cozy for the evening." or "Make the widgets like a spaceship."
-
-- Always name the object (desktop, widgets, orb, background or "your look"). "Make it cozy" alone is not enough.
-- E.L.L.A. recognizes moods by a short word list and by sentences such as "Make my desktop …". Other phrasings are treated as with the local model.
-- Position, arrangement, hologram, state text, smooth display and going back to the HUD still change only if you name them. What you clearly ask for wins: a color ("in green", "cozy and purple", "use blue"), a handwriting or serif font, the position of the orb. A color you only mention or complain about ("too gray") does not count. If you ask to keep something ("keep the color scheme"), the strict rule applies.
-- Surfaces and background are always dark. On the built-in HUD, E.L.L.A. leaves out single values that would be hard to read and keeps the others. With a look of your own, only the program may notice that something is hard to read; it then rejects the whole proposal. The border color is not checked for readability.
-- The chosen values may also replace a picture or font file of your own in the copy. The preview shows the result, the original stays.
-- Preview, **Apply** and **Back** work as before.
-- If E.L.L.A. has read outside content earlier in the conversation (for example a web page, an email or a document), or the local model answers, the strict rule applies. If the same message also asks for something with files, notes or reminders, send the mood request as a message of its own.
-- This has not yet been tried with real cloud models. Whether the proposals look coherent is open.
-
----
-
-#### Create a look with E.L.L.A.
-
-In the section **Look** (desktop program only) you can have a cloud AI design a look for you:
-
-1. Click **Create with E.L.L.A.** and describe the world (required). Optional: mood, three things, orb or hologram figure, which images, soft windows and a free field.
-2. Provider and model are shown before sending. The request uses **your own cloud key**, costs money at the provider and can take up to five minutes. Only the template and your details are sent, no chat history and no memories. **Cancel** or leaving the page ends the request; what the provider charges up to then is its decision.
-3. If the AI asks back, answer below (two rounds at most). If E.L.L.A. rejects the file, she requests a corrected version once by herself.
-4. The new look then appears in the list. It is only applied when you click it. There are at most 20 looks; none is ever overwritten.
-5. Copy the **image prompts** with **Copy** into your image generator and choose the finished images with the buttons in the same section. Read the notes below them.
-
-This is blocked in homework mode, in offline mode, with the provider “Local (Ollama)”, without a key or consent and while the spending cap is reached; E.L.L.A. names the reason. There is no fallback to the local model. The AI's questions and image prompts come in German, even with the English interface.
-
-**Your own AI:** **Copy template** puts the questions and rules (in German) on the clipboard, even without a cloud key. Fill in the details, give the text to your AI, save the JSON block as `design.json` in a new folder (**Open folder**) and click **Reload**.
-
-**State of testing.** “Create with E.L.L.A.” has been tried with OpenAI on the development computer, not yet with Claude or Hetzner or in the installed app.
+Desktop mode brings E.L.L.A. onto the Windows desktop: widgets with details about your computer and a living background, either an orb or a figure. You can adapt the look with your own designs; since 1.8.1 a design kit lets you set figure, orb, ornaments, cases and widgets inside the program. The mode is still at an early stage and off by default. You switch it on under **Settings → Appearance → Desktop mode**. Everything else is in the separate [desktop mode manual](bedienungsanleitung-desktop.md).
 
 ## 8. Programs and setups
 
@@ -804,90 +475,7 @@ Name the target. “Click on Imprint” works; “click on the best one” does 
 
 ## 10. Plugins – teaching E.L.L.A. something new
 
-### What is a plugin?
-
-A plugin gives E.L.L.A. a new source of information. It describes an internet address where certain data is available, and which values are sent there. A plugin contains no program – it cannot run anything on your computer.
-
-Many services on the internet offer such addresses, for example for exchange rates or public holidays. Devices in your own home network often have one too.
-
-### Example: exchange rates
-
-The Frankfurter service provides exchange rates from the European Central Bank. This address gives the rate for 1 euro in dollars:
-
-```
-https://api.frankfurter.dev/v1/latest?amount=1&base=EUR&symbols=USD
-```
-
-If you open it in your browser, you see the result as text. That is exactly the kind of address E.L.L.A. needs.
-
-**Step 1 – E.L.L.A. builds the plugin.** Write in the chat:
-
-> Build me a plugin for exchange rates. Keywords: exchange rate, euro, dollar, franc, pound, convert. The address is https://api.frankfurter.dev/v1/latest?amount=1&base=EUR&symbols=USD
-
-E.L.L.A. creates the plugin. She works out by herself that the amount, the source currency and the target currency can change.
-
-**Step 2 – You review and enable it.** Open **Settings → Plugins** and click **Rescan**. The plugin appears in the list. Click **Review and enable…**. You see which server receives data and which values are transmitted. If you agree, click **Approve and enable**.
-
-**Step 3 – Ask.**
-
-- “What is 250 euros in dollars?”
-- “Convert 80 dollars to euros.”
-- “How much is 1000 euros in Swiss francs?”
-
-The **Plugins** tab in the settings also shows these three steps as a quick guide, with an example you can copy.
-
-### Remember results
-
-When enabling a plugin you can tick **Remember results** (off by default). E.L.L.A. then stores every reply of the plugin with its date and time on your computer. Later you can ask about the past:
-
-- “What was the euro-dollar rate yesterday?”
-- “What were 250 euros in dollars two days ago?”
-
-Ask about the present and E.L.L.A. queries the plugin fresh as always. For a day without a stored value she says that she does not know – she does not guess. You can see and delete the stored values under **Memory → Observations**.
-
-Tip for rates: create the plugin with the amount **1** (as in the example above). Then every stored value is the rate itself. With another amount, such as 250, the stored value only applies to that amount – asked “What was the rate yesterday?”, the local model then gave the amount for 250 euros as the rate.
-
-Without “Remember results” a plugin only knows the present. Asked “What was the rate yesterday?”, E.L.L.A. says that she does not know and offers to look up the current value.
-
-### Why you have to enable it yourself
-
-E.L.L.A. can create a plugin but can **never enable it herself**. This is intentional: nobody from outside – no web page, no document, no email – can make E.L.L.A. secretly send data to a foreign server. A plugin is used only after you have given your approval.
-
-The approval applies to exactly the state you saw. If the plugin file is changed later, E.L.L.A. switches the plugin off immediately and you have to review it again.
-
-### Build your own
-
-Further plugins follow the same pattern:
-
-**Public holidays** (example for Berlin in 2027, a German service):
-
-> Build me a plugin for public holidays. Keywords: holiday, holidays, day off. The address is https://feiertage-api.de/api/?jahr=2027&nur_land=BE
-
-Then: “Which public holidays are there in Berlin in 2027?” – The codes for the German states have two letters, for example BE for Berlin, BY for Bavaria, NW for North Rhine-Westphalia.
-
-**Devices in your home network:** If a weather station, a smart plug or a heating controller has an address in your home network that returns readings, it works the same way. In the home network, addresses beginning with `http://` are allowed too.
-
-**Long responses (from 1.8.0):** Up to 6,000 characters of a service's response are passed to the language model, so with a cloud provider they go to that provider. If the response is longer, the model is told that it only has the beginning.
-
-### Tips
-
-- **Name keywords.** E.L.L.A. uses a plugin only if one of its keywords or its name appears in your question. When building it, name the words you will use later. From 1.7.9 a single matching word is enough, also for plugins you have already approved; the triggers are shown on the approval page.
-- **Ask completely.** “What is 250 euros in dollars?” works reliably. With “How is the euro doing?” values are missing, and E.L.L.A. tends to use the web search instead.
-- **The address must be in your message.** E.L.L.A. builds a plugin only for an address you give her yourself, complete and starting with `https://`.
-- **Addresses with values work best.** An address that contains an amount, a year or a place gives E.L.L.A. a clear task. If an address only returns a long list without a selection, E.L.L.A. uses the plugin less often and finds the right value less reliably.
-- **Avoid duplicate abilities.** E.L.L.A. already knows weather, web search and the time. A plugin for the same thing is rarely used.
-
-### Limits
-
-- E.L.L.A. cannot set up services that require a key or a login herself. For those there is the plugin file written by hand.
-- Public addresses must start with `https://`.
-- If a service redirects to another address, the query fails. Use the new address then.
-- In homework mode plugins are locked. In offline mode only plugins for devices in the home network work.
-- E.L.L.A. treats the answers of a plugin purely as information. They cannot give E.L.L.A. instructions.
-
-### For advanced users
-
-A plugin is a folder with a file `ella-plugin.json`. **Open folder** in the settings takes you there. The file can be written and adjusted by hand, for example for services with a key or with fixed lists of choices. The exact structure is described in [Plugins](plugins.md).
+A plugin is a small description file with which E.L.L.A. can query a service on the internet or in your home network, for example exchange rates. Plugins are off by default: you switch on each plugin yourself after you have seen which server it contacts. E.L.L.A. can also help you create one. How that works is explained in the [plugins manual](bedienungsanleitung-plugins.md). For advanced users, [Plugins (EN)](plugins.md) describes the structure of the plugin file.
 
 ---
 
@@ -1330,13 +918,17 @@ E.L.L.A. **never** checks for updates by herself. You start the check:
 
 E.L.L.A. asks GitHub for the latest version. No data about you or your computer is transmitted. If there is a new version, you see the version number, date, size and what is new.
 
-### From 1.7.8 or 1.7.9 to 1.8.0
+### From 1.8.0 to 1.8.1
 
-Use the update button (see “Installing an update”) or run `ELLA-Setup-1.8.0.exe` by hand. The path from 1.7.9 to 1.8.0 has not been tried yet. Changes in behaviour are listed in the [changelog](../changelog.md) (in German): desktop mode (off by default) and the changes to plugins and voice output; coming from 1.7.8 also the cloud providers (chapter 16) and the stricter offline mode (chapter 15).
+Use the update button (see “Installing an update”) or run `ELLA-Setup-1.8.1.exe` by hand. This path has not been tried yet; so far 1.8.1 has only been tried on the development computer. The database does not change. A design package saved with the new design kit may carry package version 3, which 1.8.0 does not read (it reports “from a newer version”). Details are in the [changelog](../changelog.md) (in German) and in the [desktop mode manual](bedienungsanleitung-desktop.md).
 
-### From 1.7.3 to 1.8.0
+### From 1.7.8 or 1.7.9 to 1.8.1
 
-**Our advice:** Quit E.L.L.A., copy the folder `%APPDATA%\ELLA` to a safe place (at least the subfolder `mariadb-data`), download `ELLA-Setup-1.8.0.exe` yourself and **run the setup by hand**. In the Store version the update comes through the Store; where its data folder is, is described below under “Going back to 1.7.3 from the Store version”.
+Use the update button (see “Installing an update”) or run `ELLA-Setup-1.8.1.exe` by hand. The path from 1.7.9 has not been tried yet. Changes in behaviour are listed in the [changelog](../changelog.md) (in German): the design kit for desktop mode (1.8.1), desktop mode itself (off by default) and the changes to plugins and voice output (1.8.0); coming from 1.7.8 also the cloud providers (chapter 16) and the stricter offline mode (chapter 15).
+
+### From 1.7.3 to 1.8.1
+
+**Our advice:** Quit E.L.L.A., copy the folder `%APPDATA%\ELLA` to a safe place (at least the subfolder `mariadb-data`), download `ELLA-Setup-1.8.1.exe` yourself and **run the setup by hand**. In the Store version the update comes through the Store; where its data folder is, is described below under “Going back to 1.7.3 from the Store version”.
 
 If you use the update button in 1.7.3 anyway, the following applies to this jump:
 
@@ -1484,7 +1076,7 @@ If you ask E.L.L.A. for something whose tool is switched off, she answers that t
 
 Tools that are switched on stay bound to the Directive as well: E.L.L.A. uses the mouse, keyboard and screen only at your direct request, never in a follow-up step of her own choosing.
 
-Browser control (chapter 9), plugins (chapter 10) and the clipboard history (chapter 14) have switches of their own and are off at first as well.
+Browser control (chapter 9), plugins (chapter 10, [plugins manual](bedienungsanleitung-plugins.md)) and the clipboard history (chapter 14) have switches of their own and are off at first as well.
 
 ---
 
@@ -1571,7 +1163,7 @@ She does not store texts that are too short, mere observations, or instructions 
 The tool for it is switched off. Switch it on under **Settings → Tools → Allowed tools** and click **Save**. Chapter 18 lists the tools that are off by default.
 
 **E.L.L.A. does not use my plugin.**
-Check whether it is enabled under **Settings → Plugins** and whether one of its keywords appears in your question. If the plugin file was changed, you have to approve it again.
+Check whether it is enabled under **Settings → Plugins** and whether one of its keywords appears in your question. If the plugin file was changed, you have to approve it again. More in the [plugins manual](bedienungsanleitung-plugins.md).
 
 **E.L.L.A. does not click in the browser.**
 Say in your message what she should click, using the label on the page: “Click on Imprint.”
@@ -1608,5 +1200,5 @@ More answers are in the [FAQ](faq.md).
 
 ---
 
-_E.L.L.A. v1.8.0 – Embedded Local Logic Agent_
+_E.L.L.A. v1.8.1 – Embedded Local Logic Agent_
 _For Windows 10 and 11 (64-bit)_

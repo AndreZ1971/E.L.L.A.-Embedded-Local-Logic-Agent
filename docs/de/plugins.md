@@ -1,6 +1,6 @@
 # E.L.L.A. — Plugins
 
-Stand: v1.8.0
+Stand: v1.8.1
 
 Mit einem Plugin bekommt E.L.L.A. eigene Tools, ohne dass Programmcode geändert wird. Ein Plugin ist **rein deklarativ**: Es beschreibt, welche feste Adresse mit welchen geprüften Werten aufgerufen wird. Es enthält keinen ausführbaren Code und kann keine Programme starten.
 

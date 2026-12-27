@@ -4,6 +4,40 @@ Alle nennenswerten Änderungen je Release. Neueste Version zuerst.
 
 ---
 
+## v1.8.1 — Gestaltungs-Baukasten
+
+**Stand:** 27. Dezember 2026. Das vorige veröffentlichte Release ist 1.8.0.
+
+### Vor dem Update
+
+- Von 1.8.0: Update-Knopf im Programm oder `ELLA-Setup-1.8.1.exe`.
+- Von 1.7.8 oder 1.7.9: ebenfalls Update-Knopf oder `ELLA-Setup-1.8.1.exe`.
+- Von 1.7.3 oder älter: E.L.L.A. beenden, `%APPDATA%\ELLA` kopieren, Installer von Hand ausführen (nicht den Update-Knopf).
+
+### Desktop-Modus: Gestaltungs-Baukasten (frühes Stadium, ab Werk aus)
+
+- **Widget-Karten mit Vorschau** — eine Karte je Widget mit Gehäuse-Vorschau, Schalter Rund/Eckig, Größe, Inhalt und Position; jeder Wert lässt sich auf „Standard" zurücksetzen
+- **Runde Widgets** — aus dem Kasten wird ein Kreis; Klicks in den Ecken außerhalb des Kreises gehen zum Desktop durch
+- **Inhalt größer oder kleiner** — der Inhalt eines Widgets skaliert unabhängig vom Widget selbst
+- **Ring-Bausteine** — Ring schlicht (Eisen), Ring mit Messing, Ring Glas hell, ein Klick in der Karte eines runden Widgets
+- **Ort per Miniatur** — Widgets in der Vorschau an ihren Platz ziehen, Orte gelten sofort am Desktop
+- **Gehäuse, Aufsätze und Zierteile** — um jedes Widget herum, im Programm anlegen und ändern
+- **Bausteine** — drei fertige Gehäuse-Sätze (Eisen, Messing, Glas) und vier Widget-Größen, aus eigenen Formeln erzeugt
+- **Vorlage herunterladen** — ZIP mit Anleitung, Maßtabelle, Beispiel und Platzhalter-Bildern, auch ohne Cloud-Schlüssel
+- **Hilfslinien** in der Vorschau (nur eine Anzeige)
+- **„Baukasten: Schritt zurück"** für bis zu 20 Schritte
+- **Figur und Kugel einstellen** — Größe, Höhe, Seite, Anzeigen oder Ausblenden, je Gestaltung gespeichert
+- **Geordnete Datei und Datei-Ansicht** — `design.json` wird übersichtlich geschrieben, die Ansicht im Programm zeigt sie schreibgeschützt mit „Kopieren"
+
+### Außerdem
+
+- **Klare Fehlermeldungen** mit Feld und Datei, bis zu 8 Befunde auf einmal
+- **Zu schwere Pakete werden angepasst** — „Paket laden" verkleinert zu große Bilder automatisch und nennt, was angepasst wurde; das Original bleibt unverändert
+- **Anleitung und FAQ** sind in drei Teile gegliedert (allgemein, Desktop, Plugins)
+- 125 Werkzeuge, 121 Standard-Regeln, keine neue Tabelle; die Datenbank bleibt unverändert
+
+---
+
 ## v1.8.0 — Desktop-Modus und Plugins
 
 **Stand:** 17. Dezember 2026. Das vorige veröffentlichte Release ist 1.7.9.

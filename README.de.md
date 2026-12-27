@@ -8,7 +8,7 @@
 
 **Ein persönlicher KI-Assistent für Windows — vollständig offline, vollständig deiner.**
 
-[![Version](https://img.shields.io/badge/version-1.8.0-7c6af7?style=flat-square)](https://github.com/AndreZ1971/E.L.L.A.-Embedded-Local-Logic-Agent/releases)
+[![Version](https://img.shields.io/badge/version-1.8.1-7c6af7?style=flat-square)](https://github.com/AndreZ1971/E.L.L.A.-Embedded-Local-Logic-Agent/releases)
 [![Plattform](https://img.shields.io/badge/plattform-Windows%2010%2F11-0078D4?style=flat-square&logo=windows)](https://ella-agent.de)
 [![Lizenz](https://img.shields.io/badge/lizenz-Proprietär-ff6500?style=flat-square)](LICENSE)
 [![Directive](https://img.shields.io/badge/Directive-v1.0.0%20%E2%80%94%20versiegelt-3ecf8e?style=flat-square)](https://github.com/AndreZ1971/The-E.L.L.A.-Directive-)
@@ -113,7 +113,7 @@ Warum sagen wir das so deutlich? Weil die Directive „conceal" verbietet. **Wir
 
 **🖥️ Desktop-Modus** — Widgets auf dem Windows-Desktop, ein lebender Hintergrund und ein Hologramm-Avatar, eigene Gestaltungen zum Speichern und Weitergeben als Pakete. Frühes Stadium, ab Werk aus.
 
-**🔄 Update im Programm** — ab 1.6.9 unter Einstellungen → Über E.L.L.A. prüfen, herunterladen und installieren. Nur auf Knopfdruck, und es werden nur die geänderten Teile geladen. Von 1.7.3 aus: `ELLA-Setup-1.8.0.exe` von Hand ausführen und vorher `%APPDATA%\ELLA` sichern.
+**🔄 Update im Programm** — ab 1.6.9 unter Einstellungen → Über E.L.L.A. prüfen, herunterladen und installieren. Nur auf Knopfdruck, und es werden nur die geänderten Teile geladen. Von 1.7.3 aus: `ELLA-Setup-1.8.1.exe` von Hand ausführen und vorher `%APPDATA%\ELLA` sichern.
 
 **🧩 Plugins** — nenne E.L.L.A. einen Namen, Stichwörter und eine Beispiel-Adresse, und sie baut das Plugin selbst. Einschalten kannst nur du — E.L.L.A. kann ein Plugin anlegen, aber nie einschalten.
 
@@ -153,7 +153,7 @@ Der Installer enthält alles: Node.js, MariaDB und Ollama als portable Binaries.
 
 | Datei                  | Beschreibung                |
 | ---------------------- | --------------------------- |
-| `ELLA-Setup-1.8.0.exe` | Windows-Installer (NSIS)    |
+| `ELLA-Setup-1.8.1.exe` | Windows-Installer (NSIS)    |
 | `SHA256SUMS.txt`       | Prüfsummen zur Verifikation |
 
 ---

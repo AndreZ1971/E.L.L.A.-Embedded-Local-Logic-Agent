@@ -4,8 +4,8 @@
 
 | Version | Supported        |
 | ------- | ---------------- |
-| 1.8.0   | ✅ Active        |
-| < 1.8.0 | ❌ Please update |
+| 1.8.1   | ✅ Active        |
+| < 1.8.1 | ❌ Please update |
 
 ## Reporting a Vulnerability
 

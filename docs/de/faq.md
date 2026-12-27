@@ -1,10 +1,12 @@
 # E.L.L.A. – Häufig gestellte Fragen (FAQ)
 
-Version 1.8.0 – Stand: 17.12.2026
+Version 1.8.1 – Stand: 27.12.2026
 
-1.8.0 bringt den Desktop-Modus (frühes Stadium, ab Werk aus); 1.7.9 hatte Claude und Hetzner als weitere Cloud-Anbieter gebracht.
+1.8.1 bringt den Gestaltungs-Baukasten für den Desktop-Modus; 1.8.0 hatte den Desktop-Modus gebracht (frühes Stadium, ab Werk aus), 1.7.9 Claude und Hetzner als weitere Cloud-Anbieter.
 
-Jede Antwort steht für sich. Du kannst diese Datei zusammen mit der [Bedienungsanleitung](bedienungsanleitung.md) E.L.L.A. zu lesen geben – dann beantwortet sie diese Fragen direkt im Chat (siehe „Kann E.L.L.A. Fragen zu sich selbst beantworten?“).
+> **Tipp: Gib diese Datei E.L.L.A. als Dokument, dann hilft sie dir.** Füge sie unter **Einstellungen → Tools → Lokales RAG – Dokument-Wissen → Datei hinzufügen** hinzu. Danach beantwortet E.L.L.A. Fragen dazu direkt im Chat. Welche Dateien es gibt und wie das geht, steht in der [Bedienungsanleitung](bedienungsanleitung.md), Kapitel 2.
+
+Die FAQ ist in drei Teile gegliedert: allgemein (diese Datei), [Desktop-Modus](faq-desktop.md) und [Plugins](faq-plugins.md). Jede Antwort steht für sich.
 
 ---
 
@@ -24,7 +26,7 @@ E.L.L.A. steht für _Embedded Local Logic Agent_. Sie ist ein persönlicher KI-A
 
 ### Kann E.L.L.A. Fragen zu sich selbst beantworten?
 
-Ja, wenn du ihr die Bedienungsanleitung und diese FAQ als Dokumente gibst. Lade die Dateien `bedienungsanleitung.md` und `faq.md` aus dem öffentlichen E.L.L.A.-Projekt bei GitHub (<https://github.com/AndreZ1971/E.L.L.A.-Embedded-Local-Logic-Agent/tree/main/docs/de>) und speichere sie auf deinem Rechner. Dort stehen immer die Fassungen zur neuesten Version. Öffne dann **Einstellungen → Tools → Lokales RAG – Dokument-Wissen** und klicke unter **Einzelne Dokumente** auf **Datei hinzufügen**. E.L.L.A. liest die Dateien ein und zieht bei Fragen zur Bedienung die passenden Stellen heran.
+Ja, wenn du ihr die Bedienungsanleitung und diese FAQ als Dokumente gibst. Für den Desktop-Modus und für Plugins gibt es eigene Anleitungen und FAQ-Dateien (`bedienungsanleitung-desktop.md`, `faq-desktop.md`, `bedienungsanleitung-plugins.md`, `faq-plugins.md`); gib ihr die, zu denen du Fragen hast. Lade die Dateien `bedienungsanleitung.md` und `faq.md` aus dem öffentlichen E.L.L.A.-Projekt bei GitHub (<https://github.com/AndreZ1971/E.L.L.A.-Embedded-Local-Logic-Agent/tree/main/docs/de>) und speichere sie auf deinem Rechner. Dort stehen immer die Fassungen zur neuesten Version. Öffne dann **Einstellungen → Tools → Lokales RAG – Dokument-Wissen** und klicke unter **Einzelne Dokumente** auf **Datei hinzufügen**. E.L.L.A. liest die Dateien ein und zieht bei Fragen zur Bedienung die passenden Stellen heran.
 
 ### Auf welchen Systemen läuft E.L.L.A.?
 
@@ -341,41 +343,9 @@ Nein. E.L.L.A. klickt und tippt nur, was du in deiner Nachricht verlangt hast. H
 
 Nenne das Ziel mit seiner Beschriftung: „Klick auf Impressum.“ oder „Öffne den ersten Link im Artikel.“ Eine Bitte wie „klick auf das günstigste Angebot“ führt sie nicht aus, weil sie dafür den Seiteninhalt bewerten müsste.
 
-### Was ist ein Plugin?
+### Was sind Plugins?
 
-Ein Plugin bringt E.L.L.A. eine neue Auskunftsquelle bei, zum Beispiel Wechselkurse oder Feiertage. Es beschreibt eine Internet-Adresse und die Werte, die dorthin geschickt werden. Ein Plugin enthält kein Programm.
-
-### Wie bekomme ich ein Plugin?
-
-Am einfachsten baut E.L.L.A. es selbst. Nenne ihr Name, Stichwörter und eine Beispiel-Adresse, die im Browser funktioniert:
-
-> Bau mir ein Plugin für Wechselkurse. Stichwörter: Wechselkurs, Euro, Dollar, umrechnen. Die Adresse ist https://api.frankfurter.dev/v1/latest?amount=1&base=EUR&symbols=USD
-
-Danach öffnest du **Einstellungen → Plugins**, klickst auf **Neu einlesen**, prüfst das Plugin und schaltest es ein.
-
-### E.L.L.A. sagt, sie hat ein Plugin angelegt, aber ich sehe es nicht. Was tun?
-
-Klicke unter **Einstellungen → Plugins** auf **Neu einlesen**. Erscheint es dann nicht, wurde es nicht angelegt. Schreib den Wunsch noch einmal in einer einzigen Nachricht: das Wort „Plugin“, den Namen und die vollständige Adresse mit `https://` am Anfang.
-
-### Warum muss ich ein Plugin selbst einschalten?
-
-Damit niemand von außen – keine Webseite, kein Dokument, keine E-Mail – E.L.L.A. dazu bringen kann, Daten an einen fremden Server zu schicken. E.L.L.A. kann ein Plugin anlegen, aber nie einschalten. Vor dem Einschalten siehst du, an welchen Server Daten gehen und welche Werte übertragen werden.
-
-### Warum benutzt E.L.L.A. mein Plugin nicht?
-
-Prüfe drei Dinge: Ist das Plugin eingeschaltet? Kommt in deiner Frage eines seiner Stichwörter oder sein Name vor? Nennst du alle nötigen Werte („Was sind 250 Euro in Dollar?“)? Wurde die Plugin-Datei nach deiner Zustimmung verändert, ist das Plugin ausgeschaltet, bis du es neu prüfst.
-
-### Kann ich fragen, wie der Kurs gestern war?
-
-Ja, wenn du beim Einschalten des Plugins **Ergebnisse merken** angekreuzt hast (ab Werk aus). Dann speichert E.L.L.A. jede Antwort des Plugins mit Datum und Uhrzeit auf deinem Rechner und beantwortet „Wie war der Kurs gestern?“ aus diesen Werten. Für einen Tag ohne gespeicherten Wert sagt sie, dass sie nichts weiß – sie schätzt nicht. Die Werte siehst und löschst du auf der Seite **Gedächtnis** im Abschnitt **Beobachtungen**, einzeln oder alle eines Plugins.
-
-Ohne „Ergebnisse merken“ kennt das Plugin nur das Jetzt. E.L.L.A. sagt dann ehrlich, dass sie dazu nichts gespeichert hat, und bietet an, den aktuellen Wert nachzuschauen. Ein „Ja, schau nach“ fragt genau dieses Plugin.
-
-Tipp für Kurse: Leg das Plugin mit dem Betrag **1** an. Dann ist jeder gespeicherte Wert der Kurs selbst.
-
-### Kann ich ein Plugin für einen Dienst mit Schlüssel bauen?
-
-Nicht über den Chat. Dienste mit Schlüssel oder Anmeldung richtest du über die Plugin-Datei von Hand ein. Der Aufbau steht in [Plugins](plugins.md).
+Ein Plugin bringt E.L.L.A. eine neue Auskunftsquelle bei, zum Beispiel Wechselkurse oder Feiertage; es enthält kein Programm. E.L.L.A. kann ein Plugin anlegen, einschalten musst du es selbst. Alle Fragen dazu stehen in der [FAQ zu Plugins](faq-plugins.md), die Schritt-für-Schritt-Anleitung in der [Anleitung zu Plugins](bedienungsanleitung-plugins.md).
 
 ---
 
@@ -731,15 +701,15 @@ Unter **Einstellungen → Modus → Barrierefreiheit**:
 
 ### Wie aktualisiere ich E.L.L.A.?
 
-Öffne **Einstellungen → Über E.L.L.A.** und klicke auf **Jetzt prüfen**. Gibt es eine neue Version, klicke auf **Herunterladen** und danach auf **Neu starten und installieren**. Deine Daten und Einstellungen bleiben erhalten. Von 1.7.8 oder 1.7.9 auf 1.8.0 geht auch der Installer von Hand (`ELLA-Setup-1.8.0.exe`); der Weg von 1.7.9 ist noch nicht erprobt. Kommst du von 1.7.3, lies vorher die nächste Frage.
+Öffne **Einstellungen → Über E.L.L.A.** und klicke auf **Jetzt prüfen**. Gibt es eine neue Version, klicke auf **Herunterladen** und danach auf **Neu starten und installieren**. Deine Daten und Einstellungen bleiben erhalten. Von 1.8.0 auf 1.8.1 geht der Update-Knopf oder der Installer von Hand (`ELLA-Setup-1.8.1.exe`); dieser Weg ist noch nicht erprobt. Pakete der Version 3, die der Baukasten in 1.8.1 schreibt, liest 1.8.0 nicht. Von 1.7.8 oder 1.7.9 auf 1.8.1 geht auch der Installer von Hand (`ELLA-Setup-1.8.1.exe`); der Weg von 1.7.9 ist noch nicht erprobt. Kommst du von 1.7.3, lies vorher die nächste Frage.
 
 ### Was ist der Desktop-Modus?
 
-Ab 1.8.0 kann E.L.L.A. Widgets und einen lebenden Hintergrund auf deinem Windows-Desktop zeigen und du kannst eigene Gestaltungen verwenden. Er ist in einem frühen Stadium und ab Werk aus. Einschalten: **Einstellungen → Aussehen → Desktop-Modus**. Die Widgets sind nicht per Tastatur oder Bildschirmleser bedienbar. Einzelheiten stehen in der Bedienungsanleitung, Kapitel 7.
+Ab 1.8.0 kann E.L.L.A. Widgets und einen lebenden Hintergrund auf deinem Windows-Desktop zeigen. Der Desktop-Modus ist in einem frühen Stadium und ab Werk aus; alle Fragen dazu stehen in der [FAQ zum Desktop-Modus](faq-desktop.md), die Einzelheiten in der [Anleitung zum Desktop-Modus](bedienungsanleitung-desktop.md).
 
 ### Was muss ich beim Update von 1.7.3 beachten?
 
-Sichere vorher den Ordner `%APPDATA%\ELLA` (E.L.L.A. beendet) und führe `ELLA-Setup-1.8.0.exe` am besten **von Hand** aus. Nutzt du den Update-Knopf in 1.7.3, zeigt sich beim Update ein sichtbares Installer-Fenster (E.L.L.A. startet danach über den Haken auf der Abschlussseite), und vor dem Entfernen der alten Version wird der freie Platz geprüft. Nach einem Abbruch startest du E.L.L.A. selbst neu. Fehlt danach das Programm, führe das Setup von Hand erneut aus; deine Daten in `%APPDATA%\ELLA` bleiben. Grenze: Greift ein Virenschutz nach dem Entfernen ein, kann die alte Version trotzdem weg sein. Für den Installer von 1.8.0 ist kein Testlauf dieses Sprungs dokumentiert. Einzelheiten: Bedienungsanleitung, Kapitel 17.
+Sichere vorher den Ordner `%APPDATA%\ELLA` (E.L.L.A. beendet) und führe `ELLA-Setup-1.8.1.exe` am besten **von Hand** aus. Nutzt du den Update-Knopf in 1.7.3, zeigt sich beim Update ein sichtbares Installer-Fenster (E.L.L.A. startet danach über den Haken auf der Abschlussseite), und vor dem Entfernen der alten Version wird der freie Platz geprüft. Nach einem Abbruch startest du E.L.L.A. selbst neu. Fehlt danach das Programm, führe das Setup von Hand erneut aus; deine Daten in `%APPDATA%\ELLA` bleiben. Grenze: Greift ein Virenschutz nach dem Entfernen ein, kann die alte Version trotzdem weg sein. Für den Installer von 1.8.1 ist kein Testlauf dieses Sprungs dokumentiert. Einzelheiten: Bedienungsanleitung, Kapitel 17.
 
 ### Was passiert mit meiner Datenbank?
 
@@ -837,6 +807,6 @@ Unter **Einstellungen → Über E.L.L.A.** kopierst du die wichtigsten Angaben z
 
 ---
 
-_E.L.L.A. v1.8.0_
+_E.L.L.A. v1.8.1_
 
-_Weitere Dokumentation: [Bedienungsanleitung](bedienungsanleitung.md) – [Hardware](hardware.md) – [Netzwerkverbindungen](netzwerk.md) – [Plugins](plugins.md)_
+_Weitere Dokumentation: [Bedienungsanleitung](bedienungsanleitung.md) – [FAQ Desktop-Modus](faq-desktop.md) – [FAQ Plugins](faq-plugins.md) – [Hardware](hardware.md) – [Netzwerkverbindungen](netzwerk.md) – [Plugins](plugins.md)_

@@ -1,6 +1,6 @@
 # E.L.L.A. – Hardware-Leitfaden
 
-Version 1.8.0
+Version 1.8.1
 
 Verbindlich sind die Angaben auf [ella-agent.de](https://ella-agent.de). Dieser Leitfaden erklärt sie.
 
@@ -132,6 +132,6 @@ Belegt das Sprachmodell den Grafikspeicher, bleibt für Spiele wenig übrig. Bee
 
 ---
 
-_E.L.L.A. v1.8.0_
+_E.L.L.A. v1.8.1_
 
 _Weitere Dokumentation: [FAQ](faq.md) – [Netzwerkverbindungen](netzwerk.md) – [Bedienungsanleitung](bedienungsanleitung.md)_
